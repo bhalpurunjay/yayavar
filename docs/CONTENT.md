@@ -1,0 +1,60 @@
+# Theme content
+
+A theme is a folder in `web/themes/<id>/` listed in `web/themes/index.json`. Check it with
+`node tools/check-content.js <id>`. `{en,hi,hl}` means English, Hindi (Devanagari) and Hinglish.
+
+## `theme.json`
+
+`id`, `name` and `tagline` (`{en,hi,hl}`), `content` (the files below, by name), `terrain`, `home`
+(`lat`, `lon`, `place`) and `effects`.
+
+## `content/places.json`
+
+```
+{ "places": [ {
+  "id", "name": {en,hi}, "region": {en,hi,hl}, "lat", "lon", "alt",        // metres
+  "altNote"?: {en,hi,hl},
+  "kind": "dham|kedar|prayag|temple|peak|lake|village|math|cave|tapasthali|devta|glacier|shared",
+  "tagline": {en,hi,hl},
+  "story": [ { "tag": "shastra|katha|lok|itihas", "text": {en,hi,hl} } ],
+  "practice": [ {en,hi,hl} ], "etiquette": [ {en,hi,hl} ], "season": {en,hi,hl}, "calendar"?: {en,hi,hl},
+  "traditions"?: [ { "who": {en,hi,hl}, "belief": {en,hi,hl} } ],
+  "links": [ { "label", "url" } ]
+} ] }
+```
+
+## `content/routes.json`
+
+`{ "routes": [ { "id", "name": {en,hi,hl}, "intro": {en,hi,hl}, "color": "#rrggbb", "stops": ["placeId"] } ] }`
+
+## `content/customs.json`
+
+```
+{ "customs": [ {
+  "id", "name": {en,hi}, "region": {en,hi,hl}, "group": "devta|parv|jagar|jeevan|tapas|yatra|katha",
+  "months": [1..12],            // [] means all year
+  "when": {en,hi,hl}, "tag": "shastra|katha|lok|itihas",
+  "belief": {en,hi,hl}, "practice": {en,hi,hl}, "etiquette": {en,hi,hl}, "food"?: {en,hi,hl},
+  "place"?: "placeId", "links": [ { "label", "url" } ]
+} ] }
+```
+
+## `content/verses.json`
+
+`{ "verses": [ { "id", "deva", "roman", "meaning": {en,hi,hl}, "source": {en,hi,hl}, "url", "moods": [...] } ] }`
+Moods: `brahma dawn day dusk night diya walk mountain river silence`. Verify Sanskrit against a published text.
+
+## `content/seasons.json`
+
+- `winterSeats`: `{ "shrine": "placeId", "seat": {en,hi,hl}, "seatPlace"?, "months": [], "text": {en,hi,hl}, "tag" }`
+- `tithi`: notes keyed `"1"`..`"30"` (1–15 Shukla with 15 Purnima; 16–30 Krishna with 30 Amavasya)
+- `notes`: `{ "months": [], "text": {en,hi,hl} }`
+
+## `media/media.json`
+
+```
+{ "photos": [ { "id", "file": "media/photos/x.jpg", "title", "place"?, "times": ["brahma|dawn|day|dusk|night"],
+                "focal": [x, y], "author", "license", "licenseUrl", "sourceUrl", "changes" } ],
+  "art":    [ { ...same fields, "subject": {en,hi,hl} } ] }
+```
+Paths are relative to the theme folder; `focal` is the subject's position from 0 to 1.
