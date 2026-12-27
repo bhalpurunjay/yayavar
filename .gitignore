@@ -1,5 +1,6 @@
 # build output and local files
 Yayavar.exe
+*.old.exe
 *.log
 tools/*.png
 tools/.playwright-path

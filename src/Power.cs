@@ -10,14 +10,23 @@ namespace Yayavar
 {
     internal sealed class PowerRequests : IPowerRequests
     {
-        private const string Reason = "Yayavar: the Akhand Dhuni is lit";
-
+        private readonly string _description;
         private IntPtr _request = IntPtr.Zero;
         private IntPtr _reason = IntPtr.Zero;
         private bool _system;
         private bool _execution;
         private bool _display;
         private bool _failureLogged;
+
+        public PowerRequests() : this("Yayavar: the Akhand Dhuni is lit") { }
+
+        public PowerRequests(string description)
+        {
+            _description = description;
+        }
+
+        /// <summary>True while the system is being kept awake.</summary>
+        public bool Active { get { return _system; } }
 
         /// <summary>Takes or releases requests to match; returns true while the display is held.</summary>
         public bool Apply(bool stayAwake, bool keepDisplay)
@@ -47,7 +56,7 @@ namespace Yayavar
 
         private bool Create()
         {
-            _reason = Marshal.StringToHGlobalUni(Reason);
+            _reason = Marshal.StringToHGlobalUni(_description);
             NativeMethods.ReasonContext context = new NativeMethods.ReasonContext();
             context.Flags = 1; // POWER_REQUEST_CONTEXT_SIMPLE_STRING
             context.SimpleReasonString = _reason;

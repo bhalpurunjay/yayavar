@@ -23,6 +23,7 @@ namespace Yayavar
         public string Token;
         public bool NoWindow;
         public bool Quit;
+        public bool Mcp;
         public string Browser; // testing: launch this instead of Edge
         public string ExportIcon;
 
@@ -36,6 +37,7 @@ namespace Yayavar
                 {
                     case "--no-window": options.NoWindow = true; break;
                     case "--quit": options.Quit = true; break;
+                    case "--mcp": options.Mcp = true; break;
                     case "--port":
                         int port;
                         if (int.TryParse(value, out port) && port >= 0 && port <= 65535) { options.Port = port; i++; }
@@ -64,6 +66,8 @@ namespace Yayavar
                 FlameIcon.SaveIco(Path.GetFullPath(options.ExportIcon));
                 return 0;
             }
+            // No single-instance mutex, server, tray or window: it only speaks over stdin and stdout.
+            if (options.Mcp) return McpServer.Run();
             using (Mutex singleton = new Mutex(false, SingletonName))
             {
                 if (!Acquire(singleton, 0)) return options.Quit ? QuitRunning(singleton) : SignalRunning();
@@ -124,8 +128,9 @@ namespace Yayavar
         private static int QuitRunning(Mutex singleton)
         {
             Process current = Process.GetCurrentProcess();
+            // MCP servers belong to their clients and keep running.
             Process[] others = Process.GetProcessesByName(current.ProcessName)
-                .Where(p => p.Id != current.Id && p.SessionId == current.SessionId).ToArray();
+                .Where(p => p.Id != current.Id && p.SessionId == current.SessionId && !McpServer.IsServing(p.Id)).ToArray();
             using (EventWaitHandle quit = FindSignal(QuitSignalName))
             {
                 if (quit == null) return 1;
