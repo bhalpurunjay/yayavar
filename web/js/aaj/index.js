@@ -158,7 +158,7 @@ export async function mount(root, ctx) {
     const vara = VARA[state.day ? state.day.vara : weekday(civil)];
     const english = new Intl.DateTimeFormat('en-IN', { weekday: 'long', timeZone: 'Asia/Kolkata' }).format(now);
     const parts = [
-      h('p', { class: 'aaj-eyebrow' }, lang === 'hi' ? 'आज का दिन' : `आज · ${t(UI.today)}`),
+      h('p', { class: 'aaj-eyebrow' }, lang === 'hi' ? 'आज का दिन' : [h('span', { lang: 'hi' }, 'आज'), ` · ${t(UI.today)}`]),
       h('h1', { class: 'aaj-vara', lang: 'hi' }, vara.hi),
       lang === 'hi' ? null : h('p', { class: 'aaj-vara-alt' }, lang === 'en' ? `${vara.en} · ${english}` : `${vara.hl} · ${english}`),
       h('p', { class: 'aaj-date' }, dateText(now, { day: 'numeric', month: 'long', year: 'numeric' })),
@@ -173,6 +173,7 @@ export async function mount(root, ctx) {
       const sankranti = RASHI[day.solar.rashi];
       parts.push(
         h('div', { class: 'aaj-lunar' },
+          h('p', { class: 'aaj-tithi-tag' }, t(UI.todayTithi)),
           h('p', { class: 'aaj-lunar-deva', lang: 'hi' }, `${adhik ? `${adhik.hi} ` : ''}${month.hi} ${paksha.hi} ${tithi.hi}`),
           h('p', { class: 'aaj-lunar-roman' }, lang === 'hi' ? t(UI.purnimanta)
             : `${adhik ? `${adhik.en} ` : ''}${roman(month)} ${roman(paksha)} ${roman(tithi)} · ${t(UI.purnimanta)}`)),
@@ -248,6 +249,7 @@ export async function mount(root, ctx) {
     if (moonCaption.dataset.key !== captionKey) {
       moonCaption.dataset.key = captionKey;
       moonCaption.replaceChildren(
+        h('p', { class: 'aaj-tithi-tag' }, t(UI.nowTithi)),
         h('p', { class: 'aaj-now-tithi', lang: 'hi' }, `${PAKSHA_SHORT[pakshaOf(now.tithi)].hi} ${tithi.hi}`),
         h('p', { class: 'aaj-now-sub' }, `${ctx.lang() === 'hi' ? paksha.hi : `${roman(paksha)} · ${roman(tithi)}`} · ${fill(UI.illumination, { p: lit })}`),
         h('p', { class: 'aaj-hint', 'aria-hidden': 'true' }, t(UI.exploreHint)),
@@ -350,6 +352,11 @@ export async function mount(root, ctx) {
         detail += ` · ${fill(UI.then, { x: ctx.lang() === 'hi' ? after.hi : roman(after) })}`;
       }
     }
+    // The day is named by its tithi at sunrise; say so once a later one is running.
+    if (nameOf === tithiOf && k > 0) {
+      const first = tithiOf(segments[0].index);
+      detail += ` · ${fill(UI.atSunrise, { x: ctx.lang() === 'hi' ? first.hi : roman(first) })}`;
+    }
     return limbRow(label, deva, nameOf(current.index), detail);
   }
 
@@ -362,9 +369,14 @@ export async function mount(root, ctx) {
   function renderPeek() {
     const day = state.day;
     const name = (value) => (ctx.lang() === 'hi' ? value.hi : roman(value));
-    const line = day
-      ? [name(tithiName(day.limbs.tithi[currentIndex(day.limbs.tithi)].index + 1)), name(NAKSHATRA[day.limbs.nakshatra[currentIndex(day.limbs.nakshatra)].index]), `☀ ${clock(day.sunrise)}`].join(' · ')
-      : '';
+    let line = '';
+    if (day) {
+      const k = currentIndex(day.limbs.tithi);
+      const tithi = name(tithiName(day.limbs.tithi[k].index + 1));
+      const nakshatra = name(NAKSHATRA[day.limbs.nakshatra[currentIndex(day.limbs.nakshatra)].index]);
+      // Once a later tithi is running, say "now" (and drop sunrise so the line still fits a phone).
+      line = (k > 0 ? [`${t(UI.nowLabel)} ${tithi}`, nakshatra] : [tithi, nakshatra, `☀ ${clock(day.sunrise)}`]).join(' · ');
+    }
     peek.replaceChildren(
       h('span', { class: 'aaj-peek-title', lang: 'hi' }, 'पंचांग'),
       h('span', { class: 'aaj-peek-line' }, line),

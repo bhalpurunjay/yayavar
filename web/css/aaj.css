@@ -53,7 +53,9 @@
 .aaj-vara-alt { font-size: 14px; color: var(--mist); }
 .aaj-date { margin-top: 4px; font: 400 clamp(20px, min(1.9vw, 3.6vh), 32px)/1.4 var(--font-display); }
 .aaj-lunar { margin-top: clamp(8px, 1.8vh, 20px); padding-top: clamp(8px, 1.4vh, 14px); border-top: 1px solid rgba(246, 230, 200, .24); }
+.aaj-tithi-tag { font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
 .aaj-lunar-deva { font: clamp(21px, min(1.9vw, 3.6vh), 31px)/1.45 var(--font-verse); color: #ffe0a8; }
+html[lang="hi"] #view-aaj *, #view-aaj [lang="hi"] { letter-spacing: normal; } /* spacing splits Devanagari words */
 .aaj-lunar-roman { font-size: 12.5px; color: var(--mist); }
 .aaj-gate { display: flex; align-items: center; gap: 16px; margin-top: clamp(6px, 1.4vh, 16px); }
 .aaj-gate b { font: 400 clamp(52px, min(5vw, 10vh), 92px)/1 var(--font-display); color: var(--kesari); text-shadow: 0 0 34px rgba(242, 138, 31, .45); }
@@ -79,7 +81,7 @@
 .aaj-moon-stage { position: relative; width: min(100%, 56vh, 600px); aspect-ratio: 1; border-radius: 50%; touch-action: pan-y; cursor: pointer; -webkit-user-select: none; user-select: none; }
 .aaj-moon-stage:focus-visible { outline-offset: 6px; }
 .aaj-ring-hit { position: absolute; z-index: 1; inset: 0; pointer-events: none; }
-.aaj-ring-hit i { position: absolute; width: 13.2%; height: 13.2%; margin: -6.6% 0 0 -6.6%; border-radius: 50%; pointer-events: auto; touch-action: none; cursor: grab; }
+.aaj-ring-hit i { position: absolute; width: max(44px, 13.2%); height: max(44px, 13.2%); transform: translate(-50%, -50%); border-radius: 50%; pointer-events: auto; touch-action: none; cursor: grab; }
 .aaj-halo {
   position: absolute; inset: 2%; border-radius: 50%; pointer-events: none;
   background: radial-gradient(circle, rgba(236, 232, 214, calc(.12 + .2 * var(--moonlight, .5))) 48%, rgba(180, 190, 240, .08) 62%, transparent 70%);
@@ -382,11 +384,12 @@
   .aaj-gate b { font-size: 58px; }
   .aaj-gate-deva { font-size: 19px; }
   .aaj-gate-note { max-width: 17ch; margin-left: auto; font-size: 10.5px; }
-  .aaj-moonblock { grid-row: 5; grid-column: 1 / -1; margin-top: 6px; }
-  .aaj-moon-stage { width: min(88vw, 360px, 42vh); }
+  .aaj-moonblock { grid-row: 5; grid-column: 1 / -1; margin-top: 2px; }
+  .aaj-moon-stage { width: min(82vw, 330px, 39vh); }
   .aaj-moon-caption { min-height: 0; margin-top: 8px; }
+  .aaj-hint { margin-top: 2px; }
   .aaj-now-tithi { font-size: 27px; }
-  .aaj-lunar { grid-row: 6; margin-top: 12px; padding-top: 10px; text-align: center; }
+  .aaj-lunar { grid-row: 6; margin-top: 8px; padding-top: 8px; text-align: center; }
   .aaj-samvat { grid-row: 7; text-align: center; }
   .aaj-presunrise { grid-row: 8; justify-self: center; text-align: center; }
   .aaj-when > .aaj-dham { grid-row: 9; justify-self: center; margin-top: 12px; }

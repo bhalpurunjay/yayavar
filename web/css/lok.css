@@ -42,6 +42,7 @@
 
 .lok-hero-copy { position: absolute; left: clamp(40px, 5.4vw, 108px); bottom: clamp(68px, 10vh, 112px); max-width: min(760px, 62vw); }
 .lok-eyebrow { font-size: 12px; letter-spacing: .28em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+html[lang="hi"] #view-lok * { letter-spacing: normal; } /* spacing splits Devanagari words */
 .lok-title { font: 400 clamp(46px, 5.6vw, 100px)/1.04 var(--font-display); letter-spacing: -.005em; text-shadow: 0 6px 40px rgba(0, 0, 0, .55); }
 .lok-title-deva { font: clamp(18px, 1.6vw, 26px)/1.5 var(--font-display); color: #ffdca0; margin-top: 4px; }
 .lok-lede { margin-top: 14px; max-width: 56ch; font-size: clamp(14.5px, 1.05vw, 17px); line-height: 1.7; color: rgba(245, 241, 232, .9); text-shadow: 0 1px 12px rgba(0, 0, 0, .6); }
