@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "encoding": "terrarium",
+  "tileSize": 256,
+  "tiles": "{z}/{x}/{y}.png",
+  "source": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+  "overview": { "z": 8, "x0": 180, "x1": 191, "y0": 100, "y1": 108, "bbox": [73.5, 27.0, 89.0, 35.5] },
+  "patches": [
+    { "id": "garhwal-kumaon", "z": 10, "x0": 733, "x1": 741, "y0": 417, "y1": 424 },
+    { "id": "kinnaur-kullu", "z": 10, "x0": 730, "x1": 736, "y0": 413, "y1": 419 },
+    { "id": "kailash-manasarovar", "z": 10, "x0": 741, "x1": 745, "y0": 418, "y1": 421 },
+    { "id": "vaishno-devi", "z": 10, "x0": 724, "x1": 726, "y0": 411, "y1": 413 },
+    { "id": "kheer-bhawani", "z": 10, "x0": 723, "x1": 725, "y0": 407, "y1": 409 },
+    { "id": "amarnath", "z": 10, "x0": 725, "x1": 727, "y0": 407, "y1": 409 },
+    { "id": "manimahesh", "z": 10, "x0": 728, "x1": 730, "y0": 413, "y1": 415 },
+    { "id": "triloknath", "z": 10, "x0": 729, "x1": 731, "y0": 412, "y1": 414 },
+    { "id": "jwalamukhi", "z": 10, "x0": 728, "x1": 730, "y0": 415, "y1": 417 },
+    { "id": "muktinath", "z": 10, "x0": 749, "x1": 751, "y0": 425, "y1": 427 },
+    { "id": "machapuchare", "z": 10, "x0": 749, "x1": 751, "y0": 426, "y1": 428 },
+    { "id": "gorkha", "z": 10, "x0": 751, "x1": 753, "y0": 427, "y1": 429 },
+    { "id": "gosaikunda", "z": 10, "x0": 753, "x1": 755, "y0": 427, "y1": 429 },
+    { "id": "pashupatinath", "z": 10, "x0": 753, "x1": 755, "y0": 428, "y1": 430 },
+    { "id": "kangchenjunga", "z": 10, "x0": 761, "x1": 763, "y0": 428, "y1": 430 }
+  ],
+  "rivers": "rivers.json",
+  "art": "art/yatra.js",
+  "refPoint": [31, 79],
+  "views": {
+    "overview": { "lat": 30.8, "lon": 80.9, "dist": 1620, "pitch": 52, "yaw": 27, "tallScale": 1.25, "tallYaw": -61 },
+    "home": { "lat": 30.62, "lon": 79.25, "dist": 225, "pitch": 33, "yaw": 6, "tallScale": 1.45, "tallYaw": 4 }
+  },
+  "climate": {
+    "snowline": [2850, 2850, 3200, 3700, 4300, 4850, 5200, 5250, 5050, 4600, 3900, 3200],
+    "green": [0.2, 0.22, 0.42, 0.55, 0.45, 0.62, 0.95, 1.0, 0.92, 0.65, 0.42, 0.26],
+    "winterMonths": [12, 1, 2],
+    "monsoonMonths": [7, 8, 9],
+    "mistTop": { "monsoon": 2700, "winter": 1900, "other": 2100 }
+  },
+  "rainShadow": [
+    [35.3, 73.6], [34.65, 74.9], [33.7, 75.8], [32.95, 76.6], [32.42, 77.2], [32.05, 77.8], [31.45, 78.75], [30.78, 79.5],
+    [30.45, 80.4], [29.75, 81.6], [28.75, 83.6], [28.35, 85.6], [27.98, 86.9], [27.8, 88.3], [27.9, 89.2]
+  ],
+  "places": {
+    "featured": ["kedarnath", "badrinath", "gangotri", "yamunotri", "kailash", "mansarovar", "amarnath", "vaishno-devi",
+      "pashupatinath", "muktinath", "kangchenjunga", "haridwar"],
+    "landmarks": ["kailash", "kinnaur-kailash", "adi-kailash", "manimahesh-kailash", "shrikhand-mahadev", "nanda-devi",
+      "machapuchare", "kangchenjunga"],
+    "skyRoutes": ["unclimbed"],
+    "kinds": {
+      "dham": { "color": "#ffc657", "rank": 0.5, "mark": "ring", "major": true },
+      "kedar": { "color": "#ff9c3c", "rank": 1, "mark": "ring", "major": true },
+      "shared": { "color": "#d6bfff", "rank": 1.2, "major": true },
+      "peak": { "color": "#dce9ff", "rank": 1.4, "mark": "diamond", "view": [36, 14] },
+      "lake": { "color": "#6fdcee", "rank": 1.8, "view": [30, 15] },
+      "prayag": { "color": "#7cc8ff", "rank": 2, "view": [14, 27] },
+      "temple": { "color": "#ffd08a", "glow": "#ffb36b", "rank": 2.2 },
+      "glacier": { "color": "#bfe6ff", "rank": 2.3, "mark": "diamond", "view": [20, 20] },
+      "tapasthali": { "color": "#f5bd80", "rank": 2.4 },
+      "math": { "color": "#f0a070", "rank": 2.6 },
+      "devta": { "color": "#ff7a60", "rank": 2.8 },
+      "village": { "color": "#9fe39a", "rank": 3, "view": [16, 22] },
+      "cave": { "color": "#f5bd80", "rank": 3, "view": [14, 22] }
+    }
+  },
+  "attribution": {
+    "short": "Terrain Tiles · Mapzen on AWS · SRTM & GMTED2010 (USGS), ETOPO1 (NOAA)",
+    "text": "Elevation from the Terrain Tiles open dataset (Mapzen/Tilezen) on AWS. SRTM and GMTED2010 terrain data courtesy of the U.S. Geological Survey; ETOPO1 U.S. National Oceanic and Atmospheric Administration. River courses and lakes are derived from the elevation data and are approximate.",
+    "url": "https://registry.opendata.aws/terrain-tiles/"
+  }
+}
