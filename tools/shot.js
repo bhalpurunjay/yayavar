@@ -22,10 +22,16 @@ const TYPES = {
 
 (async () => {
   const [width, height] = (args.size || '1920x1200').split('x').map(Number);
+  // Windows uses the installed Edge and the GPU; elsewhere the bundled Chromium renders WebGL in software.
+  const windows = process.platform === 'win32';
   const browser = await pw.chromium.launch({
-    channel: 'msedge',
+    channel: windows ? 'msedge' : undefined,
     headless: true,
-    args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'],
+    args: [
+      ...(windows ? ['--use-angle=d3d11', '--enable-gpu'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']),
+      '--ignore-gpu-blocklist',
+      '--autoplay-policy=no-user-gesture-required',
+    ],
   });
   const page = await browser.newPage({ viewport: { width, height } });
   const logs = [];
