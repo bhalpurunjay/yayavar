@@ -2,6 +2,7 @@
 
 A living, interactive Himalaya (pilgrimage, village custom and belief; sadhu, yogi and nomad in spirit) that
 keeps the computer awake while it runs. Themes are folders; the Himalaya is the first.
+The cross-platform design and its delivery phases are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Layout
 
