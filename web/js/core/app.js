@@ -44,7 +44,16 @@ const requestedTime = params.has('now') ? Date.parse(params.get('now')) : NaN;
 const clockOffset = Number.isNaN(requestedTime) ? 0 : requestedTime - Date.now();
 let lang = LANGS.includes(params.get('lang')) ? params.get('lang') : prefs.get('lang', 'en');
 const bridge = createBridge(bus);
-const ui = (key) => UI[lang]?.[key] ?? UI.en[key] ?? key;
+let theme = null;
+// A theme may name the keep-awake control in its own words (theme.awake), e.g. a sacred fire.
+const THEMED = {
+  'dhuni.lit': 'lit', 'dhuni.banked': 'banked', 'dhuni.litToast': 'litToast', 'dhuni.bankedToast': 'bankedToast',
+  'dhuni.screenToast': 'screenToast', 'dhuni.toggle': 'toggle', 'about.awake1': 'about', 'about.screen1': 'aboutScreen',
+};
+const ui = (key) => {
+  const themed = theme?.awake?.[THEMED[key]];
+  return themed?.[lang] ?? themed?.en ?? UI[lang]?.[key] ?? UI.en[key] ?? key;
+};
 
 async function getJSON(url) {
   const response = await fetch(url, { cache: 'no-cache' });
@@ -52,7 +61,6 @@ async function getJSON(url) {
   return response.json();
 }
 
-let theme = null;
 let themeBase = '';
 const content = new Map();
 const asset = (path) => themeBase + path;
