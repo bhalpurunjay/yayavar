@@ -209,7 +209,6 @@ Logs come from the Actions API (authenticated `GET /repos/bhalpurunjay/yayavar/a
 - Unsigned builds may be blocked (SmartScreen, Smart App Control, application control); macOS needs [Open Anyway](https://support.apple.com/en-us/102445). Never bypass a policy: the C# launcher and web app remain.
 - Modern Standby or battery can drop requests: retaken after gaps and power changes, with a warning.
 - About 96 MB of photos inflate the binary; re-encode later.
-- Publish with a noreply author email.
 
 ## Repository layout
 
