@@ -14,4 +14,4 @@ that keeps your computer awake while it runs.
 ## License
 
 Code and original text are under the [MIT License](LICENSE). Photographs, paintings, fonts and third-party
-data keep their own licenses; see the credits in the app and in each theme's `media/media.json`.
+data keep their own licenses; see [CREDITS.md](CREDITS.md) and the credits in the app.
