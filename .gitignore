@@ -5,3 +5,6 @@ Yayavar.exe
 tools/*.png
 tools/.playwright-path
 src-tauri/target/
+/target
+/node_modules
+/src-tauri/gen

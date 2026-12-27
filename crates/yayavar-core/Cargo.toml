@@ -1,0 +1,26 @@
+[package]
+name = "yayavar-core"
+description = "Keep-awake policy, leases and guide search: pure logic, no OS calls or I/O."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[dependencies]
+jiff.workspace = true
+log.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+ts-rs = { workspace = true, features = ["serde-compat"] }
+unicode-normalization.workspace = true
+url.workspace = true
+
+[dev-dependencies]
+insta = { workspace = true, features = ["json"] }
+proptest.workspace = true
+
+[lints]
+workspace = true
