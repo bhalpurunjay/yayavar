@@ -1,0 +1,5 @@
+{
+  "servers": {
+    "yayavar": { "type": "stdio", "command": "${workspaceFolder}/Yayavar.exe", "args": ["--mcp"] }
+  }
+}

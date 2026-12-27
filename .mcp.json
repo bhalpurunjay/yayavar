@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "yayavar": { "type": "stdio", "command": ".\\Yayavar.exe", "args": ["--mcp"] }
+  }
+}
