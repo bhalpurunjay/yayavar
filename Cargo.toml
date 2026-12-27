@@ -18,8 +18,8 @@ yayavar-platform = { path = "crates/yayavar-platform" }
 insta = "1.49.0"
 jiff = { version = "1.1.1", default-features = false, features = ["std"] }
 log = "0.4.35"
-objc2-core-foundation = "0.3.2"
-objc2-io-kit = "0.3.2"
+objc2-core-foundation = { version = "0.3.2", default-features = false, features = ["std"] }
+objc2-io-kit = { version = "0.3.2", default-features = false, features = ["std"] }
 proptest = "1.12.0"
 rmcp = { version = "3.17.0", default-features = false, features = ["base64", "macros", "server", "transport-io"] }
 serde = { version = "1.0.230", features = ["derive"] }
