@@ -1,0 +1,22 @@
+{
+  "id": "himalaya",
+  "version": "1.0.0",
+  "name": { "en": "Himalaya", "hi": "हिमालय", "hl": "Himalaya" },
+  "tagline": {
+    "sa": "चरैवेति चरैवेति",
+    "en": "Keep walking",
+    "hi": "चलते रहो",
+    "hl": "Chalte raho"
+  },
+  "content": {
+    "places": "content/places.json",
+    "routes": "content/routes.json",
+    "customs": "content/customs.json",
+    "verses": "content/verses.json",
+    "seasons": "content/seasons.json",
+    "media": "media/media.json"
+  },
+  "terrain": "terrain/terrain.json",
+  "home": { "lat": 30.7352, "lon": 79.0669, "place": "kedarnath" },
+  "effects": { "snow": 0.55, "mist": 0.6, "river": true, "pennants": "dhwaja" }
+}

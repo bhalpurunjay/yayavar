@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0f1e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>यायावर · Yayavar</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sanctuary.css">
+  <link rel="stylesheet" href="css/yatra.css">
+  <link rel="stylesheet" href="css/lok.css">
+  <link rel="stylesheet" href="css/aaj.css">
+</head>
+<body data-view="darshan">
+  <main id="stage">
+    <section class="view" id="view-darshan" data-view="darshan" aria-label="Darshan"></section>
+    <section class="view" id="view-yatra" data-view="yatra" aria-label="Yatra" hidden></section>
+    <section class="view" id="view-lok" data-view="lok" aria-label="Lok" hidden></section>
+    <section class="view" id="view-aaj" data-view="aaj" aria-label="Aaj" hidden></section>
+  </main>
+
+  <header id="topbar">
+    <a class="brand" href="#darshan" aria-label="Yayavar, home">
+      <img class="brand-mark" src="favicon.svg" alt="">
+      <span class="brand-text">
+        <span class="brand-name">यायावर</span>
+        <span class="brand-sub">Yayavar · चरैवेति</span>
+      </span>
+    </a>
+
+    <nav id="tabs" aria-label="Sections">
+      <a href="#darshan" data-view="darshan"><b>दर्शन</b><span data-ui="nav.darshan">Darshan</span></a>
+      <a href="#yatra" data-view="yatra"><b>यात्रा</b><span data-ui="nav.yatra">Yatra</span></a>
+      <a href="#lok" data-view="lok"><b>लोक</b><span data-ui="nav.lok">Lok</span></a>
+      <a href="#aaj" data-view="aaj"><b>आज</b><span data-ui="nav.aaj">Today</span></a>
+    </nav>
+
+    <div id="tools">
+      <button id="btn-dhuni" class="chip" aria-pressed="false">
+        <span class="dhuni-dot" aria-hidden="true"></span><span class="label">Dhuni</span>
+      </button>
+      <button id="btn-sound" class="chip icon-only" aria-pressed="false" data-ui-title="tool.sound">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <div id="lang" role="radiogroup" data-ui-title="tool.language">
+        <button role="radio" data-lang="en">EN</button>
+        <button role="radio" data-lang="hi">हिं</button>
+        <button role="radio" data-lang="hl">Hing</button>
+      </div>
+      <button id="btn-mauna" class="chip icon-only" aria-pressed="false" data-ui-title="tool.mauna">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
+      </button>
+      <button id="btn-full" class="chip icon-only" data-ui-title="tool.full">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button id="btn-about" class="chip" data-ui-title="tool.about">आभार</button>
+    </div>
+  </header>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <dialog id="about" aria-labelledby="about-title"></dialog>
+
+  <script type="module" src="js/core/app.js"></script>
+</body>
+</html>

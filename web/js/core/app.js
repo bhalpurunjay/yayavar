@@ -1,0 +1,342 @@
+import { createBridge } from './bridge.js';
+import { UI } from './i18n.js';
+
+const params = new URLSearchParams(location.search);
+const VIEWS = {
+  darshan: '../sanctuary/index.js',
+  yatra: '../yatra/index.js',
+  lok: '../lok/index.js',
+  aaj: '../aaj/index.js',
+};
+const LANGS = ['en', 'hi', 'hl'];
+const HTML_LANG = { en: 'en', hi: 'hi', hl: 'hi-Latn' };
+const $ = (selector) => document.querySelector(selector);
+
+const prefs = {
+  get(key, fallback) {
+    try {
+      const value = localStorage.getItem('yv.' + key);
+      return value === null ? fallback : JSON.parse(value);
+    } catch {
+      return fallback;
+    }
+  },
+  set(key, value) {
+    try { localStorage.setItem('yv.' + key, JSON.stringify(value)); } catch { /* storage unavailable */ }
+  },
+};
+
+const listeners = new Map();
+const bus = {
+  on(event, fn) {
+    if (!listeners.has(event)) listeners.set(event, new Set());
+    listeners.get(event).add(fn);
+    return () => listeners.get(event).delete(fn);
+  },
+  emit(event, data) {
+    listeners.get(event)?.forEach((fn) => {
+      try { fn(data); } catch (error) { console.error(error); }
+    });
+  },
+};
+
+const requestedTime = params.has('now') ? Date.parse(params.get('now')) : NaN;
+const clockOffset = Number.isNaN(requestedTime) ? 0 : requestedTime - Date.now();
+let lang = LANGS.includes(params.get('lang')) ? params.get('lang') : prefs.get('lang', 'en');
+const bridge = createBridge(bus);
+const ui = (key) => UI[lang]?.[key] ?? UI.en[key] ?? key;
+
+async function getJSON(url) {
+  const response = await fetch(url, { cache: 'no-cache' });
+  if (!response.ok) throw new Error(`${url}: ${response.status}`);
+  return response.json();
+}
+
+let theme = null;
+let themeBase = '';
+const content = new Map();
+const asset = (path) => themeBase + path;
+
+async function loadTheme() {
+  let list = null;
+  try { list = await bridge.themes(); } catch { /* fall back to the index file */ }
+  if (!list?.length) list = (await getJSON('themes/index.json')).themes;
+  const wanted = prefs.get('theme', list[0].id);
+  const id = list.some((entry) => entry.id === wanted) ? wanted : list[0].id;
+  themeBase = `themes/${id}/`;
+  theme = await getJSON(asset('theme.json'));
+}
+
+function load(name) {
+  if (!content.has(name)) {
+    const path = theme?.content?.[name];
+    const request = path ? getJSON(asset(path)) : Promise.reject(new Error(`theme has no ${name}`));
+    request.catch(() => content.delete(name));
+    content.set(name, request);
+  }
+  return content.get(name);
+}
+
+let toastTimer = 0;
+function toast(text) {
+  const box = $('#toast');
+  box.textContent = text;
+  box.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => box.classList.remove('show'), 4200);
+}
+
+const ctx = {
+  get theme() { return theme; },
+  asset,
+  load,
+  lang: () => lang,
+  t: (value) => (value == null ? '' : typeof value === 'string' ? value : value[lang] ?? value.en ?? value.hi ?? ''),
+  bus,
+  prefs,
+  now: () => new Date(Date.now() + clockOffset),
+  reducedMotion: () => matchMedia('(prefers-reduced-motion: reduce)').matches,
+  online: () => prefs.get('online', true) && navigator.onLine,
+  navigate(view, target) {
+    const clean = Object.entries(target || {}).filter(([, v]) => v);
+    const hash = '#' + view + (clean.length ? '?' + new URLSearchParams(clean) : '');
+    if (location.hash === hash) route();
+    else location.hash = hash;
+  },
+  openExternal: (url) => bridge.open(url),
+  toast,
+  bridge,
+};
+
+/* ---------- routing ---------- */
+
+const mounted = new Map();
+let current = null;
+
+function parseHash() {
+  const [id, query] = location.hash.slice(1).split('?');
+  return { id: VIEWS[id] ? id : 'darshan', target: Object.fromEntries(new URLSearchParams(query || '')) };
+}
+
+async function mountView(id) {
+  const root = document.getElementById('view-' + id);
+  try {
+    const module = await import(VIEWS[id]);
+    return await module.mount(root, ctx);
+  } catch (error) {
+    console.error(error);
+    const box = document.createElement('div');
+    box.className = 'view-error glass';
+    box.textContent = ui('view.error');
+    root.replaceChildren(box);
+    return null;
+  }
+}
+
+async function route() {
+  const { id, target } = parseHash();
+  const switched = current !== id;
+  if (switched && current) (await mounted.get(current))?.hide?.();
+  current = id;
+
+  const apply = () => {
+    document.body.dataset.view = id;
+    for (const section of document.querySelectorAll('.view')) section.hidden = section.dataset.view !== id;
+    for (const tab of document.querySelectorAll('#tabs a')) {
+      if (tab.dataset.view === id) tab.setAttribute('aria-current', 'page');
+      else tab.removeAttribute('aria-current');
+    }
+  };
+  if (switched && document.startViewTransition && !ctx.reducedMotion()) {
+    await document.startViewTransition(apply).updateCallbackDone;
+  } else {
+    apply();
+  }
+
+  if (!mounted.has(id)) mounted.set(id, mountView(id));
+  const controller = await mounted.get(id);
+  if (current !== id) return;
+  controller?.show?.(target);
+  bus.emit('view', id);
+}
+
+/* ---------- shell controls ---------- */
+
+function applyLanguage() {
+  document.documentElement.lang = HTML_LANG[lang];
+  for (const el of document.querySelectorAll('[data-ui]')) el.textContent = ui(el.dataset.ui);
+  for (const el of document.querySelectorAll('[data-ui-title]')) {
+    el.title = ui(el.dataset.uiTitle);
+    el.setAttribute('aria-label', ui(el.dataset.uiTitle));
+  }
+  for (const button of document.querySelectorAll('#lang button')) {
+    button.setAttribute('aria-checked', String(button.dataset.lang === lang));
+  }
+  renderDhuni(bridge.state());
+}
+
+function setLanguage(next) {
+  if (!LANGS.includes(next) || next === lang) return;
+  lang = next;
+  prefs.set('lang', next);
+  applyLanguage();
+  for (const promise of mounted.values()) promise.then((c) => c?.setLang?.(lang));
+  bus.emit('lang', lang);
+}
+
+function renderDhuni(state) {
+  const button = $('#btn-dhuni');
+  const lit = state.available && state.awake;
+  document.body.dataset.awake = String(lit);
+  button.setAttribute('aria-pressed', String(lit));
+  button.title = ui('dhuni.toggle');
+  button.querySelector('.label').textContent = state.available ? ui(lit ? 'dhuni.lit' : 'dhuni.banked') : ui('dhuni.preview');
+}
+
+let lastAwake = null;
+let lastOnAc = true;
+bus.on('awake', (state) => {
+  renderDhuni(state);
+  if (!state.available) return;
+  if (lastAwake !== null && state.awake !== lastAwake) {
+    const lit = state.web ? 'dhuni.screenToast' : 'dhuni.litToast';
+    toast(ui(state.awake ? lit : 'dhuni.bankedToast'));
+  }
+  if (state.awake && state.onAc === false && lastOnAc !== false) toast(ui('dhuni.battery'));
+  lastAwake = state.awake;
+  lastOnAc = state.onAc;
+});
+
+let soundOn = false;
+function toggleSound() {
+  soundOn = !soundOn;
+  $('#btn-sound').setAttribute('aria-pressed', String(soundOn));
+  bus.emit('sound', soundOn);
+}
+
+function toggleMauna(force) {
+  const on = typeof force === 'boolean' ? force : !document.body.classList.contains('mauna');
+  document.body.classList.toggle('mauna', on);
+  $('#btn-mauna').setAttribute('aria-pressed', String(on));
+  if (on) {
+    if (current !== 'darshan') ctx.navigate('darshan');
+    toast(ui('mauna.on'));
+  }
+  bus.emit('mauna', on);
+}
+
+function toggleFullscreen() {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen().catch(() => {});
+}
+
+/* ---------- about and credits ---------- */
+
+function el(tag, props = {}, ...children) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children.filter(Boolean));
+  return node;
+}
+
+function creditItem(item) {
+  const link = item.sourceUrl ? el('a', { href: item.sourceUrl, textContent: item.title || item.id }) : item.title || item.id;
+  const license = item.licenseUrl ? el('a', { href: item.licenseUrl, textContent: item.license }) : item.license;
+  return el('li', {}, link, ` · ${item.author || 'unknown'} · `, license || '', item.changes ? ` · ${item.changes}` : '');
+}
+
+async function openAbout() {
+  const dialog = $('#about');
+  const state = bridge.state();
+  const media = await load('media').catch(() => null);
+  const close = el('button', { className: 'chip close', textContent: ui('about.close') });
+  close.addEventListener('click', () => dialog.close());
+
+  const screenToggle = el('button', { className: 'chip', textContent: ui('about.screen') });
+  screenToggle.setAttribute('aria-pressed', String(state.keepScreenOn !== false));
+  screenToggle.disabled = !state.available;
+  screenToggle.addEventListener('click', async () => {
+    const next = await bridge.setKeepScreenOn(screenToggle.getAttribute('aria-pressed') !== 'true');
+    screenToggle.setAttribute('aria-pressed', String(next.keepScreenOn));
+  });
+
+  const onlineToggle = el('button', { className: 'chip', textContent: ui('about.online') });
+  onlineToggle.setAttribute('aria-pressed', String(prefs.get('online', true)));
+  onlineToggle.addEventListener('click', () => {
+    const next = !prefs.get('online', true);
+    prefs.set('online', next);
+    onlineToggle.setAttribute('aria-pressed', String(next));
+  });
+
+  const data = [
+    ['Weather data by Open-Meteo.com (CC BY 4.0)', 'https://open-meteo.com/'],
+    ['Elevation: Terrain Tiles on AWS (Mapzen/Tilezen; SRTM, GMTED2010, ETOPO1 and others)', 'https://registry.opendata.aws/terrain-tiles/'],
+    ['Astronomy Engine by Don Cross (MIT)', 'https://github.com/cosinekitty/astronomy'],
+    ['Fonts: Yatra One, Tiro Devanagari Sanskrit, Noto Sans Devanagari (SIL OFL)', 'https://fonts.google.com/'],
+  ];
+
+  dialog.replaceChildren(
+    close,
+    el('h2', { id: 'about-title', textContent: 'यायावर · Yayavar' }),
+    el('p', { textContent: ui('about.intro') }),
+    el('h3', { textContent: ui('about.awake') }),
+    el('ul', {}, ...(state.web ? ['about.screen1', 'about.screen2'] : ['about.awake1', 'about.awake2', 'about.awake3'])
+      .map((k) => el('li', { textContent: ui(k) }))),
+    el('div', { className: 'row' }, screenToggle, onlineToggle),
+    el('p', { textContent: ui('about.respect'), style: 'margin-top:14px' }),
+    media?.photos?.length ? el('h3', { textContent: ui('about.photos') }) : null,
+    media?.photos?.length ? el('ul', {}, ...media.photos.map(creditItem)) : null,
+    media?.art?.length ? el('h3', { textContent: ui('about.art') }) : null,
+    media?.art?.length ? el('ul', {}, ...media.art.map(creditItem)) : null,
+    el('h3', { textContent: ui('about.data') }),
+    el('ul', {}, ...data.map(([label, href]) => el('li', {}, el('a', { href, textContent: label })))),
+  );
+  dialog.showModal();
+}
+
+/* ---------- wiring ---------- */
+
+for (const button of document.querySelectorAll('#lang button')) {
+  button.addEventListener('click', () => setLanguage(button.dataset.lang));
+}
+$('#btn-dhuni').addEventListener('click', () => {
+  const state = bridge.state();
+  if (!state.available) toast(ui('dhuni.previewHint'));
+  else bridge.setAwake(!state.awake);
+});
+$('#btn-sound').addEventListener('click', toggleSound);
+$('#btn-mauna').addEventListener('click', () => toggleMauna());
+$('#btn-full').addEventListener('click', toggleFullscreen);
+$('#btn-about').addEventListener('click', openAbout);
+$('#about').addEventListener('click', (event) => { if (event.target === event.currentTarget) event.currentTarget.close(); });
+
+document.addEventListener('click', (event) => {
+  const anchor = event.target.closest?.('a[href^="https://"]');
+  if (!anchor) return;
+  event.preventDefault();
+  bridge.open(anchor.href);
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.ctrlKey || event.altKey || event.metaKey || event.target.closest('input, textarea, select, dialog')) return;
+  const keys = Object.keys(VIEWS);
+  const k = event.key.toLowerCase();
+  if (k >= '1' && k <= String(keys.length)) ctx.navigate(keys[Number(k) - 1]);
+  else if (k === 'm') toggleMauna();
+  else if (k === 'f') toggleFullscreen();
+  else if (k === 's') toggleSound();
+  else if (k === 'l') setLanguage(LANGS[(LANGS.indexOf(lang) + 1) % LANGS.length]);
+  else if (k === 'escape' && document.body.classList.contains('mauna')) toggleMauna(false);
+});
+
+document.addEventListener('visibilitychange', () => bus.emit('visibility', !document.hidden));
+addEventListener('hashchange', route);
+
+applyLanguage();
+try {
+  await loadTheme();
+} catch (error) {
+  console.error(error);
+  toast(ui('view.error'));
+}
+await bridge.init();
+await route();
