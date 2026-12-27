@@ -57,6 +57,9 @@ a { color: inherit; }
 }
 #tabs a b { font: 17px/1.35 var(--font-display); }
 #tabs a span { font-size: 9.5px; letter-spacing: .2em; text-transform: uppercase; opacity: .68; }
+/* In Hindi the caption would only repeat the Devanagari title. */
+html[lang="hi"] #tabs a span { display: none; }
+html[lang="hi"] #tabs a { justify-content: center; min-height: 44px; }
 #tabs a:hover { background: rgba(255, 255, 255, .06); }
 #tabs a[aria-current="page"] {
   color: #fff3d6;
