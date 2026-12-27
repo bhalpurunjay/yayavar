@@ -86,7 +86,10 @@ fn places(query: &str, kind: Option<&str>, limit: usize) -> Value {
 fn places_rank_by_name_then_summary_then_body() {
     let found = places("KEDARNATH", None, 10);
     assert_eq!(found["total"], 3);
-    assert_eq!(ids(&found["places"]), ["kedarnath", "rudraprayag", "gaurikund"]);
+    assert_eq!(
+        ids(&found["places"]),
+        ["kedarnath", "rudraprayag", "gaurikund"]
+    );
     assert_eq!(
         found["places"][0],
         json!({
@@ -95,10 +98,19 @@ fn places_rank_by_name_then_summary_then_body() {
         })
     );
     // Every word must be found somewhere, and file order holds within a score.
-    assert_eq!(ids(&places("walk kedarnath", None, 10)["places"]), ["gaurikund"]);
-    assert_eq!(ids(&places(" ", None, 2)["places"]), ["rudraprayag", "kedarnath"]);
+    assert_eq!(
+        ids(&places("walk kedarnath", None, 10)["places"]),
+        ["gaurikund"]
+    );
+    assert_eq!(
+        ids(&places(" ", None, 2)["places"]),
+        ["rudraprayag", "kedarnath"]
+    );
     assert_eq!(places("", Some("temple"), 10)["total"], 1);
-    assert_eq!(places("everest", None, 10), json!({ "total": 0, "places": [] }));
+    assert_eq!(
+        places("everest", None, 10),
+        json!({ "total": 0, "places": [] })
+    );
 }
 
 #[test]
@@ -125,7 +137,10 @@ fn a_place_is_read_in_one_language_with_its_routes_and_customs() {
         })
     );
     // Hinglish falls back to English where there is none.
-    assert_eq!(get_place(&theme(), "kedarnath", "hl").unwrap()["region"], "Garhwal");
+    assert_eq!(
+        get_place(&theme(), "kedarnath", "hl").unwrap()["region"],
+        "Garhwal"
+    );
     assert_eq!(
         get_place(&theme(), "lhasa", "en"),
         Err(GuideError(
