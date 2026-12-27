@@ -1,0 +1,6 @@
+# build output and local files
+Yayavar.exe
+*.log
+tools/*.png
+tools/.playwright-path
+src-tauri/target/
