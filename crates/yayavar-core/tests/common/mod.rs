@@ -45,6 +45,8 @@ pub struct World {
     pub lock_result: Result<(), OsError>,
     /// The display stays held even when released.
     pub stuck: bool,
+    /// The system hold is not granted.
+    pub refused: bool,
     pub held: Assertions,
     pub ops: Vec<Op>,
     /// The lock limit last read without error.
@@ -97,6 +99,7 @@ impl Fake {
             holders: Ok(false),
             lock_result: Ok(()),
             stuck: false,
+            refused: false,
             held: Assertions::default(),
             ops: Vec::new(),
             limit_read: None,
@@ -120,7 +123,7 @@ impl Power for Fake {
         world.ops.push(Op::Apply(want.system, want.display));
         let display = want.display || (world.stuck && world.held.display);
         world.held = Assertions {
-            system: want.system,
+            system: want.system && !world.refused,
             display,
         };
         world.held
