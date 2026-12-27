@@ -1,9 +1,7 @@
 // The sections below the sky: tithi and season, winter seats, this month's customs and the portals.
-import { h, s, mediaImage } from '../lok/dom.js';
-import { patternArt, glyph } from '../lok/art.js';
-import { UI, tithiName, PAKSHA, PAKSHA_HINT } from './strings.js';
-
-const PORTAL_2027_UNTIL = Date.parse('2027-02-11T00:00:00+05:30'); // Basant Panchami 2027
+import { h, mediaImage } from '../lok/dom.js';
+import { glyph } from '../lok/art.js';
+import { tithiName, PAKSHA, PAKSHA_HINT } from './strings.js';
 
 const head = (title, lead, extra) => h('header', { class: 'aaj-section-head' },
   h('div', {}, h('h2', { class: 'aaj-h2' }, title), lead ? h('p', { class: 'aaj-lead' }, lead) : null), extra);
@@ -13,7 +11,7 @@ const bothNames = (ctx, name, fallback = '') => {
   return ctx.lang() === 'hi' ? [hi || en, en] : [en, hi];
 };
 
-export function reflectSection(ctx, { seasons, verses, sunriseTithi, nowTithi, band, month, dayOfYear }) {
+export function reflectSection(ctx, { UI, seasons, verses, sunriseTithi, nowTithi, band, month, dayOfYear }) {
   const t = (v) => ctx.t(v);
   const note = (n) => seasons?.tithi?.[String(n)];
   const label = (n) => `${t(PAKSHA[n <= 15 ? 0 : 1])} ${t(tithiName(n))}`;
@@ -47,28 +45,11 @@ export function reflectSection(ctx, { seasons, verses, sunriseTithi, nowTithi, b
     h('div', { class: 'aaj-notes' }, blocks), verseBlock);
 }
 
-/** A small picture of the deity's way down from the shrine to the village seat. */
-function descent(highAlt, lowAlt) {
-  const ratio = highAlt && lowAlt ? Math.min(0.9, lowAlt / highAlt) : 0.45;
-  const endY = 30 + (1 - ratio) * 58;
-  const svg = s('svg', { viewBox: '0 0 300 110', class: 'aaj-descent', 'aria-hidden': 'true' });
-  svg.append(
-    s('path', { d: 'M0 98L40 56L52 66L74 30L100 66L112 58L150 98Z', class: 'aaj-peak' }),
-    s('path', { d: 'M74 30l-9 13 6-2 4 6 4-6 6 3z', class: 'aaj-snowcap' }),
-    s('path', { d: `M76 30C130 34 120 ${endY} 178 ${endY + 6}S216 ${endY + 2} 234 ${endY + 4}`, class: 'aaj-way' }),
-    s('circle', { cx: 76, cy: 30, r: 4, class: 'aaj-way-start' }),
-    s('g', { transform: `translate(234 ${endY - 16})`, class: 'aaj-village' },
-      s('path', { d: 'M0 14L16 2l16 12M4 12v16h24V12M13 28v-8h6v8M34 18l10-7 10 7M37 17v11h14V17' })),
-    s('path', { d: 'M0 98h300', class: 'aaj-ground' }),
-  );
-  return svg;
-}
-
-export function winterSection(ctx, { seasons, places, month }) {
+export function winterSection(ctx, { UI, art, seasons, places, month }) {
   const t = (v) => ctx.t(v);
   const seats = (seasons?.winterSeats || []).filter((seat) => seat.months?.includes(month));
   // Without the data, or between seasons, say nothing rather than claim the doors are open.
-  if (!seasons?.winterSeats || (!seats.length && (month < 5 || month > 10))) return h('div');
+  if (!seasons?.winterSeats || (!seats.length && !UI.summerMonths?.includes(month))) return h('div');
   const alt = (id) => places.get(id)?.alt;
   const metres = (v) => (v ? `${v.toLocaleString('en-IN')} m` : '');
   const cards = seats.map((seat) => {
@@ -77,7 +58,7 @@ export function winterSection(ctx, { seasons, places, month }) {
     const low = seat.seatPlace ? alt(seat.seatPlace) : null;
     const target = seat.seatPlace && places.has(seat.seatPlace) ? seat.seatPlace : seat.shrine;
     return h('article', { class: 'aaj-seat' },
-      h('div', { class: 'aaj-seat-art' }, descent(high, low),
+      h('div', { class: 'aaj-seat-art' }, art.descent(high, low),
         high ? h('span', { class: 'aaj-alt high' }, metres(high)) : null,
         low ? h('span', { class: 'aaj-alt low' }, metres(low)) : null),
       h('div', { class: 'aaj-seat-body' },
@@ -97,7 +78,7 @@ export function winterSection(ctx, { seasons, places, month }) {
   );
 }
 
-export function customsSection(ctx, { customs, media, month }) {
+export function customsSection(ctx, { UI, art, customs, media, month }) {
   const t = (v) => ctx.t(v);
   const order = ['parv', 'devta', 'jagar', 'yatra', 'jeevan', 'tapas', 'katha'];
   const list = customs
@@ -106,7 +87,7 @@ export function customsSection(ctx, { customs, media, month }) {
     .slice(0, 8);
   const card = (custom) => {
     const [primary, secondary] = bothNames(ctx, custom.name, custom.id);
-    const fallback = () => patternArt(custom.group, custom.id);
+    const fallback = () => art.patternArt(custom.group, custom.id);
     const photo = media.find((m) => custom.place && m.place === custom.place);
     return h('button', { type: 'button', class: 'aaj-custom', on: { click: () => ctx.navigate('lok', { custom: custom.id }) } },
       h('span', { class: 'aaj-custom-art' }, photo ? mediaImage(ctx, photo, fallback) : fallback()),
@@ -122,17 +103,16 @@ export function customsSection(ctx, { customs, media, month }) {
     h('div', { class: 'aaj-custom-grid' }, list.map(card)));
 }
 
-export function portalsSection(ctx) {
+export function portalsSection(ctx, UI) {
   const t = (v) => ctx.t(v);
-  const link = (label, href, hint) => h('a', { class: 'aaj-portal', href }, h('span', {}, t(label)), h('small', {}, `${hint} ↗`));
+  const portals = (Array.isArray(UI.portals) ? UI.portals : []).filter((p) => /^https:\/\//.test(p?.url || ''));
+  const note = ctx.now().getTime() < Date.parse(UI.portalsNoteUntil) ? UI.portalsNote : UI.portalsNoteLater;
   return h('section', { class: 'aaj-section aaj-portals' },
-    head(t(UI.portalsTitle), t(ctx.now().getTime() < PORTAL_2027_UNTIL ? UI.portalsNote : UI.portalsNoteLater)),
-    h('div', { class: 'aaj-portal-row' },
-      link(UI.portalUk, 'https://registrationandtouristcare.uk.gov.in/', 'registrationandtouristcare.uk.gov.in'),
-      link(UI.portalBktc, 'https://badrinath-kedarnath.gov.in/', 'badrinath-kedarnath.gov.in'),
-      link(UI.portalAmarnath, 'https://jksasb.nic.in/', 'jksasb.nic.in'),
-      link(UI.portalKailash, 'https://kmy.gov.in/', 'kmy.gov.in'),
-    ),
+    portals.length ? [
+      head(t(UI.portalsTitle), t(note)),
+      h('div', { class: 'aaj-portal-row' }, portals.map((p) => h('a', { class: 'aaj-portal', href: p.url },
+        h('span', {}, t(p.label)), h('small', {}, `${p.host || new URL(p.url).hostname} ↗`)))),
+    ] : null,
     h('p', { class: 'aaj-fine' }, t(UI.approxLong)),
   );
 }

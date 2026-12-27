@@ -1,4 +1,4 @@
-/* Lok: an editorial gallery of hill customs. Everything is scoped to #view-lok. */
+/* Lok: an editorial gallery of customs. Everything is scoped to #view-lok. */
 
 #view-lok { background: var(--night); }
 .lok button, .lok a { -webkit-tap-highlight-color: transparent; }

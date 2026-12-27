@@ -1,8 +1,8 @@
-// Lok: an editorial gallery of the customs and beliefs of the hill people.
-import { h, s, asList, loadOptional, mediaImage, creditText, phoneQuery } from './dom.js';
-import { patternArt, heroArt, cornerOrnament, glyph } from './art.js';
+// Lok: an editorial gallery of customs and beliefs.
+import { h, s, asList, loadOptional, loadWords, loadArt, mediaImage, creditText, phoneQuery } from './dom.js';
+import { glyph, PLAIN_ART } from './art.js';
 import { createSheet } from './sheet.js';
-import { UI, GROUPS, MONTHS, TAGS } from './strings.js';
+import { UI, GROUP_ORDER, MONTHS, TAGS } from './strings.js';
 
 export async function mount(root, ctx) {
   const t = (v) => ctx.t(v);
@@ -15,7 +15,14 @@ export async function mount(root, ctx) {
   let loaded = false;
   let pending = null;
 
+  // The theme's words and paintings; a theme without them gets the plain ones.
+  const ui = await loadWords(ctx, 'ui-lok', UI);
+  const art = { ...PLAIN_ART, ...await loadArt(ctx, ui.art) };
+
   const library = {
+    ui,
+    art,
+    groups: [],
     places: new Map(),
     names(custom) {
       const { en = '', hi = '' } = custom.name || {};
@@ -26,6 +33,13 @@ export async function mount(root, ctx) {
   };
 
   const inSeason = (custom) => Array.isArray(custom.months) && custom.months.includes(month());
+
+  /** The paths present in the customs, in their settled order, each with the theme's name for it. */
+  function groupsOf(list) {
+    return [...new Set([...GROUP_ORDER, ...list.map((c) => c.group)])]
+      .filter((key) => list.some((c) => c.group === key))
+      .map((key) => [key, ui[`group.${key}`] || `${key[0].toUpperCase()}${key.slice(1)}`]);
+  }
 
   /** Each painting or photograph heads at most one card, so the gallery stays varied. */
   function assignMedia() {
@@ -43,7 +57,8 @@ export async function mount(root, ctx) {
 
   async function load() {
     const [data, media, places] = await Promise.all(['customs', 'media', 'places'].map((name) => loadOptional(ctx, name)));
-    customs = asList(data, 'customs').filter((c) => c.name && GROUPS.some(([key]) => key === c.group));
+    customs = asList(data, 'customs').filter((c) => c.name && c.group && typeof c.group === 'string');
+    library.groups = groupsOf(customs);
     arts = asList(media, 'art').filter((m) => m.file);
     photos = asList(media, 'photos').filter((m) => m.file);
     library.places = new Map(asList(places, 'places').map((p) => [p.id, p]));
@@ -83,7 +98,7 @@ export async function mount(root, ctx) {
 
   function renderHero() {
     const painting = arts.length ? arts[Math.floor(ctx.now().getTime() / 864e5) % arts.length] : null;
-    const fallback = () => heroArt(phoneQuery().matches);
+    const fallback = () => art.heroArt(phoneQuery().matches);
     const picture = painting ? mediaImage(ctx, painting, fallback, { loading: 'eager' }) : fallback();
     const total = customs.length;
     const season = customs.filter(inSeason).length;
@@ -91,15 +106,15 @@ export async function mount(root, ctx) {
     const parts = [
       h('div', { class: 'lok-hero-art' }, picture),
       h('div', { class: 'lok-hero-scrim', 'aria-hidden': 'true' }),
-      h('div', { class: 'lok-frame', 'aria-hidden': 'true' }, cornerOrnament(), cornerOrnament(), cornerOrnament(), cornerOrnament()),
+      h('div', { class: 'lok-frame', 'aria-hidden': 'true' }, art.cornerOrnament(), art.cornerOrnament(), art.cornerOrnament(), art.cornerOrnament()),
       h('div', { class: 'lok-hero-copy' },
-        h('p', { class: 'lok-eyebrow' }, t(UI.eyebrow)),
-        h('h1', { class: 'lok-title' }, t(UI.title)),
-        ctx.lang() === 'hi' ? null : h('p', { class: 'lok-title-deva', lang: 'hi' }, t({ en: 'लोक · मान्यता और प्रथा', hl: 'मान्यता और प्रथा' })),
-        h('p', { class: 'lok-lede' }, t(UI.lede)),
-        total ? h('p', { class: 'lok-hero-meta' }, t(UI.counts).replace('{n}', total).replace('{s}', season)) : null,
+        h('p', { class: 'lok-eyebrow' }, t(ui.eyebrow)),
+        h('h1', { class: 'lok-title' }, t(ui.title)),
+        ctx.lang() === 'hi' ? null : h('p', { class: 'lok-title-deva', lang: 'hi' }, t(ui.titleDeva)),
+        h('p', { class: 'lok-lede' }, t(ui.lede)),
+        total ? h('p', { class: 'lok-hero-meta' }, t(ui.counts).replace('{n}', total).replace('{s}', season)) : null,
       ),
-      painting ? h('p', { class: 'lok-credit' }, `${t(UI.painting)}: ${subject ? `${subject} · ` : ''}`,
+      painting ? h('p', { class: 'lok-credit' }, `${t(ui.painting)}: ${subject ? `${subject} · ` : ''}`,
         painting.sourceUrl ? h('a', { href: painting.sourceUrl }, creditText(painting)) : creditText(painting)) : null,
     ];
     hero.replaceChildren(...parts.filter(Boolean));
@@ -114,7 +129,7 @@ export async function mount(root, ctx) {
   }
 
   function renderBar() {
-    const groups = [['all', UI.all], ...GROUPS.filter(([key]) => customs.some((c) => c.group === key))];
+    const groups = [['all', ui.all], ...library.groups];
     const chips = groups.map(([key, label]) => {
       const count = customs.filter((c) => matches(c, key)).length;
       return h('button', {
@@ -125,7 +140,7 @@ export async function mount(root, ctx) {
         on: { click: () => setFilter({ group: key }) },
       }, glyph(key), h('span', {}, t(label)), h('small', {}, String(count)));
     });
-    const toolbar = h('div', { class: 'lok-filters', role: 'toolbar', 'aria-label': t(UI.filterLabel) }, chips);
+    const toolbar = h('div', { class: 'lok-filters', role: 'toolbar', 'aria-label': t(ui.filterLabel) }, chips);
     toolbar.addEventListener('keydown', (event) => {
       const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
       if (!step) return;
@@ -137,13 +152,13 @@ export async function mount(root, ctx) {
     const season = h('button', {
       type: 'button', class: 'lok-season', 'aria-pressed': String(filter.season),
       on: { click: () => setFilter({ season: !filter.season }) },
-    }, glyph('season'), h('span', {}, t(UI.season)), h('small', {}, t(MONTHS[month() - 1])));
+    }, glyph('season'), h('span', {}, t(ui.season)), h('small', {}, t(MONTHS[month() - 1])));
     let placeChip = null;
     if (filter.place) {
       const place = library.places.get(filter.place);
       const name = (ctx.lang() === 'hi' ? place?.name?.hi : place?.name?.en) || filter.place;
       placeChip = h('button', { type: 'button', class: 'lok-chip lok-place-chip', on: { click: () => setFilter({ place: null }) } },
-        h('span', {}, t(UI.atPlace).replace('{p}', name)), h('span', { 'aria-hidden': 'true' }, '✕'));
+        h('span', {}, t(ui.atPlace).replace('{p}', name)), h('span', { 'aria-hidden': 'true' }, '✕'));
     }
     const scrollLeft = bar.querySelector('.lok-filters')?.scrollLeft || 0;
     const focused = bar.contains(document.activeElement) ? document.activeElement.dataset.group || document.activeElement.className : null;
@@ -166,25 +181,25 @@ export async function mount(root, ctx) {
   function monthTicks(custom) {
     const months = custom.months || [];
     const now = month();
-    const label = months.length ? months.map((m) => t(MONTHS[m - 1])).join(', ') : t(UI.allYear);
+    const label = months.length ? months.map((m) => t(MONTHS[m - 1])).join(', ') : t(ui.allYear);
     return h('span', { class: `lok-months${months.length ? '' : ' all'}`, title: label, 'aria-label': label, role: 'img' },
       Array.from({ length: 12 }, (_, i) => h('i', { class: `${!months.length || months.includes(i + 1) ? 'on' : ''}${i + 1 === now ? ' now' : ''}` })));
   }
 
   function card(custom) {
     const [primary, secondary] = library.names(custom);
-    const fallback = () => patternArt(custom.group, custom.id);
+    const fallback = () => art.patternArt(custom.group, custom.id);
     const picture = custom.media ? mediaImage(ctx, custom.media, fallback) : fallback();
-    const group = GROUPS.find(([key]) => key === custom.group)[1];
+    const group = library.groups.find(([key]) => key === custom.group)?.[1];
     const node = h('article', { class: `lok-card lok-g-${custom.group}`, role: 'listitem', 'data-id': custom.id },
       h('div', { class: 'lok-card-media' }, picture,
         h('span', { class: 'lok-pill' }, glyph(custom.group), t(group)),
-        inSeason(custom) ? h('span', { class: 'lok-badge' }, t(UI.inSeason)) : null,
+        inSeason(custom) ? h('span', { class: 'lok-badge' }, t(ui.inSeason)) : null,
       ),
       h('div', { class: 'lok-card-body' },
         h('p', { class: 'lok-region' }, t(custom.region)),
         h('h3', { class: 'lok-name' }, h('button', {
-          type: 'button', class: 'lok-open', 'aria-label': `${t(UI.open).replace('{n}', primary)}`,
+          type: 'button', class: 'lok-open', 'aria-label': `${t(ui.open).replace('{n}', primary)}`,
           on: { click: () => sheet.open(custom, visible(), node) },
         }, primary)),
         secondary ? h('p', { class: 'lok-name-alt' }, secondary) : null,
@@ -200,7 +215,7 @@ export async function mount(root, ctx) {
 
   /** One custom from each path in turn, so neighbouring cards never look alike. */
   function interleave(list) {
-    const queues = GROUPS.map(([key]) => list.filter((c) => c.group === key));
+    const queues = library.groups.map(([key]) => list.filter((c) => c.group === key));
     const out = [];
     while (queues.some((q) => q.length)) for (const queue of queues) if (queue.length) out.push(queue.shift());
     return out;
@@ -234,7 +249,7 @@ export async function mount(root, ctx) {
     grid.replaceChildren(...nodes);
     empty.hidden = list.length > 0 || !loaded;
     if (!empty.hidden) {
-      empty.replaceChildren(h('p', {}, t(UI.empty)), h('button', { type: 'button', class: 'chip', on: { click: () => setFilter({ group: 'all', season: false, place: null }) } }, t(UI.clear)));
+      empty.replaceChildren(h('p', {}, t(ui.empty)), h('button', { type: 'button', class: 'chip', on: { click: () => setFilter({ group: 'all', season: false, place: null }) } }, t(ui.clear)));
     }
     if (animate && !ctx.reducedMotion()) {
       nodes.slice(0, 16).forEach((node, i) => {
@@ -249,10 +264,10 @@ export async function mount(root, ctx) {
     foot.replaceChildren(
       h('div', { class: 'lok-foot-rule', 'aria-hidden': 'true' }, s('svg', { viewBox: '0 0 120 16' },
         s('path', { d: 'M0 8h44M76 8h44M60 2l6 6-6 6-6-6zM48 8l4-4M72 8l-4-4M48 8l4 4M72 8l-4 4', fill: 'none', stroke: 'currentColor', 'stroke-width': 1 }))),
-      h('p', {}, t(UI.note)),
+      h('p', {}, t(ui.note)),
       h('p', { class: 'lok-tags' }, Object.entries(TAGS).map(([key, label]) => h('span', { class: `tag tag-${key}` }, t(label)))),
     );
-    if (!loaded) foot.prepend(h('p', { class: 'lok-missing' }, t(UI.missing)));
+    if (!loaded) foot.prepend(h('p', { class: 'lok-missing' }, t(ui.missing)));
   }
 
   function renderAll() {

@@ -1,0 +1,20 @@
+{
+  "art": "art/lok.js",
+  "eyebrow": {
+    "en": "Lok · the people of the mountains",
+    "hi": "लोक · पहाड़ के लोग",
+    "hl": "Lok · pahaad ke log"
+  },
+  "lede": {
+    "en": "Village gods who walk in palanquins, songs that wake them by night, festivals of seed and snow. The ways of the hill people, each belief named for what it is.",
+    "hi": "डोली में चलते गाँव के देवता, रात भर उन्हें जगाते गीत, बीज और बर्फ़ के पर्व। पहाड़ के लोगों की रीतियाँ, और हर मान्यता अपने सही नाम के साथ।",
+    "hl": "Doli mein chalte gaon ke devta, raat bhar unhe jagaate geet, beej aur barf ke parv. Pahaadi logon ki reet, aur har manyata apne sahi naam ke saath."
+  },
+  "missing": {
+    "en": "The customs are still being gathered in the villages. They will appear here soon.",
+    "hi": "गाँवों से रीतियाँ अभी सँजोई जा रही हैं। जल्द ही यहाँ दिखेंगी।",
+    "hl": "Gaon-gaon se reetiyan abhi ikattha ho rahi hain. Jaldi yahaan dikhengi."
+  },
+  "group.devta": { "en": "Devta", "hi": "देवता", "hl": "Devta" },
+  "group.jagar": { "en": "Jagar", "hi": "जागर", "hl": "Jagar" }
+}

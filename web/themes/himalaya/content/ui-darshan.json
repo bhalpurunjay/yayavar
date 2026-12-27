@@ -1,0 +1,64 @@
+{
+  "scene": { "en": "A living view of the Himalaya", "hi": "हिमालय का सजीव दर्शन", "hl": "Himalaya ka jeevant darshan" },
+  "fire": { "en": "अखंड धूनी", "hi": "अखंड धूनी", "hl": "अखंड धूनी" },
+  "fireRoman": { "en": "Akhand Dhuni", "hi": "Akhand Dhuni", "hl": "Akhand Dhuni" },
+  "fireButton": {
+    "en": "Akhand Dhuni: keep the laptop awake",
+    "hi": "अखंड धूनी: लैपटॉप जगाए रखें",
+    "hl": "Akhand Dhuni: laptop jagaye rakho"
+  },
+  "fireButtonWeb": {
+    "en": "Akhand Dhuni: keep the screen on",
+    "hi": "अखंड धूनी: स्क्रीन जगाए रखें",
+    "hl": "Akhand Dhuni: screen jagaye rakho"
+  },
+  "banked": {
+    "en": "Banked. The laptop may sleep",
+    "hi": "धूनी शांत है। लैपटॉप सो सकता है",
+    "hl": "Dhuni shaant hai. Laptop so sakta hai"
+  },
+  "bankedWeb": {
+    "en": "Banked. The screen may sleep",
+    "hi": "धूनी शांत है। स्क्रीन बंद हो सकती है",
+    "hl": "Dhuni shaant hai. Screen band ho sakti hai"
+  },
+  "lamp": { "en": "दीपदान", "hi": "दीपदान", "hl": "दीपदान" },
+  "lampSub": { "en": "Float a lamp", "hi": "गंगा पर दीया", "hl": "Diya bahao" },
+  "lampButton": {
+    "en": "Float a lamp on the river (D)",
+    "hi": "गंगा पर दीया बहाएँ (D)",
+    "hl": "Ganga par diya bahao (D)"
+  },
+  "bellButton": { "en": "Ring the temple bell (B)", "hi": "घंटी बजाएँ (B)", "hl": "Ghanti bajao (B)" },
+  "walkLead": { "en": "यात्रा में देखें", "hi": "यात्रा में देखें", "hl": "यात्रा में देखें" },
+  "walk": { "en": "Walk there", "hi": "वहाँ चलें", "hl": "Wahan chalo" },
+  "paintedName": { "en": "Himalaya", "hi": "हिमालय", "hl": "Himalaya" },
+  "winterSeat": { "en": "Winter seat now", "hi": "शीतकालीन गद्दी", "hl": "Sardiyon ki gaddi" },
+  "hintLead": { "en": "Touch the river", "hi": "नदी को छुएँ", "hl": "Nadi ko chhuo" },
+  "hintLamp": { "en": "Float a lamp", "hi": "दीप बहाएँ", "hl": "Diya bahao" },
+  "hintBell": { "en": "Ring the bell", "hi": "घंटी", "hl": "Ghanti" },
+  "hintFire": { "en": "Tend the dhuni", "hi": "धूनी", "hl": "Dhuni" },
+  "touchHint": {
+    "en": "Tap the river, the bell or the dhuni",
+    "hi": "नदी, घंटी या धूनी को छुएँ",
+    "hl": "Nadi, ghanti ya dhuni ko chhuo"
+  },
+  "paksha.shukla": { "en": "Shukla", "hi": "शुक्ल", "hl": "Shukla" },
+  "paksha.krishna": { "en": "Krishna", "hi": "कृष्ण", "hl": "Krishna" },
+  "tithi.1": { "en": "Pratipada", "hi": "प्रतिपदा", "hl": "Pratipada" },
+  "tithi.2": { "en": "Dwitiya", "hi": "द्वितीया", "hl": "Dwitiya" },
+  "tithi.3": { "en": "Tritiya", "hi": "तृतीया", "hl": "Tritiya" },
+  "tithi.4": { "en": "Chaturthi", "hi": "चतुर्थी", "hl": "Chaturthi" },
+  "tithi.5": { "en": "Panchami", "hi": "पंचमी", "hl": "Panchami" },
+  "tithi.6": { "en": "Shashthi", "hi": "षष्ठी", "hl": "Shashthi" },
+  "tithi.7": { "en": "Saptami", "hi": "सप्तमी", "hl": "Saptami" },
+  "tithi.8": { "en": "Ashtami", "hi": "अष्टमी", "hl": "Ashtami" },
+  "tithi.9": { "en": "Navami", "hi": "नवमी", "hl": "Navami" },
+  "tithi.10": { "en": "Dashami", "hi": "दशमी", "hl": "Dashami" },
+  "tithi.11": { "en": "Ekadashi", "hi": "एकादशी", "hl": "Ekadashi" },
+  "tithi.12": { "en": "Dwadashi", "hi": "द्वादशी", "hl": "Dwadashi" },
+  "tithi.13": { "en": "Trayodashi", "hi": "त्रयोदशी", "hl": "Trayodashi" },
+  "tithi.14": { "en": "Chaturdashi", "hi": "चतुर्दशी", "hl": "Chaturdashi" },
+  "tithi.15": { "en": "Purnima", "hi": "पूर्णिमा", "hl": "Purnima" },
+  "tithi.30": { "en": "Amavasya", "hi": "अमावस्या", "hl": "Amavasya" }
+}

@@ -14,7 +14,16 @@
     "customs": "content/customs.json",
     "verses": "content/verses.json",
     "seasons": "content/seasons.json",
-    "media": "media/media.json"
+    "media": "media/media.json",
+    "ui-darshan": "content/ui-darshan.json",
+    "ui-yatra": "content/ui-yatra.json",
+    "ui-lok": "content/ui-lok.json",
+    "ui-aaj": "content/ui-aaj.json"
+  },
+  "about": {
+    "en": "Yayavar, the wanderer with no fixed home, walks on. A quiet Himalaya of sacred places, village customs and the sadhu’s way, which also keeps your computer awake.",
+    "hi": "यायावर, जिसका कोई एक घर नहीं, चलता रहता है। तीर्थों, लोक-परंपराओं और साधु-मार्ग का एक शांत हिमालय, जो आपके कंप्यूटर को भी जगाए रखता है।",
+    "hl": "Yayavar, jiska koi ek ghar nahi, bas chalta rehta hai. Teerth, lok-parampara aur sadhu-marg ka ek shaant Himalaya, jo aapke computer ko bhi jagaye rakhta hai."
   },
   "terrain": "terrain/terrain.json",
   "home": { "lat": 30.7352, "lon": 79.0669, "place": "kedarnath" },

@@ -1,16 +1,6 @@
 // The hero's painted sky: colours for the hour, stars and the Milky Way at night, and snow ranges
 // that catch alpenglow at dawn and dusk. Painted once per band and size.
-import { rng } from '../lok/dom.js';
-import { jagged } from '../lok/brush.js';
-
-export function timeBand(date) {
-  const minutes = date.getHours() * 60 + date.getMinutes();
-  if (minutes >= 210 && minutes < 330) return 'brahma';
-  if (minutes >= 330 && minutes < 480) return 'dawn';
-  if (minutes >= 480 && minutes < 990) return 'day';
-  if (minutes >= 990 && minutes < 1140) return 'dusk';
-  return 'night';
-}
+import { rng, jagged } from './lok-brush.js';
 
 const BANDS = {
   brahma: {

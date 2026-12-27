@@ -1,15 +1,9 @@
-// Interface text for the Lok view.
+// Interface text for the Lok view. These are the neutral defaults; a theme overrides any key in its
+// content/ui-lok.json (its eyebrow, its introduction, its names for the paths and so on).
 const L = (en, hi, hl) => ({ en, hi, hl });
 
-export const GROUPS = [
-  ['devta', L('Devta', 'देवता', 'Devta')],
-  ['parv', L('Festivals', 'पर्व', 'Parv')],
-  ['jagar', L('Jagar', 'जागर', 'Jagar')],
-  ['jeevan', L('Village life', 'जीवन', 'Jeevan')],
-  ['tapas', L('Tapas', 'तप', 'Tap')],
-  ['yatra', L('Pilgrimage', 'यात्रा', 'Yatra')],
-  ['katha', L('Stories', 'कथा', 'Katha')],
-];
+/** The paths of customs.json, in the order they are offered. */
+export const GROUP_ORDER = ['devta', 'parv', 'jagar', 'jeevan', 'tapas', 'yatra', 'katha'];
 
 export const MONTHS = [
   L('January', 'जनवरी', 'January'), L('February', 'फ़रवरी', 'February'), L('March', 'मार्च', 'March'),
@@ -31,12 +25,20 @@ export const TAGS = {
 };
 
 export const UI = {
-  eyebrow: L('Lok · the people of the mountains', 'लोक · पहाड़ के लोग', 'Lok · pahaad ke log'),
+  eyebrow: L('Lok · the ways of a people', 'लोक · जन-जीवन', 'Lok · log aur unki reet'),
   title: L('Beliefs & customs', 'मान्यता और प्रथा', 'Manyata aur pratha'),
+  titleDeva: L('लोक · मान्यता और प्रथा', '', 'मान्यता और प्रथा'),
   lede: L(
-    'Village gods who walk in palanquins, songs that wake them by night, festivals of seed and snow. The ways of the hill people, each belief named for what it is.',
-    'डोली में चलते गाँव के देवता, रात भर उन्हें जगाते गीत, बीज और बर्फ़ के पर्व। पहाड़ के लोगों की रीतियाँ, और हर मान्यता अपने सही नाम के साथ।',
-    'Doli mein chalte gaon ke devta, raat bhar unhe jagaate geet, beej aur barf ke parv. Pahaadi logon ki reet, aur har manyata apne sahi naam ke saath.'),
+    'Festivals, rites and everyday ways, each belief named for what it is.',
+    'पर्व, संस्कार और रोज़ की रीतियाँ, और हर मान्यता अपने सही नाम के साथ।',
+    'Parv, sanskaar aur roz ki reet, aur har manyata apne sahi naam ke saath.'),
+  'group.devta': L('Deities', 'देवता', 'Devta'),
+  'group.parv': L('Festivals', 'पर्व', 'Parv'),
+  'group.jagar': L('Vigils', 'जागरण', 'Jagran'),
+  'group.jeevan': L('Village life', 'जीवन', 'Jeevan'),
+  'group.tapas': L('Tapas', 'तप', 'Tap'),
+  'group.yatra': L('Pilgrimage', 'यात्रा', 'Yatra'),
+  'group.katha': L('Stories', 'कथा', 'Katha'),
   counts: L('{n} customs · {s} in season', '{n} रीतियाँ · {s} इस मौसम में', '{n} reetiyan · {s} is mausam mein'),
   all: L('All', 'सभी', 'Sab'),
   season: L('This season', 'इस मौसम में', 'Is mausam mein'),
@@ -57,7 +59,7 @@ export const UI = {
   open: L('Read about {n}', '{n} के बारे में पढ़ें', '{n} ke baare mein padho'),
   empty: L('Nothing on this path in this season. Try another filter.', 'इस मौसम में यहाँ कुछ नहीं। कोई और पथ चुनें।', 'Is mausam mein yahaan kuch nahi. Koi aur filter try karo.'),
   clear: L('Show everything', 'सब दिखाएँ', 'Sab dikhao'),
-  missing: L('The customs are still being gathered in the villages. They will appear here soon.', 'गाँवों से रीतियाँ अभी सँजोई जा रही हैं। जल्द ही यहाँ दिखेंगी।', 'Gaon-gaon se reetiyan abhi ikattha ho rahi hain. Jaldi yahaan dikhengi.'),
+  missing: L('The customs are still being gathered. They will appear here soon.', 'रीतियाँ अभी सँजोई जा रही हैं। जल्द ही यहाँ दिखेंगी।', 'Reetiyan abhi ikattha ho rahi hain. Jaldi yahaan dikhengi.'),
   atPlace: L('Linked to {p}', '{p} से जुड़ी', '{p} se judi'),
   note: L(
     'Customs change from village to village and family to family. Each belief is marked Scripture, Legend, Local belief or History. When you visit, follow the lead of the people whose home it is.',

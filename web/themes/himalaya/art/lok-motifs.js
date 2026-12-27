@@ -1,9 +1,8 @@
 // One small painting per custom (400 x 300, slice on cards, meet on the sheet): aipan thresholds,
 // devta parasols, pasture flocks, village roofs and the like. Never a deity's face or a sanctum.
-import { s, hash, rng } from './dom.js';
 import {
-  range, f, circle, ellipse, path, group, stroke, backdrop, halo, stars, crescent, cloud, deodar, snowRange, ground,
-} from './brush.js';
+  s, hash, rng, range, f, circle, ellipse, path, group, stroke, backdrop, halo, stars, crescent, cloud, deodar, snowRange, ground,
+} from './lok-brush.js';
 
 const GOLD = '#f1c56a';
 const CREAM = '#f6ead7';

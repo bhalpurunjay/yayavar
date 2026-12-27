@@ -1,7 +1,7 @@
 // The detail sheet of one custom: a painting on the left, the reading on the right.
 import { h, s, asList, mediaImage, creditText, swipeDown } from './dom.js';
-import { patternArt, cornerOrnament, glyph } from './art.js';
-import { UI, TAGS, MONTHS, MONTHS_SHORT, GROUPS } from './strings.js';
+import { glyph } from './art.js';
+import { TAGS, MONTHS, MONTHS_SHORT } from './strings.js';
 
 const HEADINGS = {
   belief: 'मान्यता', practice: 'प्रथा', etiquette: 'मर्यादा', food: 'प्रसाद', when: 'कब', where: 'कहाँ', links: 'और पढ़ें',
@@ -30,6 +30,7 @@ export function monthWheel(months, current, label, centre) {
 }
 
 export function createSheet(ctx, library) {
+  const { ui, art: pictures } = library;
   const dialog = h('dialog', { class: 'lok-sheet', 'aria-labelledby': 'lok-sheet-title' });
   const grab = h('div', { class: 'lok-grab', 'aria-hidden': 'true' });
   let items = [];
@@ -40,7 +41,7 @@ export function createSheet(ctx, library) {
   const current = () => items[index] || null;
 
   function heading(key) {
-    const local = t(UI[key]);
+    const local = t(ui[key]);
     return h('h3', { class: 'lok-h' }, h('span', { class: 'lok-h-deva', lang: 'hi' }, HEADINGS[key]),
       ctx.lang() === 'hi' ? null : h('span', { class: 'lok-h-sub' }, local));
   }
@@ -53,13 +54,13 @@ export function createSheet(ctx, library) {
 
   function art(custom) {
     const entry = library.mediaFor(custom);
-    const fallback = () => patternArt(custom.group, custom.id, 'meet');
+    const fallback = () => pictures.patternArt(custom.group, custom.id, 'meet');
     const node = entry ? mediaImage(ctx, entry, fallback, { loading: 'eager' }) : fallback();
     const [primary, secondary] = library.names(custom);
-    const group = GROUPS.find(([key]) => key === custom.group)?.[1];
+    const group = library.groups.find(([key]) => key === custom.group)?.[1];
     return h('div', { class: `lok-sheet-art lok-g-${custom.group}` },
       node,
-      h('div', { class: 'lok-frame', 'aria-hidden': 'true' }, cornerOrnament(), cornerOrnament(), cornerOrnament(), cornerOrnament()),
+      h('div', { class: 'lok-frame', 'aria-hidden': 'true' }, Array.from({ length: 4 }, () => pictures.cornerOrnament())),
       h('div', { class: 'lok-sheet-name' },
         h('p', { class: 'lok-pill' }, glyph(custom.group), t(group)),
         h('h2', { id: 'lok-sheet-title' }, primary),
@@ -72,7 +73,7 @@ export function createSheet(ctx, library) {
   function body(custom) {
     const months = Array.isArray(custom.months) ? custom.months : [];
     const month = ctx.now().getMonth() + 1;
-    const monthNames = months.length ? months.map((m) => t(MONTHS[m - 1])).join(', ') : t(UI.allYear);
+    const monthNames = months.length ? months.map((m) => t(MONTHS[m - 1])).join(', ') : t(ui.allYear);
     const place = custom.place && library.places.get(custom.place);
     const placeName = place ? (ctx.lang() === 'hi' ? place.name?.hi : place.name?.en) || custom.place : custom.place;
     const tag = TAGS[custom.tag] ? h('span', { class: `tag tag-${custom.tag}` }, t(TAGS[custom.tag])) : null;
@@ -95,7 +96,7 @@ export function createSheet(ctx, library) {
         h('button', {
           type: 'button', class: 'lok-map',
           on: { click: () => { close(false); ctx.navigate('yatra', { place: custom.place }); } },
-        }, glyph('yatra'), h('span', {}, t(UI.seeOnMap).replace('{p}', placeName)), h('span', { class: 'lok-arrow', 'aria-hidden': 'true' }, '→')),
+        }, glyph('yatra'), h('span', {}, t(ui.seeOnMap).replace('{p}', placeName)), h('span', { class: 'lok-arrow', 'aria-hidden': 'true' }, '→')),
       ) : null,
       links.length ? h('section', { class: 'lok-sec lok-sec-links' }, heading('links'),
         h('ul', {}, links.map((l) => h('li', {}, h('a', { href: l.url }, l.label || l.url, h('span', { 'aria-hidden': 'true' }, ' ↗')))))) : null,
@@ -107,7 +108,7 @@ export function createSheet(ctx, library) {
     const step = (delta, key) => {
       const other = items[(index + delta + items.length) % items.length];
       return h('button', { type: 'button', class: `lok-step lok-step-${key}`, on: { click: () => go(delta) } },
-        h('span', { class: 'lok-step-label' }, delta < 0 ? `← ${t(UI.prev)}` : `${t(UI.next)} →`),
+        h('span', { class: 'lok-step-label' }, delta < 0 ? `← ${t(ui.prev)}` : `${t(ui.next)} →`),
         h('span', { class: 'lok-step-name' }, library.names(other)[0]));
     };
     return h('nav', { class: 'lok-pager' }, step(-1, 'prev'), h('span', { class: 'lok-count' }, `${index + 1} / ${items.length}`), step(1, 'next'));
@@ -116,7 +117,7 @@ export function createSheet(ctx, library) {
   function render() {
     const custom = current();
     if (!custom) return;
-    const closeButton = h('button', { type: 'button', class: 'lok-close', 'aria-label': t(UI.close), title: t(UI.close), on: { click: () => close(true) } },
+    const closeButton = h('button', { type: 'button', class: 'lok-close', 'aria-label': t(ui.close), title: t(ui.close), on: { click: () => close(true) } },
       s('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, s('path', { d: 'M6 6l12 12M18 6L6 18', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.8, 'stroke-linecap': 'round' })));
     dialog.replaceChildren(grab, h('div', { class: 'lok-sheet-inner' }, art(custom), h('div', { class: 'lok-sheet-read' }, body(custom), pager())), closeButton);
     const inner = dialog.querySelector('.lok-sheet-inner');

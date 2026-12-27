@@ -202,11 +202,8 @@ html[lang="hi"] #view-aaj *, #view-aaj [lang="hi"] { letter-spacing: normal; } /
 }
 .aaj-seat-art { position: relative; width: 100%; max-width: 420px; margin: 0 auto; padding: 8px 10px 0; }
 .aaj-descent { display: block; width: 100%; height: auto; overflow: visible; }
-.aaj-peak { fill: #3b4876; }
-.aaj-snowcap { fill: #f3f2fb; }
 .aaj-way { fill: none; stroke: var(--gold); stroke-width: 1.8; stroke-dasharray: 1 6; stroke-linecap: round; }
 .aaj-way-start { fill: var(--gold); }
-.aaj-village path { fill: none; stroke: #f6e7c4; stroke-width: 1.5; stroke-linejoin: round; }
 .aaj-ground { stroke: rgba(246, 230, 200, .14); }
 .aaj-alt { position: absolute; font-size: 11px; color: var(--mist); }
 .aaj-alt.high { left: 30%; top: 12px; }

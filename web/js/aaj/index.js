@@ -1,16 +1,16 @@
-// Aaj: the day's sky over a chosen dham. Panchang computed on the device, a painted moon and sky,
-// the winter seats, live shrine weather, this month's customs and the official yatra portals.
-import { h, s, asList, loadOptional, phoneQuery } from '../lok/dom.js';
+// Aaj: the day's sky over a chosen place. Panchang computed on the device, a painted moon and sky,
+// the winter seats, live weather, this month's customs and the official portals.
+import { h, s, asList, loadOptional, loadWords, loadArt, phoneQuery } from '../lok/dom.js';
 import { computeDay, instant, altitudes, civilDate, civilKey, addDays, weekday, karanaName, IST_MS } from './panchang.js';
 import {
-  UI, PAKSHA, NAKSHATRA, YOGA, KARANA, VARA, MONTH, ADHIK, SOLAR, RASHI, RITU, tithiName, weatherKind,
+  UI as WORDS, PAKSHA, NAKSHATRA, YOGA, KARANA, VARA, MONTH, ADHIK, RASHI, RITU, tithiName, weatherKind,
 } from './strings.js';
 import { createMoon } from './moon.js';
-import { paintSky, timeBand } from './sky.js';
+import { PLAIN_ART, timeBand } from './art.js';
 import { drawCycle } from './daycycle.js';
 import { createWeather } from './weather.js';
 import { createDrawer } from './drawer.js';
-import { withPlaces } from './shrines.js';
+import { watchedPlaces, metres } from './shrines.js';
 import { reflectSection, winterSection, customsSection, portalsSection } from './sections.js';
 
 let astronomy = null;
@@ -35,17 +35,21 @@ export async function mount(root, ctx) {
   const fill = (template, values) => t(template).replace(/\{(\w)\}/g, (_, key) => values[key] ?? '');
   const roman = (name) => (ctx.lang() === 'hl' ? name.hl : name.en);
 
-  const [placesData, seasons, customsData, versesData, mediaData, A] = await Promise.all([
+  const [placesData, seasons, customsData, versesData, mediaData, A, UI] = await Promise.all([
     ...['places', 'seasons', 'customs', 'verses', 'media'].map((name) => loadOptional(ctx, name)),
     loadAstronomy().catch((error) => { console.error(error); return null; }),
+    loadWords(ctx, 'ui-aaj', WORDS),
   ]);
+  const art = { ...PLAIN_ART, ...await loadArt(ctx, UI.art) };
   const places = new Map(asList(placesData, 'places').map((p) => [p.id, p]));
   const customs = asList(customsData, 'customs');
   const verses = asList(versesData, 'verses');
   const media = asList(mediaData, 'photos').filter((m) => m.file);
-  const shrines = withPlaces(places);
+  const shrines = watchedPlaces(UI.shrines, places, ctx.theme?.home);
+  const solarMonths = UI.solarMonths || MONTH;
 
-  const state = { dham: shrines.find((p) => p.id === ctx.prefs.get('aaj.dham', 'kedarnath')) || shrines[0], key: '', sig: '', band: '', day: null, series: null };
+  const preferred = ctx.prefs.get('aaj.dham', ctx.theme?.home?.place);
+  const state = { dham: shrines.find((p) => p.id === preferred) || shrines[0], key: '', sig: '', band: '', day: null, series: null };
   const phone = phoneQuery();
 
   /* ---------- time words ---------- */
@@ -76,7 +80,7 @@ export async function mount(root, ctx) {
   const sky = h('canvas', { class: 'aaj-sky', 'aria-hidden': 'true' });
   const twinkle = h('div', { class: 'aaj-twinkle', 'aria-hidden': 'true' },
     Array.from({ length: 34 }, (_, i) => h('i', { vars: { '--x': `${(i * 61.8) % 100}%`, '--y': `${(i * 37.7) % 46}%`, '--d': `${(i % 9) * 0.7}s`, '--s': `${1 + (i % 3)}px` } })));
-  const mist = h('div', { class: 'aaj-mist', 'aria-hidden': 'true' });
+  const mist = h('div', { class: 'aaj-mist', 'aria-hidden': 'true', hidden: !(ctx.theme?.effects?.mist > 0) });
   const snowCanvas = h('canvas', { class: 'aaj-snow', 'aria-hidden': 'true' });
   const whenColumn = h('div', { class: 'aaj-when' });
   const dhamButton = h('button', { type: 'button', class: 'aaj-dham', 'aria-haspopup': 'dialog', on: { click: () => openDhams() } });
@@ -109,7 +113,7 @@ export async function mount(root, ctx) {
   const bottomfade = h('div', { class: 'aaj-bottomfade', 'aria-hidden': 'true' });
 
   const sections = { reflect: h('div'), winter: h('div'), customs: h('div'), portals: h('div') };
-  const weather = createWeather({ ctx, shrines, formatTime: clock, onPick: (id) => pick(id, true), onUpdate: () => updateSnow() });
+  const weather = createWeather({ ctx, shrines, UI, formatTime: clock, onPick: (id) => pick(id, true), onUpdate: () => updateSnow() });
   const scroller = h('div', { class: 'aaj-scroll' }, hero, sections.reflect, sections.winter, weather.element, sections.customs, sections.portals);
   root.classList.add('aaj');
   root.replaceChildren(scroller, topfade, bottomfade, peek, dhamDrawer.element, panchangDrawer.element);
@@ -169,7 +173,7 @@ export async function mount(root, ctx) {
       const adhik = day.lunar.adhik ? ADHIK : null;
       const paksha = PAKSHA_SHORT[day.shukla ? 0 : 1];
       const tithi = tithiName(day.tithi);
-      const solar = SOLAR[day.solar.month];
+      const solar = solarMonths[day.solar.month];
       const sankranti = RASHI[day.solar.rashi];
       parts.push(
         h('div', { class: 'aaj-lunar' },
@@ -180,7 +184,7 @@ export async function mount(root, ctx) {
         h('div', { class: 'aaj-gate' },
           h('b', {}, String(day.solar.gate)),
           h('div', {},
-            h('p', { class: 'aaj-gate-deva', lang: 'hi' }, `गते ${solar.hi}`),
+            h('p', { class: 'aaj-gate-deva', lang: 'hi' }, `${UI.gateDay.hi} ${solar.hi}`),
             h('p', { class: 'aaj-gate-note' }, `${t(UI.solar)} ${lang === 'hi' ? '' : `${roman(solar)} `}· ${fill(UI.gateNote, {
               r: lang === 'hi' ? sankranti.hi : roman(sankranti),
               d: dateText(day.solar.sankranti, { day: 'numeric', month: lang === 'hi' ? 'long' : 'short' }),
@@ -191,14 +195,14 @@ export async function mount(root, ctx) {
         parts.push(h('p', { class: 'aaj-presunrise' }, fill(UI.beforeSunrise, { v: lang === 'hi' ? VARA[(day.vara + 6) % 7].hi : roman(VARA[(day.vara + 6) % 7]) })));
       }
     }
-    const altitude = `${state.dham.alt.toLocaleString('en-IN')} m`;
+    const altitude = metres(state.dham.alt);
     dhamButton.replaceChildren(
-      s('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, s('path', { d: 'M2 20l7-12 4 6 2-3 7 9z', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.6, 'stroke-linejoin': 'round' })),
+      s('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, s('path', { d: art.placeIcon, fill: 'none', stroke: 'currentColor', 'stroke-width': 1.6, 'stroke-linejoin': 'round' })),
       h('span', {}, h('small', {}, t(UI.dham)), h('b', {}, lang === 'hi' ? state.dham.name.hi : state.dham.name.en)),
       h('em', {}, altitude),
       h('span', { class: 'aaj-caret', 'aria-hidden': 'true' }, '▾'),
     );
-    dhamButton.setAttribute('aria-label', `${t(UI.chooseDham)}: ${state.dham.name.en}, ${altitude}`);
+    dhamButton.setAttribute('aria-label', `${t(UI.chooseDham)}: ${[state.dham.name.en, altitude].filter(Boolean).join(', ')}`);
     const focused = document.activeElement === dhamButton;
     whenColumn.replaceChildren(...parts.filter(Boolean), dhamButton);
     if (focused) dhamButton.focus({ preventScroll: true });
@@ -260,7 +264,7 @@ export async function mount(root, ctx) {
     root.style.setProperty('--moonlight', now.illumination.toFixed(3));
   }
 
-  /* Turning the ring shows the moon of any tithi, with what the hills do on it. */
+  /* Turning the ring shows the moon of any tithi, with what people do on it. */
   let preview = 0;
   function showPreview(n) {
     preview = n;
@@ -433,11 +437,11 @@ export async function mount(root, ctx) {
     const dayOfYear = Math.round((Date.UTC(civil.y, civil.m - 1, civil.d) - Date.UTC(civil.y, 0, 1)) / 864e5);
     const next = {
       reflect: state.day ? reflectSection(ctx, {
-        seasons, verses, sunriseTithi: state.day.tithi, nowTithi: instant(A, now).tithi, band: timeBand(now), month, dayOfYear,
+        UI, seasons, verses, sunriseTithi: state.day.tithi, nowTithi: instant(A, now).tithi, band: timeBand(now), month, dayOfYear,
       }) : h('div'),
-      winter: winterSection(ctx, { seasons, places, month }),
-      customs: customsSection(ctx, { customs, media, month }),
-      portals: portalsSection(ctx),
+      winter: winterSection(ctx, { UI, art, seasons, places, month }),
+      customs: customsSection(ctx, { UI, art, customs, media, month }),
+      portals: portalsSection(ctx, UI),
     };
     for (const [key, node] of Object.entries(next)) {
       sections[key].replaceWith(node);
@@ -455,7 +459,7 @@ export async function mount(root, ctx) {
     if (!width || (!force && size === state.band)) return;
     state.band = size;
     hero.dataset.band = band;
-    paintSky(sky, width, height, band);
+    art.paintSky(sky, width, height, band);
   }
 
   let flakes = [];
@@ -505,7 +509,7 @@ export async function mount(root, ctx) {
       on: { click: () => { dhamDrawer.close(); pick(shrine.id); dhamButton.focus({ preventScroll: true }); } },
     },
     h('span', {}, lang === 'hi' ? shrine.name.hi : shrine.name.en, h('small', {}, lang === 'hi' ? shrine.name.en : shrine.name.hi)),
-    h('em', {}, `${shrine.alt.toLocaleString('en-IN')} m`)));
+    h('em', {}, metres(shrine.alt))));
     const list = h('div', { class: 'aaj-dham-list', role: 'listbox', 'aria-label': t(UI.chooseDham) }, options);
     list.addEventListener('keydown', (event) => {
       const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];

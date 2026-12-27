@@ -1,7 +1,8 @@
-// Live model weather for the shrines from Open-Meteo (CC BY 4.0): one batched request, cached for
-// half an hour, only while online, with animated glyphs and honest labels.
+// Live model weather for the theme's places from Open-Meteo (CC BY 4.0): one batched request, cached
+// for half an hour, only while online, with animated glyphs and honest labels.
 import { h, s, hash, rng } from '../lok/dom.js';
-import { UI, weatherKind } from './strings.js';
+import { weatherKind } from './strings.js';
+import { metres } from './shrines.js';
 
 const TTL = 30 * 60e3;
 const CACHE = 'aaj.weather';
@@ -44,7 +45,8 @@ export function weatherGlyph(kind, isDay) {
 async function request(shrines) {
   const join = (key) => shrines.map((p) => p[key]).join(',');
   const url = 'https://api.open-meteo.com/v1/forecast'
-    + `?latitude=${join('lat')}&longitude=${join('lon')}&elevation=${join('alt')}`
+    + `?latitude=${join('lat')}&longitude=${join('lon')}`
+    + (shrines.every((p) => Number.isFinite(p.alt)) ? `&elevation=${join('alt')}` : '')
     + '&current=temperature_2m,apparent_temperature,weather_code,snowfall,is_day&hourly=snow_depth&timezone=Asia%2FKolkata&forecast_days=1';
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 12000);
@@ -80,8 +82,10 @@ async function request(shrines) {
 
 /* ---------- section ---------- */
 
-export function createWeather({ ctx, shrines, onPick, onUpdate, formatTime }) {
+export function createWeather({ ctx, shrines, onPick, onUpdate, formatTime, UI }) {
   const t = (v) => ctx.t(v);
+  // Readings are only reused for the same places.
+  const sig = shrines.map((p) => `${p.id}@${p.lat},${p.lon},${p.alt}`).join(';');
   let cache = ctx.prefs.get(CACHE, null);
   let selected = null;
   let timer = 0;
@@ -102,7 +106,7 @@ export function createWeather({ ctx, shrines, onPick, onUpdate, formatTime }) {
   title.id = 'aaj-wx-title';
 
   const age = () => (cache ? ctx.now().getTime() - cache.at : Infinity);
-  const fresh = () => age() >= 0 && age() < TTL;
+  const fresh = () => cache?.sig === sig && age() >= 0 && age() < TTL;
 
   function temperatureTone(temp) {
     if (temp <= -10) return 'bitter';
@@ -133,7 +137,7 @@ export function createWeather({ ctx, shrines, onPick, onUpdate, formatTime }) {
     const entry = cache?.entries?.[shrine.id];
     const lang = ctx.lang();
     const [primary, secondary] = lang === 'hi' ? [shrine.name.hi, shrine.name.en] : [shrine.name.en, shrine.name.hi];
-    const altitude = `${shrine.alt.toLocaleString('en-IN')} m`;
+    const altitude = metres(shrine.alt);
     const [kind, label] = entry ? weatherKind(entry.code) : [null, null];
     const round = (v) => `${Math.round(v) || 0}°`;
     return h('button', {
@@ -192,7 +196,7 @@ export function createWeather({ ctx, shrines, onPick, onUpdate, formatTime }) {
     failed = false;
     render();
     try {
-      cache = { at: ctx.now().getTime(), entries: await request(shrines) };
+      cache = { at: ctx.now().getTime(), sig, entries: await request(shrines) };
       ctx.prefs.set(CACHE, cache);
     } catch (error) {
       console.warn(error);

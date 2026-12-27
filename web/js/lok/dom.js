@@ -43,6 +43,22 @@ export function rng(seed) {
 /** The content files may be missing or still being written; treat that as "no data". */
 export const loadOptional = (ctx, name) => ctx.load(name).catch(() => null);
 
+/** A view's words: the plain defaults, overridden key by key by the theme's content/<name>.json. */
+export async function loadWords(ctx, name, defaults) {
+  return { ...defaults, ...await loadOptional(ctx, name) };
+}
+
+/** The theme's art module, when its ui file names one ("art"); callers keep their plain versions otherwise. */
+export async function loadArt(ctx, path) {
+  if (!path) return {};
+  try {
+    return (await import(new URL(ctx.asset(path), document.baseURI).href)).default || {};
+  } catch (error) {
+    console.warn(error);
+    return {};
+  }
+}
+
 export function asList(data, key) {
   const list = Array.isArray(data) ? data : data?.[key];
   return Array.isArray(list) ? list.filter((item) => item && typeof item === 'object') : [];

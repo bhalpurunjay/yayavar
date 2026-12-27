@@ -112,7 +112,7 @@ function sunsetOn(A, civil, observer) {
   return found ? found.date : addMs(istMidnight(civil), 18 * HOUR);
 }
 
-/** Saur (solar) month and its "gate" day, counted from the sankranti as in the hill panchangs. */
+/** Saur (solar) month and its "gate" day, counted from the sankranti. */
 function solarMonth(A, civil, observer) {
   const rashiAt = (t) => Math.floor(siderealSun(A, t) / 30);
   const today = sunsetOn(A, civil, observer);

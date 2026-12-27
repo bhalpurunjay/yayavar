@@ -65,6 +65,10 @@ async function loadTheme() {
   const id = list.some((entry) => entry.id === wanted) ? wanted : list[0].id;
   themeBase = `themes/${id}/`;
   theme = await getJSON(asset('theme.json'));
+  // A theme may recolour the design tokens in css/base.css, e.g. { "kesari": "#f28a1f" }.
+  for (const [token, value] of Object.entries(theme.palette || {})) {
+    document.documentElement.style.setProperty(`--${token}`, value);
+  }
 }
 
 function load(name) {
@@ -277,7 +281,7 @@ async function openAbout() {
   dialog.replaceChildren(
     close,
     el('h2', { id: 'about-title', textContent: 'यायावर · Yayavar' }),
-    el('p', { textContent: ui('about.intro') }),
+    el('p', { textContent: theme?.about ? ctx.t(theme.about) : ui('about.intro') }),
     el('h3', { textContent: ui('about.awake') }),
     el('ul', {}, ...(state.web ? ['about.screen1', 'about.screen2'] : ['about.awake1', 'about.awake2', 'about.awake3'])
       .map((k) => el('li', { textContent: ui(k) }))),

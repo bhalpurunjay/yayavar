@@ -1,6 +1,35 @@
 // Drawing primitives for the generative art. Backgrounds and grounds are painted far beyond the
 // 400 x 300 frame so a picture can also be shown uncropped ("meet") in a tall panel.
-import { s } from './dom.js';
+// Self-contained, so the theme folder depends on nothing in the app's code.
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+export function s(tag, attrs, ...children) {
+  const node = document.createElementNS(SVG_NS, tag);
+  for (const [key, value] of Object.entries(attrs || {})) {
+    if (value != null && value !== false) node.setAttribute(key, value === true ? '' : String(value));
+  }
+  for (const child of children.flat(Infinity)) {
+    if (child != null && child !== false) node.append(child);
+  }
+  return node;
+}
+
+/** Stable 32-bit hash of a string, for seeding the paintings. */
+export function hash(text) {
+  let h1 = 2166136261;
+  for (let i = 0; i < text.length; i++) h1 = Math.imul(h1 ^ text.charCodeAt(i), 16777619);
+  return h1 >>> 0;
+}
+
+export function rng(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
 
 let uid = 0;
 export const nextId = (prefix) => `${prefix}-${++uid}`;
