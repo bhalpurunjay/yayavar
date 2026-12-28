@@ -2,7 +2,7 @@
 const TTL = 30 * 60 * 1000;
 const cache = new Map();
 
-export function weatherFor(place, signal) {
+export function weatherFor(place) {
   const hit = cache.get(place.id);
   if (hit && Date.now() - hit.at < TTL) return hit.promise;
   const params = new URLSearchParams({
@@ -12,7 +12,8 @@ export function weatherFor(place, signal) {
     timezone: 'auto',
   });
   if (place.alt) params.set('elevation', String(Math.round(place.alt)));
-  const promise = fetch(`https://api.open-meteo.com/v1/forecast?${params}`, { signal, referrerPolicy: 'no-referrer' })
+  // The request is cached and shared by card re-renders, so a re-render must not cancel it.
+  const promise = fetch(`https://api.open-meteo.com/v1/forecast?${params}`, { signal: AbortSignal.timeout(15000), referrerPolicy: 'no-referrer' })
     .then((r) => {
       if (!r.ok) throw new Error(`weather ${r.status}`);
       return r.json();
