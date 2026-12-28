@@ -30,7 +30,7 @@ function paintSky(canvas, w, h, band) {
   context.setTransform(dpr, 0, 0, dpr, 0, 0);
   const horizon = Math.min(h, window.innerHeight) * 0.86;
   const gradient = context.createLinearGradient(0, 0, 0, horizon);
-  sky.stops.forEach((color, i) => gradient.addColorStop(i / (sky.stops.length - 1), color));
+  sky.stops.forEach((color, i) => { gradient.addColorStop(i / (sky.stops.length - 1), color); });
   context.fillStyle = gradient;
   context.fillRect(0, 0, w, h);
   const random = rng(1008);

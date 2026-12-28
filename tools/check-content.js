@@ -41,7 +41,7 @@ function list(where, value, min = 1) {
   return Array.isArray(value) ? value : [];
 }
 
-const texts = (where, value) => list(where, value).forEach((item, i) => text(`${where}[${i}]`, item));
+const texts = (where, value) => list(where, value).forEach((item, i) => { text(`${where}[${i}]`, item); });
 
 function oneOf(where, value, allowed) {
   if (!allowed.includes(value)) fail(where, `unknown value "${value}"`);
@@ -116,7 +116,7 @@ for (const route of routes) {
   text(`${at}.name`, route.name);
   text(`${at}.intro`, route.intro);
   if (!/^#[0-9a-f]{6}$/i.test(route.color || '')) fail(`${at}.color`, 'expected #rrggbb');
-  list(`${at}.stops`, route.stops).forEach((stop) => knownPlace(`${at}.stops`, stop));
+  list(`${at}.stops`, route.stops).forEach((stop) => { knownPlace(`${at}.stops`, stop); });
 }
 
 const customs = readJSON('content/customs.json')?.customs || [];
@@ -142,7 +142,7 @@ for (const verse of verses) {
   text(`${at}.meaning`, verse.meaning);
   text(`${at}.source`, verse.source);
   https(`${at}.url`, verse.url);
-  list(`${at}.moods`, verse.moods).forEach((mood) => oneOf(`${at}.moods`, mood, MOODS));
+  list(`${at}.moods`, verse.moods).forEach((mood) => { oneOf(`${at}.moods`, mood, MOODS); });
 }
 
 const seasons = readJSON('content/seasons.json');
@@ -183,7 +183,7 @@ for (const [kind, items] of [['photos', photos], ['art', media?.art || []]]) {
     if (kind === 'art') {
       text(`${at}.subject`, item.subject);
     } else {
-      list(`${at}.times`, item.times).forEach((band) => oneOf(`${at}.times`, band, BANDS));
+      list(`${at}.times`, item.times).forEach((band) => { oneOf(`${at}.times`, band, BANDS); });
       if (!Array.isArray(item.focal) || item.focal.length !== 2 || item.focal.some((v) => !(v >= 0 && v <= 1))) {
         fail(`${at}.focal`, 'expected [x, y] between 0 and 1');
       }

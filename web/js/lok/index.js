@@ -87,7 +87,7 @@ export async function mount(root, ctx) {
   const observer = 'IntersectionObserver' in window
     ? new IntersectionObserver((entries) => {
       entries.filter((e) => e.isIntersecting).forEach((entry, i) => {
-        entry.target.style.setProperty('--delay', `${Math.min(i, 8) * 55}ms`);
+        /** @type {HTMLElement} */ (entry.target).style.setProperty('--delay', `${Math.min(i, 8) * 55}ms`);
         entry.target.classList.add('is-in');
         observer.unobserve(entry.target);
       });
@@ -161,7 +161,8 @@ export async function mount(root, ctx) {
         h('span', {}, t(ui.atPlace).replace('{p}', name)), h('span', { 'aria-hidden': 'true' }, '✕'));
     }
     const scrollLeft = bar.querySelector('.lok-filters')?.scrollLeft || 0;
-    const focused = bar.contains(document.activeElement) ? document.activeElement.dataset.group || document.activeElement.className : null;
+    const active = /** @type {HTMLElement} */ (document.activeElement);
+    const focused = bar.contains(active) ? active.dataset.group || active.className : null;
     bar.replaceChildren(h('div', { class: 'lok-bar-inner' }, toolbar, placeChip, season));
     bar.hidden = !loaded;
     toolbar.scrollLeft = scrollLeft;
@@ -317,7 +318,7 @@ export async function mount(root, ctx) {
     setLang() {
       const top = scroller.scrollTop;
       renderAll();
-      cardsById.forEach((node) => node.classList.add('is-in'));
+      cardsById.forEach((node) => { node.classList.add('is-in'); });
       scroller.scrollTop = top;
       sheet.refresh();
     },

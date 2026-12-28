@@ -76,7 +76,7 @@ export const UI = {
   yoga: L('Yoga', 'योग', 'Yog'),
   karana: L('Karana', 'करण', 'Karan'),
   till: L('till {t}', '{t} तक', '{t} tak'),
-  then: L('then {x}', 'फिर {x}', 'phir {x}'),
+  thenNext: L('then {x}', 'फिर {x}', 'phir {x}'),
   allDay: L('all day', 'पूरे दिन', 'poore din'),
   tomorrow: L('tomorrow', 'कल', 'kal'),
   month: L('Month', 'मास', 'Maas'),

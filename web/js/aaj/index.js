@@ -353,7 +353,7 @@ export async function mount(root, ctx) {
       detail = fill(UI.till, { t: when(current.end, true) });
       if (next) {
         const after = nameOf(next.index);
-        detail += ` · ${fill(UI.then, { x: ctx.lang() === 'hi' ? after.hi : roman(after) })}`;
+        detail += ` · ${fill(UI.thenNext, { x: ctx.lang() === 'hi' ? after.hi : roman(after) })}`;
       }
     }
     // The day is named by its tithi at sunrise; say so once a later one is running.

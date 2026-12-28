@@ -176,7 +176,8 @@ export function createWeather({ ctx, shrines, onPick, onUpdate, formatTime, UI }
     refreshButton.disabled = busy || !ctx.online();
     credit.textContent = `${t(UI.attribution)} (CC BY 4.0) ↗`;
     note.textContent = t(UI.estimates);
-    const focused = grid.contains(document.activeElement) ? document.activeElement.dataset.id : null;
+    const focused = grid.contains(document.activeElement)
+      ? /** @type {HTMLElement} */ (document.activeElement).dataset.id : null;
     grid.replaceChildren(...shrines.map(card));
     if (focused) grid.querySelector(`[data-id="${focused}"]`)?.focus({ preventScroll: true });
     status.textContent = statusText();
