@@ -197,9 +197,10 @@ export function createPaths(root, { ctx, tr, onSelect, onStop, onExit, onToggle,
     lamp = el('span', { class: 'yt-lamp', 'aria-hidden': 'true', hidden: true });
     progress.classList.toggle('profiled', !!profile);
     progress.replaceChildren(...[profile ? profileArt() : el('span', { class: 'yt-track' }), ...dots, lamp].filter(Boolean));
-    stats.textContent = profile ? (profile.walked
-      ? tr('journeyStats', { km: format(profile.total), up: format(profile.climb), top: format(profile.max) })
-      : tr('skyStats', { km: format(profile.total), top: format(profile.max) })) : '';
+    const heights = stops.map((p) => p.alt).filter(Number.isFinite);
+    // Only the stops' own altitudes: the drawn line is not the pilgrim road, so no distances or climbs.
+    stats.textContent = heights.length
+      ? tr('stopAltitudes', { lo: format(Math.min(...heights)), hi: format(Math.max(...heights)) }) : '';
   }
 
   /** Places the travelling lamp at distance d (km) along the profile. */

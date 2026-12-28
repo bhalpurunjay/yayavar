@@ -24,13 +24,13 @@ export function pointAt(line, acc, u) {
 
 /**
  * Heights (metres) by distance (km) along the legs. Arced legs (no walking route) are drawn
- * as straight dashed links between the two altitudes and add no climb.
+ * as straight dashed links between the two altitudes.
  */
 export function journeyProfile(legs, stops, heightAt) {
   const altitude = (place, x, z) => place?.alt ?? Math.round(heightAt(x, z));
   const samples = [];
   const marks = [];
-  let d = 0, climb = 0;
+  let d = 0;
   legs.forEach((leg, i) => {
     const acc = measure(leg.line);
     const length = acc[acc.length - 1];
@@ -41,20 +41,14 @@ export function journeyProfile(legs, stops, heightAt) {
       const n = Math.max(2, Math.ceil(length / STEP));
       const heights = [];
       for (let s = 0; s <= n; s++) heights.push(heightAt(...pointAt(leg.line, acc, s / n)));
-      // Light smoothing keeps the climb honest: elevation data is noisy in narrow gorges.
-      const smooth = heights.map((h, s) => (s && s < n ? (heights[s - 1] + 2 * h + heights[s + 1]) / 4 : h));
-      smooth.forEach((h, s) => {
-        samples.push({ d: d + (length * s) / n, alt: h });
-        if (s) climb += Math.max(0, h - smooth[s - 1]);
+      // Light smoothing: elevation data is noisy in narrow gorges.
+      heights.forEach((h, s) => {
+        samples.push({ d: d + (length * s) / n, alt: s && s < n ? (heights[s - 1] + 2 * h + heights[s + 1]) / 4 : h });
       });
     }
     d += length;
     marks.push({ d, alt: altitude(stops[i + 1], ...leg.b) });
   });
   const heights = [...samples.map((s) => s.alt), ...marks.map((m) => m.alt)];
-  return {
-    samples, marks, total: d || 1, climb,
-    walked: legs.some((leg) => !leg.arc),
-    min: Math.min(...heights), max: Math.max(...heights),
-  };
+  return { samples, marks, total: d || 1, min: Math.min(...heights), max: Math.max(...heights) };
 }
