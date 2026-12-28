@@ -169,14 +169,19 @@ export async function mount(root, ctx) {
       .filter((r) => r && r.height && r.top < height / 3).map((r) => r.bottom));
     root.style.setProperty('--yt-top', `${Math.round(header)}px`);
     const dock = compact ? dockProbe.offsetHeight : 0;
+    // The phone sheet leaves this much room under the header, so the journey bar always fits there.
+    const barSpace = compact && journey ? paths.bar.offsetHeight + 16 : 0;
+    root.style.setProperty('--yt-bar-space', `${barSpace}px`);
     const panel = paths.panel;
     let left = 0, right = 0, bottom = 0;
     if (compact) {
       // The card is a bottom sheet (its height includes the dock); journey controls ride on top of it.
-      const sheet = card.open ? card.element.offsetHeight : 0;
+      // A full sheet may still be growing: aim the controls at its final height so they rise with it.
+      const full = card.element.dataset.sheet === 'full' && !card.element.classList.contains('dragging');
+      const sheet = !card.open ? 0 : full ? height - Math.round(header) - barSpace : card.element.offsetHeight;
       const raised = Math.max(dock, sheet);
       root.style.setProperty('--yt-sheet', `${raised - dock}px`);
-      bottom = raised + (journey ? paths.bar.offsetHeight + 16 : 0);
+      bottom = raised + barSpace;
     } else {
       left = panel.classList.contains('collapsed') ? 0 : panel.offsetLeft + panel.offsetWidth;
       right = card.open ? width - card.element.offsetLeft : 0;
