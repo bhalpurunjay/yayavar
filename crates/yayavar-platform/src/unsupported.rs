@@ -27,6 +27,10 @@ impl Power for OsPower {
 #[derive(Debug, Default)]
 pub struct OsSession;
 
+pub fn session() -> OsSession {
+    OsSession
+}
+
 impl Session for OsSession {
     fn input(&mut self) -> Option<Input> {
         None

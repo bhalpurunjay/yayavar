@@ -92,7 +92,7 @@ Then:
 8. `Holders(Ok(true))` → leave locking to Windows. `Ok(false)` or `Err` (logged) → `Lock` (fail secure).
 9. `LockDone(Err)` → log and clear `lock_decided` to retry, at most 3 times per spell. The display stays released, so Windows' own lock still applies.
 
-Errors: a missing registry value means no limit; other read errors keep the last limit. A failed lock-state query counts as unlocked. Unreadable input releases the display.
+Errors: a missing registry value means no limit; other read errors keep the last limit of that source. A failed lock-state query counts as unlocked. Unreadable input releases the display.
 
 `display_control` is false on macOS, which only ever holds the system: no display assertion, private API or lock logic.
 

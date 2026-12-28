@@ -28,7 +28,7 @@ pub fn power(description: &str) -> OsPower {
 }
 
 pub fn session() -> OsSession {
-    OsSession
+    os::session()
 }
 
 pub fn clock() -> SystemClock {

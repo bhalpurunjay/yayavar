@@ -140,7 +140,14 @@ impl Drop for OsPower {
 }
 
 #[derive(Debug, Default)]
-pub struct OsSession;
+pub struct OsSession {
+    /// The last good limit of each inactivity-lock source.
+    lock_limits: [Option<u32>; 3],
+}
+
+pub fn session() -> OsSession {
+    OsSession::default()
+}
 
 impl Session for OsSession {
     fn input(&mut self) -> Option<Input> {
@@ -163,22 +170,25 @@ impl Session for OsSession {
     }
 
     fn lock_limit(&mut self) -> Result<Option<u32>, OsError> {
-        let limits = [
+        let reads = [
             // Device-management lock policy, in minutes.
-            number(LOCAL_MACHINE, DEVICE_LOCK, "MaxInactivityTimeDeviceLock")?
-                .map(|minutes| minutes.saturating_mul(60)),
+            number(LOCAL_MACHINE, DEVICE_LOCK, "MaxInactivityTimeDeviceLock")
+                .map(|minutes| minutes.map(|minutes| minutes.saturating_mul(60))),
             // Group Policy "Interactive logon: Machine inactivity limit", in seconds.
-            number(LOCAL_MACHINE, SYSTEM_POLICIES, "InactivityTimeoutSecs")?,
+            number(LOCAL_MACHINE, SYSTEM_POLICIES, "InactivityTimeoutSecs"),
             screen_saver_lock_seconds(
                 |name| value(CURRENT_USER, SCREEN_SAVER_POLICY, name),
                 |name| value(CURRENT_USER, SCREEN_SAVER, name),
-            )?,
+            ),
         ];
-        Ok(limits
-            .into_iter()
-            .flatten()
-            .filter(|&seconds| seconds > 0)
-            .min())
+        // Each source is kept on its own, so one unreadable value cannot hide the others.
+        for (limit, read) in self.lock_limits.iter_mut().zip(reads) {
+            match read {
+                Ok(seconds) => *limit = seconds.filter(|&seconds| seconds > 0),
+                Err(error) => log::warn!("{error}; keeping that source's last lock limit"),
+            }
+        }
+        Ok(self.lock_limits.into_iter().flatten().min())
     }
 
     fn locked(&mut self) -> bool {
@@ -293,7 +303,8 @@ mod tests {
     #[test]
     fn this_session_can_be_queried() {
         assert!(session_flags().is_some(), "WTSSessionInfoEx query failed");
-        assert!(OsSession.input().is_some());
-        assert!(OsSession.lock_limit().is_ok());
+        let mut os = session();
+        assert!(os.input().is_some());
+        assert!(os.lock_limit().is_ok());
     }
 }
