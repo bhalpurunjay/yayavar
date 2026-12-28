@@ -4984,7 +4984,6 @@ dependencies = [
  "tauri-plugin-opener",
  "tauri-plugin-single-instance",
  "tauri-plugin-window-state",
- "url",
  "yayavar-core",
  "yayavar-mcp",
  "yayavar-platform",

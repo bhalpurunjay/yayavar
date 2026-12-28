@@ -29,7 +29,6 @@ tauri-plugin-notification.workspace = true
 tauri-plugin-opener.workspace = true
 tauri-plugin-single-instance.workspace = true
 tauri-plugin-window-state.workspace = true
-url.workspace = true
 yayavar-core.workspace = true
 yayavar-mcp.workspace = true
 yayavar-platform.workspace = true
