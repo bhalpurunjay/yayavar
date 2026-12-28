@@ -1,0 +1,13 @@
+{
+  "theme": "broken",
+  "steps": [
+    { "request": "initialize", "params": { "protocolVersion": "2025-11-25", "capabilities": {}, "clientInfo": { "name": "parity", "version": "1" } } },
+    { "notify": "notifications/initialized" },
+    { "call": "search_places" },
+    { "call": "get_place", "args": { "id": "alpha" } },
+    { "call": "list_routes" },
+    { "call": "search_customs" },
+    { "call": "get_verse" },
+    { "call": "get_verse", "args": { "mood": "day" } }
+  ]
+}

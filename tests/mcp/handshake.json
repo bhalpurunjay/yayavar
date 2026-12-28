@@ -1,0 +1,20 @@
+{
+  "steps": [
+    { "request": "ping" },
+    { "request": "tools/list" },
+    { "request": "initialize", "params": { "protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": { "name": "parity", "version": "1" } } },
+    { "notify": "notifications/initialized" },
+    { "request": "ping", "id": "a-string-id" },
+    { "request": "tools/list" },
+    { "request": "tools/list", "params": { "cursor": "next" } },
+    { "request": "tools/call", "params": { "name": "fly" } },
+    { "request": "tools/call", "params": { "arguments": {} } },
+    { "request": "tools/call", "params": { "name": "get_verse", "arguments": [] } },
+    { "request": "resources/read", "params": { "uri": "x:y" } },
+    { "request": "no/such" },
+    { "request": "subscriptions/listen", "params": { "notifications": {} } },
+    { "call": "awake_status" },
+    { "call": "allow_sleep", "args": null },
+    { "call": "allow_sleep", "args": { "why": "no" } }
+  ]
+}

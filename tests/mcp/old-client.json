@@ -1,0 +1,9 @@
+{
+  "steps": [
+    { "request": "initialize", "params": { "protocolVersion": "2024-11-05", "capabilities": {}, "clientInfo": { "name": "parity", "version": "1" } } },
+    { "notify": "notifications/initialized" },
+    { "call": "search_places", "args": { "limit": 1 } },
+    { "call": "awake_status", "args": {} },
+    { "call": "get_place", "args": { "id": "nowhere" } }
+  ]
+}

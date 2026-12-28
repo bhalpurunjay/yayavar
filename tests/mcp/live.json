@@ -1,0 +1,17 @@
+{
+  "theme": "live",
+  "steps": [
+    { "request": "initialize", "params": { "protocolVersion": "2025-11-25", "capabilities": {}, "clientInfo": { "name": "parity", "version": "1" } } },
+    { "notify": "notifications/initialized" },
+    { "call": "search_places", "args": { "query": "ganga" } },
+    { "call": "search_places", "args": { "query": "केदार", "lang": "hi" } },
+    { "call": "search_places", "args": { "kind": "prayag", "limit": 50, "lang": "hl" } },
+    { "call": "get_place", "args": { "id": "kedarnath" } },
+    { "call": "get_place", "args": { "id": "badrinath", "lang": "hi" } },
+    { "call": "get_place", "args": { "id": "gangotri", "lang": "hl" } },
+    { "call": "list_routes", "args": { "lang": "hi" } },
+    { "call": "search_customs", "args": { "month": 9 } },
+    { "call": "search_customs", "args": { "query": "devi", "lang": "hl" } },
+    { "call": "search_customs", "args": { "group": "devta", "lang": "hi" } }
+  ]
+}

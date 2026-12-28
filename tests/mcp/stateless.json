@@ -1,0 +1,18 @@
+{
+  "stateless": true,
+  "steps": [
+    { "request": "server/discover" },
+    { "request": "tools/list" },
+    { "call": "get_place", "args": { "id": "alpha" } },
+    { "call": "awake_status" },
+    { "call": "get_place", "args": { "id": "nowhere" } },
+    { "request": "tools/list", "meta": { "io.modelcontextprotocol/protocolVersion": "2001-01-01", "io.modelcontextprotocol/clientCapabilities": {} } },
+    { "request": "tools/list", "meta": { "io.modelcontextprotocol/protocolVersion": "2026-07-28" } },
+    { "request": "tools/list", "meta": { "io.modelcontextprotocol/clientCapabilities": {} } },
+    { "request": "subscriptions/listen" },
+    { "request": "subscriptions/listen", "id": "cancelled", "params": { "notifications": { "toolsListChanged": true } }, "awaits": "notification" },
+    { "request": "subscriptions/listen", "id": "open", "params": { "notifications": {} }, "awaits": "notification" },
+    { "notify": "notifications/cancelled", "params": { "requestId": "cancelled" } },
+    { "request": "tools/list" }
+  ]
+}
