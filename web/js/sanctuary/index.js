@@ -1,5 +1,5 @@
 // Darshan: the living landscape of the home screen. Theme words and motifs come from the theme.
-import { getContext, createNoise, createQuad, programsReady } from './gl.js';
+import { getContext, createNoise, createQuad, programsReady, forgetPrograms } from './gl.js';
 import { createScene } from './scene.js';
 import { createGallery } from './gallery.js';
 import { createHearth } from './hearth.js';
@@ -876,12 +876,16 @@ export async function mount(root, ctx) {
     state.lost = false;
     state.live = false;
     parts?.gallery.dispose();
+    forgetPrograms(gl);
     try {
       initGL();
     } catch (error) {
       console.error(error);
       return;
     }
+    // A hidden view cannot be measured now: forget the old layout so the next one sizes the new parts.
+    state.layoutKey = '';
+    state.clothKey = '';
     relayout(true);
     parts.gallery.setBand(state.band);
     setRunning();

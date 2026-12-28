@@ -113,6 +113,11 @@ export function createProgram(gl, vertexSource, fragmentSource) {
   return handle;
 }
 
+/** Drops programs still waiting to link: after a context loss they belong to the dead context. */
+export function forgetPrograms(gl) {
+  pending.delete(gl);
+}
+
 /** True once every program has finished compiling (at once where parallel compile is unsupported). */
 export function programsReady(gl) {
   const list = pending.get(gl);
