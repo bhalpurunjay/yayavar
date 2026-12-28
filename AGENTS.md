@@ -14,7 +14,12 @@ The cross-platform design and its delivery phases are in [docs/ARCHITECTURE.md](
 | `web/css/` | `base.css` holds the design tokens; one stylesheet per view. |
 | `web/themes/<id>/` | `theme.json`, `content/`, `media/`, `terrain/`. Schemas: [docs/CONTENT.md](docs/CONTENT.md). |
 | `src/`, `build.cmd` | Windows tray launcher and MCP server (C#, compiled with the compiler built into Windows). |
-| `tools/` | `check-content.js` (content checks), `shot.js` (screenshots). |
+| `crates/yayavar-core/` | Pure Rust: keep-awake policy, engine, leases, guide. |
+| `crates/yayavar-platform/` | Windows and macOS implementations of the core's ports. |
+| `crates/yayavar-mcp/` | MCP server library behind `Yayavar --mcp`. |
+| `src-tauri/` | Tauri shell for Windows and macOS: composition root, tray and IPC commands. |
+| `types/` | `generated/` (written from the core by `cargo test`; do not edit) and `globals.d.ts`. |
+| `tools/` | `check-content.js` (content), `shot.js` (screenshots), `web-smoke.js` (views under the app's CSP), `mcp-parity.js` (the Rust MCP server against golden replies and the C# server; sessions in `tests/mcp/`). |
 
 ## Build and check
 
@@ -22,7 +27,23 @@ The cross-platform design and its delivery phases are in [docs/ARCHITECTURE.md](
 .\build.cmd                                   # builds .\Yayavar.exe
 node tools\check-content.js                   # must pass before committing content
 node tools\shot.js --view=darshan --lang=hi --size=390x844 --out=shot.png   # see the file header
+npm ci; npm run lint; npm run typecheck; npm run smoke                      # web and tools
+cargo test -p yayavar-core -p yayavar-platform -p yayavar-mcp               # Rust
+cargo build -p yayavar-mcp --example mcp
+node tools\mcp-parity.js target\debug\examples\mcp.exe --reference=Yayavar.exe   # --update rewrites golden replies
 ```
+
+The Windows, macOS and Tauri builds happen in CI (`.github/workflows/ci.yml`): CI compiles; read the Actions logs
+when it fails.
+
+## Rust layers
+
+- Dependencies point one way: `src-tauri` → `yayavar-mcp` → `yayavar-platform` → `yayavar-core`.
+- The core has no OS calls, I/O, threads or async, and forbids `unsafe`; all `unsafe` lives in the platform crate.
+- Web code reaches the shell only through `web/js/core/bridge.js`.
+- Keep-awake constants (`crates/yayavar-core/src/policy.rs`), mirroring `src/Controller.cs`: window grace 10 s;
+  screen released 5 s and lock 3 s before the inactivity limit; a tick gap over 10 s means sleep; input after 180 s
+  idle retakes the requests; 3 lock retries. The shell ticks every second.
 
 ## MCP
 
