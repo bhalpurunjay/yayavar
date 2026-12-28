@@ -1,7 +1,8 @@
 // HTML place labels projected over the relief, decluttered by importance and hidden behind ridges.
 import { EXAG } from './geo.js';
 
-const TEXT_REACH = [Infinity, 1250, 420, 210];
+// Minor places are named only near the camera, so the great shrines lead.
+const TEXT_REACH = [Infinity, 1250, 135, 90];
 const DOT_REACH = [Infinity, Infinity, 1100, 560];
 const DEFAULT_KIND = { color: '#ffd08a', rank: 2, view: [21, 17], mark: 'dot', major: false };
 
@@ -18,6 +19,7 @@ export function createLabels(layer, { styles, onSelect, onHover, onGrab }) {
   let selected = null;
   let stops = [];
   let occlusionPhase = 0;
+  let shut = { ids: new Set(), text: '' };
 
   function textFor(place) {
     const { en = '', hi = '' } = place.name || {};
@@ -28,10 +30,21 @@ export function createLabels(layer, { styles, onSelect, onHover, onGrab }) {
     const [a, b] = textFor(item.place);
     item.primary.textContent = a;
     item.secondary.textContent = b === a ? '' : b;
-    item.el.setAttribute('aria-label', [a, b].filter(Boolean).join(', '));
+    for (const node of [item.primary, item.secondary]) {
+      if (/[\u0900-\u097F]/.test(node.textContent)) node.lang = 'hi';
+      else node.removeAttribute('lang');
+    }
+    item.shut.textContent = shut.ids.has(item.place.id) ? shut.text : '';
+    item.el.setAttribute('aria-label', [a, b, item.shut.textContent].filter(Boolean).join(', '));
     const tag = item.place.tagline;
     item.tip.textContent = typeof tag === 'string' ? tag : tag?.[lang] ?? tag?.en ?? '';
     item.w = 0;
+  }
+
+  /** Shrines whose doors are shut for the season. */
+  function setClosed(ids, text) {
+    shut = { ids: new Set(ids), text };
+    items.forEach(fill);
   }
 
   function setPlaces(places, terrain) {
@@ -45,10 +58,11 @@ export function createLabels(layer, { styles, onSelect, onHover, onGrab }) {
       el.dataset.mark = style.mark;
       el.style.setProperty('--kind', style.color);
       el.tabIndex = -1;
-      el.innerHTML = '<span class="yt-mark" aria-hidden="true"><i></i></span><span class="yt-name"><b></b><small></small><em></em></span>';
+      el.innerHTML = '<span class="yt-mark" aria-hidden="true"><i></i></span><span class="yt-name"><b></b><small></small><u></u><em></em></span>';
       const item = {
         place, x, z, y: 0, el,
         primary: el.querySelector('b'), secondary: el.querySelector('small'), tip: el.querySelector('em'),
+        shut: el.querySelector('u'),
         mark: el.querySelector('.yt-mark i'),
         rank: styles.rank(place), state: '', w: 0, h: 0, side: 'right', occluded: false, sx: 0, sy: 0,
       };
@@ -76,6 +90,11 @@ export function createLabels(layer, { styles, onSelect, onHover, onGrab }) {
   function setLang(next) {
     lang = next;
     items.forEach(fill);
+  }
+
+  /** Re-reads ground heights (after a close-up patch loads). */
+  function reseat(terrain) {
+    for (const item of items) item.y = (terrain.heightAt(item.x, item.z) * EXAG) / 1000 + 0.12;
   }
 
   function setSelected(id) {
@@ -113,6 +132,8 @@ export function createLabels(layer, { styles, onSelect, onHover, onGrab }) {
   function update(cam, frame, terrain, obstacles, width, height) {
     if (!frame) return;
     occlusionPhase = (occlusionPhase + 1) % 3;
+    // In close views, far-off places would only crowd the horizon.
+    const reach = Math.max(90, frame.viewDist * 6);
     const placed = [];
     const dots = [];
     const hit = (r) => placed.some((q) => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1]);
@@ -143,7 +164,7 @@ export function createLabels(layer, { styles, onSelect, onHover, onGrab }) {
     for (const item of list) {
       const important = item.place.id === selected;
       item.next = 'hidden';
-      if ((item.occluded && !important) || item.depth >= DOT_REACH[item.tier]) continue;
+      if ((item.occluded && !important) || item.depth >= Math.min(DOT_REACH[item.tier], important ? Infinity : reach * 1.6)) continue;
       const dot = [item.sx - 7, item.sy - 7, item.sx + 7, item.sy + 7];
       if (covered(dot) || dots.some((d) => Math.abs(d[0] - item.sx) < 10 && Math.abs(d[1] - item.sy) < 10)) continue;
       item.next = 'dot';
@@ -155,7 +176,7 @@ export function createLabels(layer, { styles, onSelect, onHover, onGrab }) {
 
     for (const item of shown) {
       const dimmed = stops.length > 0 && !stops.includes(item.place.id);
-      if (item.next === 'hidden' || item.depth >= TEXT_REACH[item.tier] || dimmed) continue;
+      if (item.next === 'hidden' || item.depth >= Math.min(TEXT_REACH[item.tier], item.tier ? reach : Infinity) || dimmed) continue;
       if (!item.w) measure(item);
       const { w, h } = item;
       const options = {
@@ -199,6 +220,8 @@ export function createLabels(layer, { styles, onSelect, onHover, onGrab }) {
   return {
     setPlaces,
     setLang,
+    setClosed,
+    reseat,
     setSelected,
     setStops,
     update,

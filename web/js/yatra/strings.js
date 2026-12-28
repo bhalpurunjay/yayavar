@@ -23,6 +23,9 @@ export const STRINGS = {
     'kind.temple': 'Temple', 'kind.peak': 'Peak', 'kind.lake': 'Lake', 'kind.village': 'Village', 'kind.cave': 'Cave',
     'kind.glacier': 'Glacier',
     tagShastra: 'Scripture', tagKatha: 'Legend', tagLok: 'Local belief', tagItihas: 'History',
+    stopAltitudes: 'Stops between {lo} and {hi} m',
+    darshan: 'Full view', credits: 'Map credits', kapat: 'Closed for winter', descent: 'Watch the move down', ascent: 'Watch the return',
+    stopWalk: 'Stop', seatNow: 'Closed for winter · worship continues below', seatOpen: 'Open · back from the winter seat',
   },
   hi: {
     loading: 'नक्शा खुल रहा है…', noMap: 'इस थीम का नक्शा अभी नहीं है।',
@@ -47,6 +50,9 @@ export const STRINGS = {
     'kind.temple': 'मंदिर', 'kind.peak': 'शिखर', 'kind.lake': 'सरोवर', 'kind.village': 'गाँव', 'kind.cave': 'गुफा',
     'kind.glacier': 'हिमनद',
     tagShastra: 'शास्त्र', tagKatha: 'कथा', tagLok: 'लोक-मान्यता', tagItihas: 'इतिहास',
+    stopAltitudes: 'पड़ाव {lo} से {hi} मी की ऊँचाई पर',
+    darshan: 'पूरा दृश्य', credits: 'मानचित्र श्रेय', kapat: 'सर्दियों में बंद', descent: 'नीचे का स्थानांतरण देखें', ascent: 'वापसी देखें',
+    stopWalk: 'रोकें', seatNow: 'सर्दियों में बंद · पूजा नीचे जारी', seatOpen: 'खुला · शीतकालीन स्थान से वापस',
   },
   hl: {
     loading: 'Naksha khul raha hai…', noMap: 'Is theme ka naksha abhi nahi hai.',
@@ -71,6 +77,9 @@ export const STRINGS = {
     'kind.temple': 'Mandir', 'kind.peak': 'Shikhar', 'kind.lake': 'Sarovar', 'kind.village': 'Gaon', 'kind.cave': 'Gufa',
     'kind.glacier': 'Glacier',
     tagShastra: 'Shastra', tagKatha: 'Katha', tagLok: 'Lok-manyata', tagItihas: 'Itihas',
+    stopAltitudes: 'Padaav {lo} se {hi} m ki unchai par',
+    darshan: 'Poora nazaara', credits: 'Map credits', kapat: 'Sardiyon mein band', descent: 'Neeche jaana dekhein', ascent: 'Wapsi dekhein',
+    stopWalk: 'Rokein', seatNow: 'Sardiyon mein band · pooja neeche jaari', seatOpen: 'Khula · sardiyon ke thikane se wapas',
   },
 };
 

@@ -32,9 +32,14 @@ const BANDS = {
 
 const PAGE = '#0b0f1e';
 
+/** A colour as #rrggbbaa. */
+const fade = (hex, a) => `${hex}${Math.round(a * 255).toString(16).padStart(2, '0')}`;
+
+/** One range: the silhouette, then each summit's shaded face and sunward rim, soft towards the foot. */
 function range(context, random, w, controls, { fill, shade, lit, sunX, base }) {
-  const { points, marks } = jagged(random, controls, 5, 0.2);
+  const { points, marks } = jagged(random, controls, 6, 0.24);
   const trace = (list) => list.forEach(([x, y], i) => (i ? context.lineTo(x, y) : context.moveTo(x, y)));
+  context.save();
   context.beginPath();
   trace(points);
   context.lineTo(w + 100, base);
@@ -42,47 +47,52 @@ function range(context, random, w, controls, { fill, shade, lit, sunX, base }) {
   context.closePath();
   context.fillStyle = fill;
   context.fill();
+  context.clip();
 
   for (let i = 1; i < controls.length - 1; i++) {
     const [x, y] = controls[i];
     if (!(y < controls[i - 1][1] && y < controls[i + 1][1])) continue;
     const away = x < sunX ? -1 : 1;
-    const near = away < 0 ? points.slice(marks[i - 1], marks[i] + 1) : points.slice(marks[i], marks[i + 1] + 1).reverse();
-    const far = away < 0 ? points.slice(marks[i], marks[i + 1] + 1) : points.slice(marks[i - 1], marks[i] + 1).reverse();
-    const [vx, vy] = near[0];
-    const drop = vy - y;
-    const spur = jagged(random, [[x, y], [x + away * drop * 0.14, y + drop * 0.5], [x - away * drop * 0.05, y + drop * 0.86], [x + away * drop * 0.3, y + drop * 1.35]], 3, 0.32).points;
-    // shadow flank
+    // the ridge line from the summit down to each side of it
+    const left = points.slice(marks[i - 1], marks[i] + 1).reverse();
+    const right = points.slice(marks[i], marks[i + 1] + 1);
+    const [dark, bright] = away < 0 ? [left, right] : [right, left];
+    const drop = Math.max(24, dark.at(-1)[1] - y);
+    const spur = jagged(random, [[x, y], [x + away * drop * (0.05 + random() * 0.3), y + drop * 0.7], [x + away * drop * (random() * 0.3 - 0.1), y + drop * 1.5]], 4, 0.3).points;
+    const face = context.createLinearGradient(0, y, 0, y + drop * 1.5);
+    face.addColorStop(0, fade(shade, 0.8));
+    face.addColorStop(0.55, fade(shade, 0.5));
+    face.addColorStop(1, fade(shade, 0));
     context.beginPath();
-    trace(near);
-    spur.forEach(([px, py]) => context.lineTo(px, py));
-    context.lineTo(vx, vy + drop * 0.5);
+    trace(dark);
+    context.lineTo(dark.at(-1)[0], y + drop * 1.5);
+    spur.slice().reverse().forEach(([px, py]) => context.lineTo(px, py));
     context.closePath();
-    context.fillStyle = shade;
-    context.globalAlpha = 0.86;
+    context.fillStyle = face;
     context.fill();
-    // catch-light along the sunward crest
+    // catch-light along the sunward crest, fading down the slope
+    const rim = context.createLinearGradient(0, y, 0, y + drop);
+    rim.addColorStop(0, fade(lit, 0.9));
+    rim.addColorStop(1, fade(lit, 0));
     context.beginPath();
-    trace(far.slice(0, Math.ceil(far.length * 0.55)));
-    context.strokeStyle = lit;
-    context.lineWidth = 1.6;
-    context.globalAlpha = 0.75;
+    trace(bright);
+    context.strokeStyle = rim;
+    context.lineWidth = 3.2;
     context.stroke();
-    // gullies
+    // a few gullies down the shaded face
     context.lineCap = 'round';
-    for (let k = 0; k < 4; k++) {
-      const start = y + drop * (0.14 + k * 0.2) + random() * 6;
-      const sx = x - away * (drop * 0.08 + k * drop * 0.17);
+    context.strokeStyle = fade(shade, 0.35);
+    for (let k = 0; k < 3; k++) {
+      const top = y + drop * (0.2 + random() * 0.5);
+      const sx = x + away * drop * (0.1 + random() * 0.6);
+      context.lineWidth = 0.8 + random() * 1.4;
       context.beginPath();
-      context.moveTo(sx, start);
-      context.quadraticCurveTo(sx - away * 5, start + drop * 0.16, sx - away * drop * 0.2, start + drop * 0.44);
-      context.strokeStyle = shade;
-      context.lineWidth = Math.max(0.8, drop / 70 - k * 0.3);
-      context.globalAlpha = 0.55;
+      context.moveTo(sx, top);
+      context.quadraticCurveTo(sx + away * drop * 0.05, top + drop * 0.2, sx + away * drop * (0.08 + random() * 0.2), top + drop * (0.3 + random() * 0.3));
       context.stroke();
     }
-    context.globalAlpha = 1;
   }
+  context.restore();
 }
 
 function ridgePath(context, random, w, h, heights, roughness) {
@@ -153,24 +163,32 @@ export function paintSky(canvas, w, h, bandName) {
   if (band.stars) paintStars(context, random, w, horizon, band.stars, band.milky);
 
   const [color, gx, gy] = band.glow;
-  const glow = context.createRadialGradient(w * gx, horizon * gy, 0, w * gx, horizon * gy, w * 0.42);
+  context.save();
+  context.translate(w * gx, horizon * gy);
+  context.scale(1, 0.42); // the glow hugs the horizon instead of clouding the sky
+  const glow = context.createRadialGradient(0, 0, 0, 0, 0, w * 0.4);
   glow.addColorStop(0, color);
   glow.addColorStop(1, 'rgba(0,0,0,0)');
   context.fillStyle = glow;
-  context.fillRect(0, 0, w, h);
+  context.fillRect(-w, -h, w * 2, h * 2);
+  context.restore();
 
-  const sunX = gx * w;
+  // drawn as if on a wider canvas on tall screens, so the peaks never become spikes
+  const span = Math.max(w, horizon * 1.7);
+  const at = (fx) => fx * span - (span - w) / 2;
+  const sunX = at(gx);
   const y = (f) => horizon * f;
-  const peaks = (list) => list.map(([fx, fy]) => [fx * w, y(fy)]);
-  context.globalAlpha = 0.72;
-  range(context, random, w, peaks([[-0.04, 0.86], [0.07, 0.72], [0.13, 0.8], [0.2, 0.68], [0.29, 0.82], [0.37, 0.74], [0.44, 0.83], [0.52, 0.7], [0.6, 0.82], [0.68, 0.72], [0.76, 0.84], [0.85, 0.69], [0.93, 0.81], [1.04, 0.74]]),
+  const peaks = (list) => list.map(([fx, fy]) => [at(fx), y(fy)]);
+  context.globalAlpha = 0.7;
+  range(context, random, w, peaks([[-0.05, 0.84], [0.04, 0.76], [0.09, 0.79], [0.17, 0.66], [0.23, 0.75], [0.27, 0.72], [0.36, 0.84], [0.47, 0.8], [0.55, 0.86], [0.63, 0.74], [0.68, 0.78], [0.79, 0.67], [0.88, 0.8], [0.93, 0.77], [1.05, 0.83]]),
     { fill: band.far[1], shade: band.far[1], lit: band.far[0], sunX, base: h });
   context.globalAlpha = 1;
-  const snow = context.createLinearGradient(0, y(0.6), 0, y(0.98));
+  const snow = context.createLinearGradient(0, y(0.58), 0, y(0.98));
   snow.addColorStop(0, band.lit);
   snow.addColorStop(0.45, band.far[0]);
   snow.addColorStop(1, band.far[1]);
-  range(context, random, w, peaks([[-0.04, 0.99], [0.06, 0.8], [0.12, 0.9], [0.19, 0.74], [0.27, 0.92], [0.34, 0.84], [0.43, 0.96], [0.55, 0.9], [0.63, 0.97], [0.72, 0.77], [0.79, 0.88], [0.86, 0.71], [0.95, 0.9], [1.04, 0.82]]),
+  // one great massif to the right, lesser summits elsewhere, low under the moon
+  range(context, random, w, peaks([[-0.05, 0.96], [0.05, 0.84], [0.1, 0.9], [0.18, 0.7], [0.215, 0.77], [0.26, 0.74], [0.36, 0.94], [0.46, 0.9], [0.55, 0.97], [0.63, 0.83], [0.66, 0.86], [0.745, 0.6], [0.79, 0.74], [0.82, 0.71], [0.9, 0.89], [0.96, 0.8], [1.06, 0.9]]),
     { fill: snow, shade: band.far[1], lit: band.lit, sunX, base: h });
 
   const haze = context.createLinearGradient(0, y(0.82), 0, y(1.02));
@@ -202,9 +220,9 @@ export function paintSky(canvas, w, h, bandName) {
   }
 
   // melt into the page below
-  const fade = context.createLinearGradient(0, Math.min(h - 40, y(1.08)), 0, h);
-  fade.addColorStop(0, 'rgba(11,15,30,0)');
-  fade.addColorStop(1, PAGE);
-  context.fillStyle = fade;
+  const melt = context.createLinearGradient(0, Math.min(h - 40, y(1.08)), 0, h);
+  melt.addColorStop(0, 'rgba(11,15,30,0)');
+  melt.addColorStop(1, PAGE);
+  context.fillStyle = melt;
   context.fillRect(0, y(1), w, h - y(1));
 }

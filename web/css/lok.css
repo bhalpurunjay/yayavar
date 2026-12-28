@@ -3,7 +3,8 @@
 #view-lok { background: var(--night); }
 .lok { --gutter: clamp(18px, 4.2vw, 96px); --max: 1660px; --tint: 246, 193, 91; }
 .lok button, .lok a { -webkit-tap-highlight-color: transparent; }
-html[lang="hi"] #view-lok * { letter-spacing: normal; } /* spacing splits Devanagari words */
+/* Tiro draws Devanagari smaller and lighter than the Latin display face, so Hindi headings step up. */
+html[lang="hi"] .lok { --deva: 1.1; }
 
 .lok-g-devta { --tint: 246, 193, 91; }
 .lok-g-parv { --tint: 242, 146, 50; }
@@ -64,7 +65,8 @@ html[lang="hi"] #view-lok * { letter-spacing: normal; } /* spacing splits Devana
 @keyframes lok-up { from { opacity: 0; transform: translateY(22px); } }
 
 .lok-eyebrow { margin-bottom: 10px; font-size: 13px; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); }
-.lok-title { font: 400 clamp(48px, 5.3vw, 102px)/1.03 var(--font-display); text-shadow: 0 8px 50px rgba(0, 0, 0, .5); text-wrap: balance; }
+.lok-title { font: 400 calc(clamp(48px, 5.3vw, 102px) * var(--deva, 1))/1.03 var(--font-display); text-shadow: 0 8px 50px rgba(0, 0, 0, .5); text-wrap: balance; }
+html[lang="hi"] .lok-title { line-height: 1.22; }
 .lok-title-deva { margin-top: 10px; font: clamp(20px, 1.7vw, 28px)/1.5 var(--font-display); color: #ffdca0; }
 .lok-lede { max-width: 54ch; margin-top: 14px; font-size: clamp(15px, 1.05vw, 18px); line-height: 1.75; color: rgba(245, 241, 232, .86); }
 
@@ -131,7 +133,7 @@ html[lang="hi"] #view-lok * { letter-spacing: normal; } /* spacing splits Devana
   display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 32px;
   max-width: var(--max); margin: 0 auto 22px; padding: 0 var(--gutter);
 }
-.lok-bm-head h2 { font: 400 clamp(34px, 3.2vw, 56px)/1.14 var(--font-display); }
+.lok-bm-head h2 { font: 400 calc(clamp(34px, 3.2vw, 56px) * var(--deva, 1))/1.2 var(--font-display); }
 .lok-bm-lede { margin-top: 6px; font-size: 15.5px; color: var(--mist); }
 .lok-bm-nav { display: flex; align-items: center; gap: 8px; }
 .lok-bm-rail { display: flex; gap: 2px; margin-right: 6px; padding: 4px; border-radius: 999px; border: 1px solid var(--line); background: rgba(12, 16, 34, .55); }
@@ -269,7 +271,7 @@ html[lang="hi"] #view-lok * { letter-spacing: normal; } /* spacing splits Devana
   border: 1px solid rgba(var(--tint), .5); background: radial-gradient(circle, rgba(var(--tint), .18), rgba(var(--tint), .04));
 }
 .lok-chapter-mark .lok-glyph { width: 27px; height: 27px; }
-.lok-chapter-head h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; font: 400 clamp(28px, 2.4vw, 40px)/1.3 var(--font-display); }
+.lok-chapter-head h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; font: 400 calc(clamp(28px, 2.4vw, 40px) * var(--deva, 1))/1.3 var(--font-display); }
 .lok-chapter-head h2 span { font: 400 .62em var(--font-verse); color: #e9cfa0; opacity: .82; }
 .lok-chapter-head p { font-size: 14.5px; line-height: 1.65; color: var(--mist); opacity: .82; }
 .lok-chapter-count { order: 3; font: 400 34px/1 var(--font-display); color: rgba(var(--tint), .6); }
@@ -388,7 +390,7 @@ html[lang="hi"] #view-lok * { letter-spacing: normal; } /* spacing splits Devana
 .lok-kicker .lok-glyph { width: 18px; height: 18px; }
 .lok-kicker .lok-region { color: var(--mist); opacity: .76; }
 .lok-kicker .lok-region::before { content: '·'; margin-right: 9px; }
-.lok-sheet-head h2 { margin-top: 10px; font: 400 clamp(32px, 3vw, 48px)/1.2 var(--font-display); text-wrap: balance; }
+.lok-sheet-head h2 { margin-top: 10px; font: 400 calc(clamp(32px, 3vw, 48px) * var(--deva, 1))/1.25 var(--font-display); text-wrap: balance; }
 .lok-sheet-head .lok-name-alt { margin-top: 4px; font-size: 18px; }
 .lok-when { margin-top: 14px; font: 18px/1.6 var(--font-display); color: #ffe7bd; }
 .lok-year-wrap { margin-top: 14px; }
@@ -472,7 +474,7 @@ html[lang="hi"] #view-lok * { letter-spacing: normal; } /* spacing splits Devana
   .lok-bm-dot { min-width: 34px; }
 }
 @media (max-height: 820px) and (min-width: 701px) {
-  .lok-title { font-size: clamp(44px, 4.6vw, 70px); }
+  .lok-title { font-size: calc(clamp(44px, 4.6vw, 70px) * var(--deva, 1)); }
   .lok-title-deva { margin-top: 6px; }
   .lok-lede { margin-top: 10px; font-size: 15px; }
   .lok-today { margin-top: 16px; }
@@ -504,7 +506,7 @@ html[lang="hi"] #view-lok * { letter-spacing: normal; } /* spacing splits Devana
   .lok-hero-plate figcaption { width: 100%; font-size: 11px; line-height: 1.5; }
   .lok-hero-plate figcaption b { font-size: 15.5px; }
   .lok-story { min-height: 40px; margin-top: 4px; }
-  .lok-title { font-size: clamp(38px, 11.6vw, 52px); }
+  .lok-title { font-size: calc(clamp(38px, 11.6vw, 52px) * var(--deva, 1)); }
   .lok-title-deva { margin-top: 4px; font-size: 19px; }
   .lok-lede { margin-top: 10px; font-size: 14.5px; line-height: 1.7; }
   .lok-today { margin-top: 18px; }
@@ -528,7 +530,7 @@ html[lang="hi"] #view-lok * { letter-spacing: normal; } /* spacing splits Devana
   .lok-chapter-head > div { flex: 1; min-width: 0; }
   .lok-chapter-mark { width: 44px; height: 44px; }
   .lok-chapter-mark .lok-glyph { width: 22px; height: 22px; }
-  .lok-chapter-head h2 { font-size: 26px; }
+  .lok-chapter-head h2 { font-size: calc(26px * var(--deva, 1)); }
   .lok-chapter-head p { font-size: 13.5px; }
   .lok-chapter-count { align-self: flex-start; font-size: 26px; }
 

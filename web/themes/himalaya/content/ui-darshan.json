@@ -22,26 +22,56 @@
     "hi": "धूनी शांत है। स्क्रीन बंद हो सकती है",
     "hl": "Dhuni shaant hai. Screen band ho sakti hai"
   },
+  "holdHint": {
+    "en": "Press and hold to bank the dhuni",
+    "hi": "धूनी शांत करने के लिए दबाए रखें",
+    "hl": "Dhuni shaant karne ke liye dabaye rakho"
+  },
+  "refused": {
+    "en": "The system refused to keep the laptop awake",
+    "hi": "सिस्टम ने लैपटॉप को जगाए रखने से मना कर दिया",
+    "hl": "System ne laptop jagaye rakhne se mana kar diya"
+  },
+  "litFor": { "en": "Burning for {t}", "hi": "धूनी {t} से प्रज्वलित", "hl": "Dhuni {t} se jal rahi hai" },
+  "justLit": { "en": "Just kindled", "hi": "अभी-अभी प्रज्वलित", "hl": "Abhi-abhi prajwalit" },
   "lamp": { "en": "दीपदान", "hi": "दीपदान", "hl": "दीपदान" },
-  "lampSub": { "en": "Float a lamp", "hi": "गंगा पर दीया", "hl": "Diya bahao" },
+  "lampSub": { "en": "Float a lamp", "hi": "जल में दीया", "hl": "Diya bahao" },
+  "lampSubGhat": { "en": "Light a lamp", "hi": "घाट पर दीया", "hl": "Ghat par diya" },
   "lampButton": {
-    "en": "Float a lamp on the river (D)",
-    "hi": "गंगा पर दीया बहाएँ (D)",
-    "hl": "Ganga par diya bahao (D)"
+    "en": "Float a lamp on the water (D)",
+    "hi": "जल में दीया बहाएँ (D)",
+    "hl": "Paani par diya bahao (D)"
+  },
+  "lampButtonGhat": {
+    "en": "Set a lamp on the ghat (D)",
+    "hi": "घाट पर दीया रखें (D)",
+    "hl": "Ghat par diya rakho (D)"
   },
   "bellButton": { "en": "Ring the temple bell (B)", "hi": "घंटी बजाएँ (B)", "hl": "Ghanti bajao (B)" },
-  "walkLead": { "en": "यात्रा में देखें", "hi": "यात्रा में देखें", "hl": "यात्रा में देखें" },
-  "walk": { "en": "Walk there", "hi": "वहाँ चलें", "hl": "Wahan chalo" },
+  "walkLead": { "en": "Walk there", "hi": "यात्रा में देखें", "hl": "Wahan chalo" },
   "paintedName": { "en": "Himalaya", "hi": "हिमालय", "hl": "Himalaya" },
   "winterSeat": { "en": "Winter seat now", "hi": "शीतकालीन गद्दी", "hl": "Sardiyon ki gaddi" },
-  "hintLead": { "en": "Touch the river", "hi": "नदी को छुएँ", "hl": "Nadi ko chhuo" },
+  "prevView": { "en": "Previous darshan (←)", "hi": "पिछला दर्शन (←)", "hl": "Pichhla darshan (←)" },
+  "nextView": { "en": "Next darshan (→)", "hi": "अगला दर्शन (→)", "hl": "Agla darshan (→)" },
+  "keepView": { "en": "Hold this darshan (H)", "hi": "इसी दर्शन में रहें (H)", "hl": "Isi darshan mein raho (H)" },
+  "kept": { "en": "Holding this darshan", "hi": "यही दर्शन रहेगा", "hl": "Yahi darshan rahega" },
+  "released": { "en": "Darshans will change again", "hi": "दर्शन फिर बदलते रहेंगे", "hl": "Darshan phir badalte rahenge" },
+  "hintLead": { "en": "Touch the river", "hi": "जल को छुएँ", "hl": "Jal ko chhuo" },
+  "hintLeadGhat": { "en": "Touch the ghat", "hi": "घाट को छुएँ", "hl": "Ghat ko chhuo" },
   "hintLamp": { "en": "Float a lamp", "hi": "दीप बहाएँ", "hl": "Diya bahao" },
+  "hintLampGhat": { "en": "Set a lamp", "hi": "दीया रखें", "hl": "Diya rakho" },
   "hintBell": { "en": "Ring the bell", "hi": "घंटी", "hl": "Ghanti" },
   "hintFire": { "en": "Tend the dhuni", "hi": "धूनी", "hl": "Dhuni" },
+  "hintView": { "en": "Change darshan", "hi": "दर्शन बदलें", "hl": "Darshan badlo" },
   "touchHint": {
-    "en": "Tap the river, the bell or the dhuni",
-    "hi": "नदी, घंटी या धूनी को छुएँ",
-    "hl": "Nadi, ghanti ya dhuni ko chhuo"
+    "en": "Swipe for the next darshan. Tap the river, bell or dhuni",
+    "hi": "अगले दर्शन के लिए स्वाइप करें। जल, घंटी या धूनी को छुएँ",
+    "hl": "Agle darshan ke liye swipe karo. Jal, ghanti ya dhuni ko chhuo"
+  },
+  "touchHintGhat": {
+    "en": "Swipe for the next darshan. Tap the ghat, bell or dhuni",
+    "hi": "अगले दर्शन के लिए स्वाइप करें। घाट, घंटी या धूनी को छुएँ",
+    "hl": "Agle darshan ke liye swipe karo. Ghat, ghanti ya dhuni ko chhuo"
   },
   "paksha.shukla": { "en": "Shukla", "hi": "शुक्ल", "hl": "Shukla" },
   "paksha.krishna": { "en": "Krishna", "hi": "कृष्ण", "hl": "Krishna" },

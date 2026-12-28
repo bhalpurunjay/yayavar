@@ -4,6 +4,8 @@ const HOLD = 80;
 const HOLD_MAUNA = 45;
 const PAUSE = 5;
 const PAUSE_MAUNA = 140;
+// how long the words wait for a calm picture before showing anyway
+const PATIENCE = 200;
 
 function lines(text) {
   const parts = String(text || '').split(/\n+/).map((s) => s.trim()).filter(Boolean);
@@ -15,12 +17,13 @@ function lines(text) {
 }
 
 /**
- * beforeShow() lets the scene place the verse before it appears; afterRender() lets it fit the text.
+ * place() positions the verse for the current picture and says whether the spot is calm;
+ * afterRender() lets the view fit the text.
  * @param {any} box
  * @param {any} ctx
- * @param {{ beforeShow?: () => void, afterRender?: () => void }} [hooks]
+ * @param {{ place?: () => boolean, afterRender?: () => void }} [hooks]
  */
-export function createVerses(box, ctx, { beforeShow, afterRender } = {}) {
+export function createVerses(box, ctx, { place, afterRender } = {}) {
   const deva = box.querySelector('.sx-deva');
   const roman = box.querySelector('.sx-roman');
   const meaning = box.querySelector('.sx-meaning');
@@ -35,6 +38,13 @@ export function createVerses(box, ctx, { beforeShow, afterRender } = {}) {
   let timer = 2.6;
   let wanted = null;
   let mauna = false;
+  // away: the picture is still behind cloud, and the words wait for it
+  let away = true;
+  let resume = 0;
+  // waiting: a verse is ready but the picture is busy; waited counts the seconds
+  let waiting = false;
+  let waited = 0;
+  let insist = false;
   const recent = [];
 
   async function load() {
@@ -88,15 +98,31 @@ export function createVerses(box, ctx, { beforeShow, afterRender } = {}) {
     else source.removeAttribute('href');
     const longest = Math.max(0, ...rows.map((r) => r.length));
     box.dataset.size = rows.length > 2 || longest > 58 ? 'long' : longest > 34 ? 'medium' : 'short';
+    // the transliteration and meaning follow the last word in
+    box.style.setProperty('--n', String(index));
     afterRender?.();
+  }
+
+  // over a busy picture the words wait for a calmer one (but not for ever)
+  const calm = () => place?.() !== false || insist || waited >= PATIENCE;
+
+  function reveal() {
+    waiting = insist = false;
+    waited = 0;
+    void box.offsetWidth;
+    box.classList.add('is-on');
   }
 
   function show(verse) {
     current = verse;
-    beforeShow?.();
+    box.classList.remove('is-open');
     render();
-    void box.offsetWidth;
-    box.classList.add('is-on');
+    if (!calm()) {
+      waiting = true;
+      timer = 30;
+      return;
+    }
+    reveal();
     visible = true;
     shownFor = 0;
     timer = mauna ? HOLD_MAUNA : HOLD;
@@ -115,12 +141,25 @@ export function createVerses(box, ctx, { beforeShow, afterRender } = {}) {
         retry -= dt;
         if (retry <= 0) load();
       }
+      if (away) return;
+      if (waiting) waited += dt;
+      if (resume > 0) {
+        resume -= dt;
+        if (resume <= 0 && visible) {
+          if (calm()) reveal();
+          else {
+            waiting = true;
+            hide(30);
+          }
+        }
+        return;
+      }
       if (visible) shownFor += dt;
       timer -= dt;
       if (timer > 0) return;
       if (visible) hide(mauna ? PAUSE_MAUNA : PAUSE);
       else if (list.length) {
-        show(pick());
+        show(waiting && current ? current : pick());
         wanted = null;
       }
     },
@@ -133,9 +172,28 @@ export function createVerses(box, ctx, { beforeShow, afterRender } = {}) {
     request(mood) {
       if (visible && has(current, mood)) return;
       wanted = mood;
+      waiting = false;
       if (!visible) timer = Math.min(timer, 1.4);
       else if (shownFor > 14) hide(1.8);
       else timer = Math.min(timer, 16 - shownFor);
+    },
+    /** The viewer asks for another verse, wherever the picture is. */
+    next() {
+      insist = true;
+      waiting = false;
+      resume = 0;
+      hide(0.45);
+    },
+    /** Cloud is closing over the picture. */
+    leave() {
+      away = true;
+      box.classList.remove('is-on');
+    },
+    /** The next picture is appearing. */
+    arrive(delay) {
+      away = false;
+      if (visible) resume = delay;
+      else timer = Math.min(timer, delay + 0.6);
     },
     setMauna(on) {
       mauna = on;

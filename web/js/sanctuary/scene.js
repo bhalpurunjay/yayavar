@@ -1,4 +1,5 @@
-// The backdrop pass: photograph, time-of-day grade, sky, stars, moon, mist and the river.
+// The backdrop pass: photograph, time-of-day grade, sky, stars, moon, cloud, mist, and below it the
+// river that mirrors the view (or, under temples and towns, a stone ghat).
 import { HEADER, NOISE, RECT_VS, createProgram, createTarget, createTexture, bindTexture } from './gl.js';
 
 const BACKDROP_FS = `${HEADER}
@@ -6,12 +7,13 @@ ${NOISE}
 in vec2 vP;
 out vec4 o;
 uniform vec2 uView;
-uniform float uTime, uWaterY, uScale, uCalm, uMix;
-uniform sampler2D uTexA, uTexB, uMaskA, uMaskB, uMist;
-uniform vec4 uFitA, uFitB, uChanA, uChanB;
-uniform vec2 uNative, uMaskStrength, uGain, uTame;
+uniform float uTime, uFoot, uScale, uCalm, uWet;
+uniform sampler2D uTexA, uMaskA, uMist;
+uniform vec4 uFitA, uChanA;
+uniform float uNative, uMaskStrength, uGain, uTame;
 uniform vec3 uSkyTop, uSkyMid, uSkyLow, uTint, uAlpenCol, uMistCol, uDeep, uLightCol;
 uniform float uSat, uContrast, uNight, uAlpen, uStars, uMistAmt, uSun, uRays, uExposure;
+uniform float uCloud, uWisps;
 uniform vec2 uLight;
 uniform vec4 uMoon;
 uniform float uPhase;
@@ -22,24 +24,24 @@ uniform vec4 uFire;
 
 const vec3 LUMA = vec3(0.299, 0.587, 0.114);
 
-vec3 graded(sampler2D tex, sampler2D mask, vec4 chan, vec4 fit, float native, float strength, float gain, float tame, vec2 p, out float sky) {
-  vec2 uv = p * fit.xy + fit.zw;
-  vec3 c = textureLod(tex, uv, 0.0).rgb;
-  sky = smoothstep(0.18, 0.82, dot(textureLod(mask, uv, 0.0), chan));
+vec3 graded(vec2 p, out float sky) {
+  vec2 uv = p * uFitA.xy + uFitA.zw;
+  vec3 c = textureLod(uTexA, uv, 0.0).rgb;
+  sky = smoothstep(0.18, 0.82, dot(textureLod(uMaskA, uv, 0.0), uChanA));
   // pixels on the ridge that still look like the sky just above belong to the sky
-  vec2 up = uv - vec2(0.0, fit.y * 8.0);
-  float rim = dot(textureLod(mask, up, 0.0), chan) * (1.0 - smoothstep(0.1, 0.36, distance(c, textureLod(tex, up, 0.0).rgb)));
+  vec2 up = uv - vec2(0.0, uFitA.y * 8.0);
+  float rim = dot(textureLod(uMaskA, up, 0.0), uChanA) * (1.0 - smoothstep(0.1, 0.36, distance(c, textureLod(uTexA, up, 0.0).rgb)));
   sky = max(sky, rim);
   float rock = 1.0 - sky;
-  c = mix(vec3(dot(c, LUMA)), c, tame) * gain;
-  float k = 1.0 - 0.82 * native;
+  c = mix(vec3(dot(c, LUMA)), c, uTame) * uGain;
+  float k = 1.0 - 0.82 * uNative;
   float l = dot(c, LUMA);
   c = max(mix(vec3(l), c, mix(1.0, uSat, k)), 0.0);
   c *= mix(vec3(1.0), uTint * uExposure, k);
   c = clamp((c - 0.42) * mix(1.0, uContrast, k) + 0.42, 0.0, 1.0);
-  float h = clamp(p.y / uWaterY, 0.0, 1.0);
+  float h = clamp(p.y / uFoot, 0.0, 1.0);
   vec3 skyCol = mix(mix(uSkyTop, uSkyMid, smoothstep(0.0, 0.55, h)), uSkyLow, smoothstep(0.3, 0.92, h));
-  c = mix(c, skyCol * (0.72 + 0.6 * l), sky * k * 0.82 * strength);
+  c = mix(c, skyCol * (0.72 + 0.6 * l), sky * k * 0.82 * uMaskStrength);
   // clouds the mask misses still take on the colour of the hour
   c = mix(c, c * (0.45 + skyCol * 1.1), rock * k * smoothstep(0.55, 0.9, l) * smoothstep(0.55, 0.05, h) * 0.6);
   // a native photo still borrows a breath of the hour's sky
@@ -91,24 +93,26 @@ vec4 moonDisc(vec2 p) {
   return vec4(col, a);
 }
 
+// Cloud takes the colour of the hour; its parting edge catches the light.
+vec3 cloudColour(float billow, float edge) {
+  float puff = smoothstep(0.3, 0.75, billow);
+  vec3 c = mix(uMistCol, uSkyMid, 0.42) * (0.78 + 0.34 * puff);
+  c += uLightCol * (puff * puff * 0.12 + edge * 0.24) * (1.0 - 0.7 * uNight);
+  return c;
+}
+
+// How much cloud hides this point. It parts summit first: high ground, then the sky, then the valleys.
+float cloudAt(vec2 p, float sky, float billow) {
+  if (uCalm > 0.5) return uCloud;
+  float h = clamp(p.y / uFoot, 0.0, 1.0);
+  float threshold = h * 0.62 + (billow - 0.5) * 0.85 + sky * 0.17;
+  float front = mix(1.25, -0.2, uCloud);
+  return max(smoothstep(front - 0.1, front + 0.14, threshold), smoothstep(0.86, 1.0, uCloud));
+}
+
 vec3 scene(vec2 p) {
-  float skyA;
-  vec3 col = graded(uTexA, uMaskA, uChanA, uFitA, uNative.x, uMaskStrength.x, uGain.x, uTame.x, p, skyA);
-  float sky = skyA;
-  float veil = 0.0;
-  if (uMix > 0.0) {
-    float skyB;
-    vec3 next = graded(uTexB, uMaskB, uChanB, uFitB, uNative.y, uMaskStrength.y, uGain.y, uTame.y, p, skyB);
-    float h = clamp(p.y / uWaterY, 0.0, 1.0);
-    float n = fbm(p / (230.0 * uScale) + vec2(uTime * 0.05, -uTime * 0.025));
-    float threshold = (1.0 - h) * 0.55 + n * 0.45;
-    float x = uMix * 1.36 - 0.18;
-    float m = smoothstep(threshold - 0.16, threshold + 0.16, x);
-    col = mix(col, next, m);
-    sky = mix(skyA, skyB, m);
-    float front = (x - threshold) / 0.17;
-    veil = exp(-front * front) * sin(uMix * 3.14159265);
-  }
+  float sky;
+  vec3 col = graded(p, sky);
   float lum = dot(col, LUMA);
   if (uStars > 0.001) col += stars(p) * uStars * sky * (1.0 - smoothstep(0.3, 0.75, lum));
   if (uMoon.w > 0.001) {
@@ -119,7 +123,7 @@ vec3 scene(vec2 p) {
     col = mix(col, max(moon.rgb, col * 0.9), moon.a * uMoon.w * sky);
   }
   // synthetic sun and rays yield to a photograph that already carries the hour's light
-  float own = 1.0 - 0.6 * mix(uNative.x, uNative.y, uMix);
+  float own = 1.0 - 0.6 * uNative;
   if (uSun > 0.001) {
     vec2 q = p - uLight;
     float r = length(q * vec2(0.8, 1.0)) / uScale;
@@ -131,7 +135,65 @@ vec3 scene(vec2 p) {
       col += uLightCol * ray * uRays * own * own * exp(-r / 560.0) * smoothstep(20.0, 180.0, r) * 0.2 * (0.15 + 0.85 * sky);
     }
   }
-  return mix(col, uMistCol * 1.1 + 0.02, veil * 0.42);
+  vec4 m = textureLod(uMist, vec2(p.x / uView.x, 1.0 - p.y / uView.y), 0.0);
+  float wipe = m.b;
+  // a few cloud wisps keep drifting across the slopes
+  float h = clamp(p.y / uFoot, 0.0, 1.0);
+  float wisp = smoothstep(0.56, 0.86, m.g) * smoothstep(0.18, 0.5, h) * (1.0 - smoothstep(0.8, 1.0, h));
+  col = mix(col, cloudColour(m.g, 0.0), wisp * uWisps * (1.0 - 0.6 * sky) * (1.0 - wipe));
+  if (uCloud > 0.0) {
+    float cover = cloudAt(p, sky, m.g) * (1.0 - 0.9 * wipe * (1.0 - smoothstep(0.8, 1.0, uCloud)));
+    col = mix(col, cloudColour(m.g, cover * (1.0 - cover) * 4.0), cover * 0.97);
+  }
+  return col;
+}
+
+// A stone ghat below temple and town views: weathered steps that catch the hour's light.
+vec3 ghat(vec2 p) {
+  float span = max(uView.y - uFoot, 1.0);
+  // the coping stones along the top are a little uneven
+  float lip = (noise(vec2(p.x / (41.0 * uScale), 3.0)) - 0.5) * 3.2 * uScale + (noise(vec2(p.x / (8.0 * uScale), 8.0)) - 0.5) * 1.4 * uScale;
+  float d = clamp((p.y - uFoot - lip) / span, 0.0, 1.0);
+  // steps grow taller as they come toward the viewer
+  float i = d < 0.16 ? 0.0 : d < 0.38 ? 1.0 : d < 0.66 ? 2.0 : 3.0;
+  float a = i < 0.5 ? 0.0 : i < 1.5 ? 0.16 : i < 2.5 ? 0.38 : 0.66;
+  float b = i < 0.5 ? 0.16 : i < 1.5 ? 0.38 : i < 2.5 ? 0.66 : 1.0;
+  float u = (d - a) / (b - a);
+  const float TOP = 0.4;
+  float tread = smoothstep(TOP + 0.02, TOP - 0.02, u);
+  // joints converge toward the horizon across the tops and stand upright on the faces
+  float k = 1.0 + (a + min(u, TOP) * (b - a)) * 0.8;
+  float X = (p.x - uView.x * 0.5) / (k * uScale) + i * 97.0;
+  X += (noise(vec2(X / 260.0, i * 5.0)) - 0.5) * 90.0;
+  float bw = 176.0 + 52.0 * hash12(vec2(i + 2.0, 11.0));
+  float cell = floor(X / bw);
+  float fx = fract(X / bw);
+  float joint = smoothstep(2.4, 0.5, min(fx, 1.0 - fx) * bw * k);
+  vec2 g = vec2(X * k, d * span / uScale);
+  float grain = noise(g / 2.5) * 0.4 + noise(g / 11.0) * 0.35 + noise(g / 43.0 + i * 7.0) * 0.25;
+  float tone = hash12(vec2(cell, i * 7.0 + 3.0));
+  vec3 stone = mix(vec3(0.17, 0.16, 0.16), vec3(0.33, 0.285, 0.24), clamp(tone * 0.6 + grain - 0.3, 0.0, 1.0));
+  stone *= 0.74 + 0.52 * grain;
+  float day = 1.0 - uNight;
+  vec3 light = mix(vec3(0.17, 0.2, 0.34), uTint, day) * (0.3 + 0.62 * uExposure) + uSkyMid * 0.14;
+  // the tops face the sky, the faces stand in shade
+  vec3 c = stone * light * mix(0.5, 1.02, tread) + stone * uLightCol * tread * day * 0.3;
+  // the worn nosing catches the light and throws a shadow onto the face below
+  float n = (u - TOP) / 0.032;
+  c += (uSkyLow * 0.1 + uLightCol * 0.07 * day) * exp(-n * n) * (0.35 + 0.9 * grain);
+  c *= 1.0 - smoothstep(TOP + 0.03, TOP + 0.09, u) * smoothstep(0.82, TOP + 0.09, u) * 0.42;
+  c *= 1.0 - joint * mix(0.5, 0.3, tread);
+  // damp and moss creep up from below
+  float moss = smoothstep(0.55, 0.82, noise(g / 29.0 + 17.0)) * smoothstep(0.3, 0.85, d);
+  c = mix(c, c * vec3(0.74, 0.98, 0.74), moss);
+  for (int j = 0; j < 9; j++) {
+    vec4 lamp = uDiyas[j];
+    if (lamp.z <= 0.0) continue;
+    vec2 q = (p - lamp.xy - vec2(0.0, 9.0 * lamp.w * uScale)) / (vec2(86.0, 28.0) * lamp.w * uScale);
+    c += vec3(1.0, 0.5, 0.16) * exp(-dot(q, q)) * lamp.z * (0.14 + 0.2 * uNight) * (0.55 + 0.6 * tread) * (0.6 + 0.8 * grain);
+  }
+  c *= 1.0 - smoothstep(0.25, 1.0, d) * 0.5;
+  return c * mix(0.6, 1.0, smoothstep(0.0, 8.0 * uScale, p.y - uFoot - lip));
 }
 
 void main() {
@@ -151,8 +213,10 @@ void main() {
     glow += band * (0.8 + 0.35 * sin((r - front) / (5.0 * uScale)));
   }
 
-  float water = uWaterY;
-  bool wet = p.y >= water;
+  float water = uFoot;
+  bool below = p.y >= water;
+  // uWet eases between river and ghat behind the cloud
+  bool wet = below && uWet > 0.001;
   float depth = 0.0, wave = 0.0, n1 = 0.5, ringLight = 0.0, t = uTime * (1.0 - 0.65 * uCalm);
   vec2 off = vec2(0.0), wp = vec2(0.0), sp = p;
   // The river mirrors the view above it: pick the reflected point, then sample the scene once.
@@ -183,7 +247,9 @@ void main() {
     sp.y = clamp(sp.y, 1.0, water - 1.5);
   }
 
-  vec3 col = scene(sp);
+  vec3 col = below && !wet ? vec3(0.0) : scene(sp);
+  // temples and towns stand on the ghat: a soft contact shadow grounds them
+  if (!below && uWet < 0.999) col *= 1.0 - smoothstep(16.0 * uScale, 0.0, water - p.y) * 0.32 * (1.0 - uWet) * (1.0 - uCloud);
 
   if (wet) {
     float fresnel = mix(0.86, 0.46, smoothstep(0.0, 0.9, depth));
@@ -197,17 +263,17 @@ void main() {
     float path = exp(-gx * gx);
     float spark = noise(vec2(p.x / (9.0 * uScale), p.y / (2.4 * uScale)) + vec2(t * 1.5, t * 2.4))
                 * noise(vec2(p.x / (6.0 * uScale), p.y / (1.9 * uScale)) - vec2(t * 1.2, -t * 1.7));
-    float brilliance = max(max(uSun, 0.5 * (1.0 - uNight)), uMoon.w * (0.5 - 0.5 * cos(uPhase)) * 0.8);
+    float brilliance = max(max(uSun, 0.5 * (1.0 - uNight)), uMoon.w * (0.5 - 0.5 * cos(uPhase)) * 0.8) * (1.0 - 0.8 * uCloud);
     col += uLightCol * path * (smoothstep(0.4, 0.62, spark) * 1.05 + 0.07) * brilliance;
     col += vec3(1.0, 0.84, 0.6) * ringLight * 0.14;
     for (int i = 0; i < 9; i++) {
       vec4 d = uDiyas[i];
       if (d.z <= 0.0) continue;
       float s = d.w * uScale;
-      float below = p.y - d.y;
-      float x = (p.x - d.x + off.x * 0.9) / ((6.0 + max(below, 0.0) * 0.09) * s);
+      float under = p.y - d.y;
+      float x = (p.x - d.x + off.x * 0.9) / ((6.0 + max(under, 0.0) * 0.09) * s);
       float broken = smoothstep(0.3, 0.72, noise(vec2(p.y / (3.2 * s) - t * 4.6, float(i) * 7.3)));
-      float streakLight = exp(-x * x - max(below - 8.0 * s, 0.0) / (62.0 * s)) * (0.18 + 0.7 * broken) * step(0.0, below);
+      float streakLight = exp(-x * x - max(under - 8.0 * s, 0.0) / (62.0 * s)) * (0.18 + 0.7 * broken) * step(0.0, under);
       col += vec3(1.0, 0.55, 0.18) * streakLight * d.z;
       vec2 q = (p - d.xy) / (vec2(74.0, 26.0) * s);
       col += vec3(1.0, 0.48, 0.13) * exp(-dot(q, q)) * d.z * (0.12 + 0.1 * uNight);
@@ -217,16 +283,19 @@ void main() {
     col *= 1.0 - smoothstep(0.4, 1.1, depth) * 0.34;
     col = mix(col, uMistCol, exp(-(p.y - water) / (15.0 * uScale)) * 0.14);
   }
+  if (below && uWet < 0.999) col = mix(ghat(p), col, uWet);
 
   // a low, uneven far bank where the land meets the river, mirrored faintly below
-  float above = water - p.y;
-  float ridgeH = (noise(vec2(p.x / (150.0 * uScale), 9.0)) * noise(vec2(p.x / (47.0 * uScale), 4.0)) * 11.0
-    + noise(vec2(p.x / (13.0 * uScale), 3.0)) * 3.0 + noise(vec2(p.x / (4.0 * uScale), 6.0)) * 1.5) * uScale;
-  float bank = above >= 0.0 ? smoothstep(ridgeH + 1.0, ridgeH - 2.5, above) : smoothstep(-ridgeH * 0.8 - 1.0, -ridgeH * 0.8 + 2.5, above) * 0.5;
-  col = mix(col, col * 0.34 + uDeep * 0.5, bank * 0.85);
+  if (uWet > 0.001) {
+    float above = water - p.y;
+    float ridgeH = (noise(vec2(p.x / (150.0 * uScale), 9.0)) * noise(vec2(p.x / (47.0 * uScale), 4.0)) * 11.0
+      + noise(vec2(p.x / (13.0 * uScale), 3.0)) * 3.0 + noise(vec2(p.x / (4.0 * uScale), 6.0)) * 1.5) * uScale;
+    float bank = above >= 0.0 ? smoothstep(ridgeH + 1.0, ridgeH - 2.5, above) : smoothstep(-ridgeH * 0.8 - 1.0, -ridgeH * 0.8 + 2.5, above) * 0.5;
+    col = mix(col, col * 0.34 + uDeep * 0.5, bank * 0.85 * (1.0 - uCloud) * uWet);
+  }
 
-  float m = textureLod(uMist, vec2(p.x / uView.x, 1.0 - p.y / uView.y), 0.0).r;
-  col = mix(col, mix(uMistCol, uSkyMid * 1.12, 0.34), clamp(m * uMistAmt, 0.0, 0.85));
+  vec4 m = textureLod(uMist, vec2(p.x / uView.x, 1.0 - p.y / uView.y), 0.0);
+  col = mix(col, mix(uMistCol, uSkyMid * 1.12, 0.34), clamp(m.r * uMistAmt * (1.0 - m.b), 0.0, 0.85));
 
   vec2 fd = (p - uFire.xy + vec2(0.0, uFire.w * 0.3)) / (uFire.w * vec2(4.4, 3.3));
   float spill = exp(-dot(fd, fd) * 1.15) * uFire.z;
@@ -240,11 +309,13 @@ void main() {
 }
 `;
 
+// Quarter size and soft: R = valley mist, G = cloud billows, B = where the pointer has wiped them away.
 const MIST_FS = `${HEADER}
 ${NOISE}
 in vec2 vP;
 out vec4 o;
-uniform float uTime, uWaterY, uScale;
+uniform float uTime, uFoot, uScale, uWet, uCalm;
+uniform vec4 uWipe[20];
 
 // Long, thin banks: stretched far more along the valley than up it.
 float bank(vec2 s, float center, float width, float scale, float speed, float seed) {
@@ -256,17 +327,30 @@ float bank(vec2 s, float center, float width, float scale, float speed, float se
 }
 
 void main() {
-  bool below = vP.y > uWaterY;
-  float y = below ? uWaterY - (vP.y - uWaterY) * 2.45 : vP.y;
+  bool below = vP.y > uFoot;
+  float y = below ? uFoot - (vP.y - uFoot) * 2.45 : vP.y;
   vec2 s = vec2(vP.x, y) / uScale;
-  float w = uWaterY / uScale;
+  float w = uFoot / uScale;
   float d = bank(s, w - 18.0, 40.0, 560.0, 7.0, 0.0) * 0.95;
   d += bank(s, w - 116.0, 54.0, 860.0, -4.2, 13.1) * 0.6;
   d += bank(s, w - 262.0, 44.0, 1200.0, 2.6, 27.7) * 0.3;
   float skin = (s.y - w + 4.0) / 20.0;
   d += exp(-skin * skin) * 0.4 * (0.35 + 0.65 * noise(vec2(s.x / 140.0 + uTime * 0.06, 3.0)));
-  if (below) d *= 0.42;
-  o = vec4(vec3(clamp(d, 0.0, 1.0)), 1.0);
+  if (below) d *= uWet > 0.5 ? 0.42 : 0.0;
+
+  float drift = uTime * (1.0 - 0.85 * uCalm);
+  vec2 q = s / vec2(430.0, 250.0) + vec2(drift * 0.022, 0.0);
+  vec2 warp = vec2(fbm(q * 1.4 + drift * 0.013), fbm(q * 1.4 + 5.3 - drift * 0.009));
+  float billow = clamp((fbm(q + warp * 0.9) - 0.47) * 1.55 + 0.5, 0.0, 1.0);
+
+  float wipe = 0.0;
+  for (int i = 0; i < 20; i++) {
+    vec4 w2 = uWipe[i];
+    if (w2.z <= 0.0) continue;
+    vec2 r = (vP - w2.xy) / w2.w;
+    wipe = max(wipe, exp(-dot(r, r) * (1.2 + noise(vP / (19.0 * uScale)) * 0.8)) * w2.z);
+  }
+  o = vec4(clamp(d, 0.0, 1.0), billow, clamp(wipe * 1.3, 0.0, 1.0), 1.0);
 }
 `;
 
@@ -288,7 +372,7 @@ export function createScene(gl, quad) {
       target = createTarget(gl, w, h);
       mistAge = 1;
     },
-    /** Mist is soft and slow, so it is drawn at quarter size every other frame. */
+    /** Mist and cloud are soft and slow, so they are drawn at quarter size every other frame. */
     drawMist(f) {
       mistAge++;
       if (mistAge < 2) return;
@@ -301,38 +385,36 @@ export function createScene(gl, quad) {
       gl.uniform4f(u.uRect, 0, 0, f.width, f.height);
       gl.uniform2f(u.uView, f.width, f.height);
       gl.uniform1f(u.uTime, f.time);
-      gl.uniform1f(u.uWaterY, f.waterY);
+      gl.uniform1f(u.uFoot, f.foot);
       gl.uniform1f(u.uScale, f.scale);
+      gl.uniform1f(u.uWet, f.wet);
+      gl.uniform1f(u.uCalm, f.calm);
+      gl.uniform4fv(u.uWipe, f.wipes);
       quad.draw();
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     },
     draw(f) {
       const u = backdrop.u;
       const g = f.grade;
+      const a = f.a;
       gl.disable(gl.BLEND);
       gl.useProgram(backdrop.program);
       gl.uniform4f(u.uRect, 0, 0, f.width, f.height);
       gl.uniform2f(u.uView, f.width, f.height);
       gl.uniform1f(u.uTime, f.time);
-      gl.uniform1f(u.uWaterY, f.waterY);
+      gl.uniform1f(u.uFoot, f.foot);
       gl.uniform1f(u.uScale, f.scale);
       gl.uniform1f(u.uCalm, f.calm);
-      gl.uniform1f(u.uMix, f.mix);
-      const a = f.a;
-      const b = f.mix > 0 ? f.b : f.a;
+      gl.uniform1f(u.uWet, f.wet);
       bindTexture(gl, 0, a.texture, u.uTexA);
       bindTexture(gl, 1, a.mask, u.uMaskA);
-      bindTexture(gl, 2, b.texture, u.uTexB);
-      bindTexture(gl, 3, b.mask, u.uMaskB);
-      bindTexture(gl, 4, target.texture, u.uMist);
-      gl.uniform4fv(u.uFitA, f.fitA);
-      gl.uniform4fv(u.uFitB, f.mix > 0 ? f.fitB : f.fitA);
+      bindTexture(gl, 2, target.texture, u.uMist);
+      gl.uniform4fv(u.uFitA, f.fit);
       gl.uniform4fv(u.uChanA, a.channel);
-      gl.uniform4fv(u.uChanB, b.channel);
-      gl.uniform2f(u.uNative, a.native, b.native);
-      gl.uniform2f(u.uMaskStrength, a.strength, b.strength);
-      gl.uniform2f(u.uGain, a.gain, b.gain);
-      gl.uniform2f(u.uTame, a.tame, b.tame);
+      gl.uniform1f(u.uNative, a.native);
+      gl.uniform1f(u.uMaskStrength, a.strength);
+      gl.uniform1f(u.uGain, a.gain);
+      gl.uniform1f(u.uTame, a.tame);
       gl.uniform3fv(u.uSkyTop, g.top);
       gl.uniform3fv(u.uSkyMid, g.mid);
       gl.uniform3fv(u.uSkyLow, g.low);
@@ -348,6 +430,8 @@ export function createScene(gl, quad) {
       gl.uniform1f(u.uAlpen, g.alpen);
       gl.uniform1f(u.uStars, g.stars);
       gl.uniform1f(u.uMistAmt, g.mist * f.mistLevel);
+      gl.uniform1f(u.uWisps, Math.min(0.4, g.mist * f.mistLevel * 0.42));
+      gl.uniform1f(u.uCloud, f.cloud);
       gl.uniform1f(u.uSun, g.sun);
       gl.uniform1f(u.uRays, g.rays);
       gl.uniform2f(u.uLight, f.lightX, f.lightY);

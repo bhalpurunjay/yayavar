@@ -1,5 +1,5 @@
 // The hour of the sky, and plain pictures for a theme that brings no art for the Today view.
-import { s, rng } from '../lok/dom.js';
+import { rng } from '../lok/dom.js';
 import { PLAIN_ART as LOK_ART } from '../lok/art.js';
 
 export function timeBand(date) {
@@ -49,20 +49,8 @@ function paintSky(canvas, w, h, band) {
   context.fillRect(0, horizon * 0.8, w, h);
 }
 
-/** The way from the higher place down to the lower one. */
-function descent(highAlt, lowAlt) {
-  const ratio = highAlt && lowAlt ? Math.min(0.9, lowAlt / highAlt) : 0.45;
-  const endY = 30 + (1 - ratio) * 58;
-  return s('svg', { viewBox: '0 0 300 110', class: 'aaj-descent', 'aria-hidden': 'true' },
-    s('path', { d: `M100 30C160 30 170 ${endY + 6} 240 ${endY + 4}`, class: 'aaj-way' }),
-    s('circle', { cx: 100, cy: 30, r: 5, class: 'aaj-way-start' }),
-    s('circle', { cx: 240, cy: endY + 4, r: 5, class: 'aaj-way-start' }),
-    s('path', { d: 'M0 98h300', class: 'aaj-ground' }));
-}
-
 export const PLAIN_ART = {
   paintSky,
-  descent,
   patternArt: LOK_ART.patternArt,
   placeIcon: 'M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM9.5 9.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0',
 };

@@ -1,5 +1,5 @@
 // The detail sheet of one custom: its picture, uncropped, on a gallery wall and the reading beside it.
-import { h, s, asList, mediaImage, creditText, swipeDown, phoneQuery } from './dom.js';
+import { h, s, asList, mediaImage, creditText, scriptLang, swipeDown, phoneQuery } from './dom.js';
 import { glyph } from './art.js';
 import { picture } from './cards.js';
 import { EASE, clipTo, fly, onScreen } from './morph.js';
@@ -81,7 +81,7 @@ export function createSheet(ctx, library, locate) {
     return h('header', { class: 'lok-sheet-head' },
       h('p', { class: 'lok-kicker' }, glyph(custom.group), h('span', {}, t(group)), h('span', { class: 'lok-region' }, t(custom.region))),
       h('h2', { id: 'lok-sheet-title' }, primary),
-      secondary ? h('p', { class: 'lok-name-alt', lang: ctx.lang() === 'hi' ? null : 'hi' }, secondary) : null,
+      secondary ? h('p', { class: 'lok-name-alt', lang: scriptLang(secondary) }, secondary) : null,
       h('p', { class: 'lok-when' }, t(custom.when) || (seasonal ? monthNames : t(ui.allYear))),
       seasonal ? h('div', { class: 'lok-year-wrap' },
         yearLine(months, now, t, monthNames),
@@ -109,7 +109,7 @@ export function createSheet(ctx, library, locate) {
         }, glyph('yatra'), h('span', {}, t(ui.seeOnMap).replace('{p}', placeName)), h('span', { class: 'lok-arrow', 'aria-hidden': 'true' }, '→')),
       ) : null,
       links.length ? h('section', { class: 'lok-sec lok-sec-links' }, heading('links'),
-        h('ul', {}, links.map((l) => h('li', {}, h('a', { href: l.url }, l.label || l.url, h('span', { 'aria-hidden': 'true' }, '↗')))))) : null,
+        h('ul', {}, links.map((l) => h('li', {}, h('a', { href: l.url, lang: scriptLang(l.label || l.url) }, l.label || l.url, h('span', { 'aria-hidden': 'true' }, '↗')))))) : null,
     );
   }
 

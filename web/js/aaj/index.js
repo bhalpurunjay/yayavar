@@ -1,17 +1,21 @@
-// Aaj: the day's sky over a chosen place. Panchang computed on the device, a painted moon and sky,
-// the winter seats, live weather, this month's customs and the official portals.
+// Aaj: the day's sky over a chosen place. Panchang computed on the device, the moon of the moment with
+// its tithi ring, the place's real skyline lit by the sun and moon, then the winter seats, live
+// weather, this month's customs and the official portals.
 import { h, s, asList, loadOptional, loadWords, loadArt, phoneQuery } from '../lok/dom.js';
-import { computeDay, instant, altitudes, civilDate, civilKey, addDays, weekday, karanaName, IST_MS } from './panchang.js';
+import { computeDay, instant, altitudes, skyPositions, civilDate, civilKey, addDays, weekday, karanaName, IST_MS } from './panchang.js';
 import {
-  UI as WORDS, PAKSHA, NAKSHATRA, YOGA, KARANA, VARA, MONTH, ADHIK, RASHI, RITU, tithiName, weatherKind,
+  UI as WORDS, PAKSHA, NAKSHATRA, YOGA, KARANA, VARA, MONTH, ADHIK, RASHI, RITU, tithiName, weatherKind, devaLang,
 } from './strings.js';
 import { createMoon } from './moon.js';
+import { createDial } from './dial.js';
 import { PLAIN_ART, timeBand } from './art.js';
+import { createBackdrop } from './backdrop.js';
 import { drawCycle } from './daycycle.js';
 import { createWeather } from './weather.js';
 import { createDrawer } from './drawer.js';
 import { watchedPlaces, metres } from './shrines.js';
-import { reflectSection, winterSection, customsSection, portalsSection } from './sections.js';
+import { winterPanorama } from './panorama.js';
+import { reflectSection, customsSection, portalsSection } from './sections.js';
 
 let astronomy = null;
 function loadAstronomy() {
@@ -29,6 +33,17 @@ function loadAstronomy() {
 const DAY_WORDS = { hi: ['सुबह', 'दोपहर', 'शाम', 'रात'], hl: ['subah', 'dopahar', 'shaam', 'raat'] };
 const PAKSHA_SHORT = [{ en: 'Shukla', hi: 'शुक्ल', hl: 'Shukla' }, { en: 'Krishna', hi: 'कृष्ण', hl: 'Krishna' }];
 const pakshaOf = (n) => (n <= 15 ? 0 : 1);
+const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+
+// Sun and Moon at the horizon, with an arrow for rising or setting.
+const HALF_SUN = 'M2.5 19h19M7 19a5 5 0 0 1 10 0';
+const CRESCENT = 'M10 6.2a7 7 0 1 0 7.8 10.9A6 6 0 0 1 10 6.2z';
+const SKY_ICONS = {
+  rise: `${HALF_SUN}M12 11V3.5M9 6.5l3-3 3 3`,
+  set: `${HALF_SUN}M12 3.5V11M9 8l3 3 3-3`,
+  moonrise: `${CRESCENT}M18.5 11V3.5M16 6l2.5-2.5L21 6`,
+  moonset: `${CRESCENT}M18.5 3.5V11M16 8.5l2.5 2.5L21 8.5`,
+};
 
 export async function mount(root, ctx) {
   const t = (v) => ctx.t(v);
@@ -49,7 +64,7 @@ export async function mount(root, ctx) {
   const solarMonths = UI.solarMonths || MONTH;
 
   const preferred = ctx.prefs.get('aaj.dham', ctx.theme?.home?.place);
-  const state = { dham: shrines.find((p) => p.id === preferred) || shrines[0], key: '', sig: '', band: '', day: null, series: null };
+  const state = { dham: shrines.find((p) => p.id === preferred) || shrines[0], key: '', sig: '', day: null, series: null, scrub: null, seat: null };
   const phone = phoneQuery();
 
   /* ---------- time words ---------- */
@@ -74,37 +89,31 @@ export async function mount(root, ctx) {
     if (key === civilKey(addDays(civil, 1))) return `${t(UI.tomorrow)} ${time}`;
     return `${dateText(date, { day: 'numeric', month: 'short' })}, ${time}`;
   }
+  const digits = (n) => (ctx.lang() === 'hi' ? String(n).replace(/\d/g, (d) => '०१२३४५६७८९'[d]) : String(n));
 
   /* ---------- skeleton ---------- */
 
-  const sky = h('canvas', { class: 'aaj-sky', 'aria-hidden': 'true' });
-  const twinkle = h('div', { class: 'aaj-twinkle', 'aria-hidden': 'true' },
-    Array.from({ length: 34 }, (_, i) => h('i', { vars: { '--x': `${(i * 61.8) % 100}%`, '--y': `${(i * 37.7) % 46}%`, '--d': `${(i % 9) * 0.7}s`, '--s': `${1 + (i % 3)}px` } })));
-  const mist = h('div', { class: 'aaj-mist', 'aria-hidden': 'true', hidden: !(ctx.theme?.effects?.mist > 0) });
-  const snowCanvas = h('canvas', { class: 'aaj-snow', 'aria-hidden': 'true' });
+  const backdrop = createBackdrop({ ctx, art, A, onView: () => onTerrain() });
   const whenColumn = h('div', { class: 'aaj-when' });
   const dhamButton = h('button', { type: 'button', class: 'aaj-dham', 'aria-haspopup': 'dialog', on: { click: () => openDhams() } });
   const moonCanvas = h('canvas', { class: 'aaj-moon-canvas', role: 'img' });
-  const dialHolder = h('div', { class: 'aaj-dial-holder', 'aria-hidden': 'true' });
   const moonCaption = h('div', { class: 'aaj-moon-caption', 'aria-live': 'polite' });
-  // Touch targets along the ring with touch-action: none, so turning it never scrolls the page. Small
-  // separate circles (not one clipped ring) keep WebKit's touch regions off the moon itself.
-  const ringHit = h('div', { class: 'aaj-ring-hit', 'aria-hidden': 'true' }, Array.from({ length: 30 }, (_, i) => {
-    const a = ((14 - i) * 12 * Math.PI) / 180;
-    const dot = h('i');
-    dot.style.left = `${(50 + Math.sin(a) * 42.9).toFixed(2)}%`;
-    dot.style.top = `${(50 - Math.cos(a) * 42.9).toFixed(2)}%`;
-    return dot;
-  }));
-  const moonStage = h('div', { class: 'aaj-moon-stage', role: 'slider', tabindex: '0', 'aria-valuemin': '1', 'aria-valuemax': '30' },
-    h('div', { class: 'aaj-halo', 'aria-hidden': 'true' }), dialHolder, moonCanvas, ringHit);
-  const moonBlock = h('div', { class: 'aaj-moonblock' }, moonStage, moonCaption);
+  const dial = createDial({
+    moon: moonCanvas,
+    canTurn: () => Boolean(A),
+    onTurn: (n) => showPreview(n),
+    onRelease: () => endPreview(),
+    step: (by) => showPreview((((preview || instant(A, ctx.now()).tithi) - 1 + by + 30) % 30) + 1),
+  });
+  const moonBlock = h('div', { class: 'aaj-moonblock' }, dial.stage, moonCaption);
   const limbs = h('div', { class: 'aaj-limbs' });
+  const viewLine = h('div', { class: 'aaj-viewline' });
   const cycleChart = h('div', { class: 'aaj-cycle-chart' });
   const cycleTitle = h('h2', { class: 'aaj-cycle-title' });
   const cycle = h('div', { class: 'aaj-cycle' }, cycleTitle, cycleChart);
+  const horizonBlock = h('div', { class: 'aaj-horizon' }, viewLine, cycle);
   const grid = h('div', { class: 'aaj-grid' }, whenColumn, moonBlock);
-  const hero = h('section', { class: 'aaj-hero' }, sky, twinkle, mist, snowCanvas, grid, cycle);
+  const hero = h('section', { class: 'aaj-hero' }, backdrop.nodes, grid, horizonBlock);
 
   const dhamDrawer = createDrawer('aaj-dham-drawer', ctx.reducedMotion);
   const panchangDrawer = createDrawer('aaj-panchang-drawer', ctx.reducedMotion);
@@ -113,12 +122,45 @@ export async function mount(root, ctx) {
   const bottomfade = h('div', { class: 'aaj-bottomfade', 'aria-hidden': 'true' });
 
   const sections = { reflect: h('div'), winter: h('div'), customs: h('div'), portals: h('div') };
-  const weather = createWeather({ ctx, shrines, UI, formatTime: clock, onPick: (id) => pick(id, true), onUpdate: () => updateSnow() });
+  const weather = createWeather({ ctx, shrines, UI, formatTime: clock, onPick: (id) => pick(id), onShowSky: () => showSky(), onUpdate: () => updateSnow() });
   const scroller = h('div', { class: 'aaj-scroll' }, hero, sections.reflect, sections.winter, weather.element, sections.customs, sections.portals);
   root.classList.add('aaj');
   root.replaceChildren(scroller, topfade, bottomfade, peek, dhamDrawer.element, panchangDrawer.element);
 
   const moon = createMoon(moonCanvas);
+  backdrop.setSite(state.dham);
+
+  /* ---------- entrances ---------- */
+
+  const seen = new Set();
+  const observer = 'IntersectionObserver' in window && !ctx.reducedMotion()
+    ? new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('is-seen');
+        seen.add(entry.target.dataset.section);
+        observer.unobserve(entry.target);
+      }
+    }, { root: scroller, rootMargin: '0px 0px -10% 0px' })
+    : null;
+  /** Sections rise into view the first time they are scrolled to. */
+  function reveal(key, node) {
+    node.dataset.section = key;
+    if (!observer || seen.has(key)) return;
+    node.classList.add('aaj-reveal');
+    observer.observe(node);
+  }
+  reveal('weather', weather.element);
+
+  let entrance = 0;
+  function playEntrance() {
+    if (ctx.reducedMotion()) return;
+    clearTimeout(entrance);
+    root.classList.remove('is-entering');
+    void root.offsetWidth;
+    root.classList.add('is-entering');
+    entrance = setTimeout(() => root.classList.remove('is-entering'), 2200);
+  }
 
   /* The panchang is a side panel on wide screens and a bottom sheet on phones. */
   function placeLimbs() {
@@ -129,13 +171,35 @@ export async function mount(root, ctx) {
       grid.append(limbs);
     }
   }
-  phone.addEventListener?.('change', placeLimbs);
+  phone.addEventListener?.('change', () => {
+    placeLimbs();
+    if (state.day) {
+      renderWhen();
+      renderLimbs();
+    }
+  });
   placeLimbs();
 
+  let scrollFrame = 0;
+  let lastTop = 0;
   scroller.addEventListener('scroll', () => {
-    root.classList.toggle('is-scrolled', scroller.scrollTop > 24);
-    // The panchang peek steps aside once the day chart comes up (and for everything below).
-    root.classList.toggle('past-hero', scroller.scrollTop + scroller.clientHeight - 150 > cycle.offsetTop);
+    const top = scroller.scrollTop;
+    root.classList.toggle('is-scrolled', top > 24);
+    // On phones the panchang peek steps aside while reading down, and once the day chart comes up.
+    if (Math.abs(top - lastTop) > 6) {
+      root.classList.toggle('peek-away', top > lastTop && top > 40);
+      lastTop = top;
+    }
+    root.classList.toggle('past-hero', top + scroller.clientHeight - 150 > horizonBlock.offsetTop);
+    if (ctx.reducedMotion() || scrollFrame) return;
+    // the mountains sink a little more slowly than the page, for depth
+    scrollFrame = requestAnimationFrame(() => {
+      scrollFrame = 0;
+      const p = Math.min(scroller.scrollTop, hero.offsetHeight);
+      backdrop.land.style.transform = p ? `translateY(${(p * 0.2).toFixed(1)}px)` : '';
+      backdrop.sky.style.transform = p ? `translateY(${(p * 0.34).toFixed(1)}px)` : '';
+      hero.style.setProperty('--sun-shift', `${(p * 0.34).toFixed(1)}px`);
+    });
   }, { passive: true });
 
   /* ---------- data ---------- */
@@ -171,16 +235,15 @@ export async function mount(root, ctx) {
     if (day) {
       const month = MONTH[day.purnimanta];
       const adhik = day.lunar.adhik ? ADHIK : null;
-      const paksha = PAKSHA_SHORT[day.shukla ? 0 : 1];
-      const tithi = tithiName(day.tithi);
+      const paksha = PAKSHA[day.shukla ? 0 : 1];
       const solar = solarMonths[day.solar.month];
       const sankranti = RASHI[day.solar.rashi];
       parts.push(
         h('div', { class: 'aaj-lunar' },
-          h('p', { class: 'aaj-tithi-tag' }, t(UI.todayTithi)),
-          h('p', { class: 'aaj-lunar-deva', lang: 'hi' }, `${adhik ? `${adhik.hi} ` : ''}${month.hi} ${paksha.hi} ${tithi.hi}`),
+          h('p', { class: 'aaj-kicker' }, t(UI.lunarMonth)),
+          h('p', { class: 'aaj-lunar-deva', lang: 'hi' }, `${adhik ? `${adhik.hi} ` : ''}${month.hi} ${paksha.hi}`),
           h('p', { class: 'aaj-lunar-roman' }, lang === 'hi' ? t(UI.purnimanta)
-            : `${adhik ? `${adhik.en} ` : ''}${roman(month)} ${roman(paksha)} ${roman(tithi)} · ${t(UI.purnimanta)}`)),
+            : `${adhik ? `${adhik.en} ` : ''}${roman(month)} ${roman(paksha)} · ${t(UI.purnimanta)}`)),
         h('div', { class: 'aaj-gate' },
           h('b', {}, String(day.solar.gate)),
           h('div', {},
@@ -192,7 +255,9 @@ export async function mount(root, ctx) {
         h('p', { class: 'aaj-samvat' }, `${t(UI.vikram)} ${day.vikram} · ${t(UI.shaka)} ${day.shaka} · ${lang === 'hi' ? `${RITU[day.ritu].hi} ${t(UI.ritu)}` : `${roman(RITU[day.ritu])} ${t(UI.ritu)}`}`),
       );
       if (now < day.sunrise) {
-        parts.push(h('p', { class: 'aaj-presunrise' }, fill(UI.beforeSunrise, { v: lang === 'hi' ? VARA[(day.vara + 6) % 7].hi : roman(VARA[(day.vara + 6) % 7]) })));
+        const previous = VARA[(day.vara + 6) % 7];
+        parts.push(h('p', { class: 'aaj-presunrise' },
+          fill(phone.matches ? UI.beforeSunriseShort : UI.beforeSunrise, { v: lang === 'hi' ? previous.hi : roman(previous) })));
       }
     }
     const altitude = metres(state.dham.alt);
@@ -208,128 +273,101 @@ export async function mount(root, ctx) {
     if (focused) dhamButton.focus({ preventScroll: true });
   }
 
-  /* ---------- moon and tithi ring ---------- */
+  /* ---------- the moon and its tithi ---------- */
 
-  function sector(a0, a1, r0, r1) {
-    const point = (a, r) => `${(Math.sin((a * Math.PI) / 180) * r).toFixed(2)} ${(-Math.cos((a * Math.PI) / 180) * r).toFixed(2)}`;
-    return `M${point(a0, r1)}A${r1} ${r1} 0 0 1 ${point(a1, r1)}L${point(a1, r0)}A${r0} ${r0} 0 0 0 ${point(a0, r0)}Z`;
-  }
+  const nameOfTithi = (n) => {
+    const paksha = PAKSHA_SHORT[pakshaOf(n)];
+    const name = tithiName(n);
+    return { en: `${paksha.en} ${name.en}`, hi: `${paksha.hi} ${name.hi}`, hl: `${paksha.hl} ${name.hl}` };
+  };
+  const ringWords = () => ({ purnima: t(UI.purnimaShort), amavasya: t(UI.amavasyaShort), digits });
 
-  // Purnima crowns the ring and Amavasya closes it below; the waxing half climbs the right side.
-  function renderDial(current, progress, previewing) {
-    const svg = s('svg', { viewBox: '-112 -112 224 224', class: `aaj-dial${previewing ? ' previewing' : ''}` });
-    const sameHalf = (n) => (n <= 15) === (current <= 15);
-    for (let n = 1; n <= 30; n++) {
-      const centre = (15 - n) * 12;
-      const cls = n === current ? 'now' : sameHalf(n) && n < current && !previewing ? 'past' : n % 15 === 0 ? 'moon' : '';
-      svg.append(s('path', { d: sector(centre - 4.6, centre + 4.6, 93, 99), class: `seg ${cls}` }));
+  /** "till 2:58 PM, then Shashthi" for the tithi running now. */
+  function tithiTiming(n) {
+    const segments = state.day?.limbs.tithi || [];
+    const k = segments.findIndex((segment) => segment.index + 1 === n);
+    if (k < 0 || !segments[k].end) return '';
+    let text = fill(UI.till, { t: when(segments[k].end, true) });
+    const next = segments[k + 1];
+    if (next) {
+      const after = tithiName(next.index + 1);
+      text += ` · ${fill(UI.thenNext, { x: ctx.lang() === 'hi' ? after.hi : roman(after) })}`;
     }
-    const start = (15 - current) * 12 + 4.6;
-    const end = start - Math.max(0.3, 9.2 * progress);
-    svg.append(s('path', { d: sector(end, start, 91, 101), class: 'seg progress' }));
-    const bead = previewing ? (15 - current) * 12 : end;
-    svg.append(s('circle', { cx: (Math.sin((bead * Math.PI) / 180) * 96).toFixed(2), cy: (-Math.cos((bead * Math.PI) / 180) * 96).toFixed(2), r: previewing ? 4.4 : 2.6, class: 'bead' }));
-    svg.append(s('text', { x: 0, y: -104, 'text-anchor': 'middle' }, t(UI.purnimaShort)));
-    svg.append(s('text', { x: 0, y: 110, 'text-anchor': 'middle' }, t(UI.amavasyaShort)));
-    dialHolder.replaceChildren(svg);
-  }
-
-  function setSlider(n, text) {
-    moonStage.setAttribute('aria-valuenow', String(n));
-    moonStage.setAttribute('aria-valuetext', text);
-    moonStage.setAttribute('aria-label', t(UI.exploreHint));
-    moonStage.title = t(UI.exploreHint);
+    return text;
   }
 
   function renderMoon(now) {
-    if (!now) return;
+    if (!now || preview) return;
     root.classList.remove('previewing');
-    renderDial(now.tithi, now.tithiProgress, false);
-    const paksha = PAKSHA[pakshaOf(now.tithi)];
-    const tithi = tithiName(now.tithi);
+    dial.render(now.phase, { words: ringWords() });
+    const lang = ctx.lang();
     const lit = Math.round(now.illumination * 100);
-    const text = `${roman(paksha)}, ${roman(tithi)}, ${fill(UI.illumination, { p: lit })}`;
-    const captionKey = `${ctx.lang()}|${now.tithi}|${lit}`;
-    if (moonCaption.dataset.key !== captionKey) {
-      moonCaption.dataset.key = captionKey;
-      moonCaption.replaceChildren(
-        h('p', { class: 'aaj-tithi-tag' }, t(UI.nowTithi)),
-        h('p', { class: 'aaj-now-tithi', lang: 'hi' }, `${PAKSHA_SHORT[pakshaOf(now.tithi)].hi} ${tithi.hi}`),
-        h('p', { class: 'aaj-now-sub' }, `${ctx.lang() === 'hi' ? paksha.hi : `${roman(paksha)} · ${roman(tithi)}`} · ${fill(UI.illumination, { p: lit })}`),
+    const name = nameOfTithi(now.tithi);
+    const text = `${roman(name)}, ${fill(UI.illumination, { p: lit })}`;
+    const timing = tithiTiming(now.tithi);
+    const key = `${lang}|${now.tithi}|${lit}|${timing}|${state.day?.tithi}`;
+    if (moonCaption.dataset.key !== key) {
+      moonCaption.dataset.key = key;
+      const differs = state.day && state.day.tithi !== now.tithi;
+      const udaya = differs ? nameOfTithi(state.day.tithi) : null;
+      moonCaption.replaceChildren(...[
+        h('p', { class: 'aaj-kicker' }, t(UI.nowTithi)),
+        h('p', { class: 'aaj-now-tithi', lang: 'hi' }, name.hi),
+        h('p', { class: 'aaj-now-sub' }, [lang === 'hi' ? null : roman(name), fill(UI.illumination, { p: lit })].filter(Boolean).join(' · ')),
+        timing ? h('p', { class: 'aaj-now-sub' }, timing) : null,
+        differs ? h('p', { class: 'aaj-udaya' }, fill(UI.udaya, { x: lang === 'hi' ? udaya.hi : roman(udaya) })) : null,
         h('p', { class: 'aaj-hint', 'aria-hidden': 'true' }, t(UI.exploreHint)),
-      );
+      ].filter(Boolean));
     }
-    setSlider(now.tithi, text);
+    dial.describe(now.tithi, text, t(UI.exploreHint));
     moonCanvas.setAttribute('aria-label', text);
     root.style.setProperty('--moonlight', now.illumination.toFixed(3));
   }
 
+  function drawMoon(phase, at) {
+    const sunAlt = A && state.day ? skyPositions(A, at, state.day.observer).sun.alt : -90;
+    moon.draw(phase, smooth(-6, 12, sunAlt));
+  }
+
   /* Turning the ring shows the moon of any tithi, with what people do on it. */
   let preview = 0;
+  function clearPreview() {
+    preview = 0;
+    moonCaption.style.removeProperty('min-height');
+  }
   function showPreview(n) {
+    if (n === preview) return;
+    if (!preview) moonCaption.style.setProperty('min-height', `${moonCaption.offsetHeight}px`);
     preview = n;
     root.classList.add('previewing');
     const elongation = (n - 0.5) * 12;
-    const paksha = PAKSHA[pakshaOf(n)];
-    const tithi = tithiName(n);
+    const name = nameOfTithi(n);
     const lit = Math.round(((1 - Math.cos((elongation * Math.PI) / 180)) / 2) * 100);
     const note = seasons?.tithi?.[String(n)];
-    moon.draw(elongation);
-    renderDial(n, 1, true);
+    drawMoon(elongation, ctx.now());
+    dial.render(elongation, { previewing: true, words: ringWords() });
     delete moonCaption.dataset.key;
-    moonCaption.replaceChildren(...[
-      h('p', { class: 'aaj-now-tithi', lang: 'hi' }, `${PAKSHA_SHORT[pakshaOf(n)].hi} ${tithi.hi}`),
-      h('p', { class: 'aaj-now-sub' }, `${ctx.lang() === 'hi' ? paksha.hi : `${roman(paksha)} · ${roman(tithi)}`} · ${fill(UI.illumination, { p: lit })} · ${t(UI.preview)}`),
-      note ? h('p', { class: 'aaj-preview-note' }, t(note)) : null,
-      h('button', { type: 'button', class: 'chip aaj-back', on: { click: () => endPreview() } }, `↺ ${t(UI.backToNow)}`),
-    ].filter(Boolean));
-    setSlider(n, `${roman(paksha)} ${roman(tithi)}`);
+    // the note floats below, so turning the ring never moves the page
+    moonCaption.replaceChildren(
+      h('p', { class: 'aaj-kicker' }, t(UI.preview)),
+      h('p', { class: 'aaj-now-tithi', lang: 'hi' }, name.hi),
+      h('p', { class: 'aaj-now-sub' }, `${ctx.lang() === 'hi' ? '' : `${roman(name)} · `}${fill(UI.illumination, { p: lit })}`),
+      h('div', { class: 'aaj-preview-card' },
+        note ? h('p', { class: 'aaj-preview-note' }, t(note)) : null,
+        h('button', { type: 'button', class: 'chip aaj-back', on: { click: () => endPreview() } }, `↺ ${t(UI.backToNow)}`)),
+    );
+    dial.describe(n, roman(name), t(UI.exploreHint));
     root.style.setProperty('--moonlight', (lit / 100).toFixed(3));
   }
   function endPreview() {
     if (!preview || !A) return;
-    preview = 0;
+    clearPreview();
     const now = instant(A, ctx.now());
     renderMoon(now);
-    moon.draw(now.phase);
+    drawMoon(now.phase, ctx.now());
   }
-  function tithiAt(event, anywhere) {
-    const box = moonStage.getBoundingClientRect();
-    const dx = event.clientX - box.left - box.width / 2;
-    const dy = event.clientY - box.top - box.height / 2;
-    const radius = Math.hypot(dx, dy) / (box.width / 2);
-    if (!anywhere && (radius < 0.7 || radius > 1.14)) return 0;
-    const n = Math.round(15 - (Math.atan2(dx, -dy) * 180) / Math.PI / 12);
-    return ((n + 29) % 30) + 1;
-  }
-  let turning = false;
-  moonStage.addEventListener('pointerdown', (event) => {
-    const n = tithiAt(event, false);
-    if (!n || !A) return;
-    turning = true;
-    moonStage.setPointerCapture?.(event.pointerId);
-    showPreview(n);
-  });
-  moonStage.addEventListener('pointermove', (event) => {
-    if (!turning) return;
-    const n = tithiAt(event, true);
-    if (n !== preview) showPreview(n);
-  });
-  const release = () => { turning = false; };
-  moonStage.addEventListener('pointerup', release);
-  moonStage.addEventListener('pointercancel', release);
-  moonStage.addEventListener('keydown', (event) => {
-    const step = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[event.key];
-    if (step && A) {
-      event.preventDefault();
-      showPreview((((preview || instant(A, ctx.now()).tithi) - 1 + step + 30) % 30) + 1);
-    } else if ((event.key === 'Home' || event.key === 'Escape') && preview) {
-      event.preventDefault();
-      endPreview();
-    }
-  });
 
-  /* ---------- the five limbs ---------- */
+  /* ---------- the panchang ---------- */
 
   const currentIndex = (segments) => {
     const k = segments.findIndex((segment) => !segment.end || segment.end > ctx.now());
@@ -356,37 +394,30 @@ export async function mount(root, ctx) {
         detail += ` · ${fill(UI.thenNext, { x: ctx.lang() === 'hi' ? after.hi : roman(after) })}`;
       }
     }
-    // The day is named by its tithi at sunrise; say so once a later one is running.
-    if (nameOf === tithiOf && k > 0) {
-      const first = tithiOf(segments[0].index);
-      detail += ` · ${fill(UI.atSunrise, { x: ctx.lang() === 'hi' ? first.hi : roman(first) })}`;
-    }
     return limbRow(label, deva, nameOf(current.index), detail);
   }
 
-  const tithiOf = (i) => {
-    const paksha = PAKSHA_SHORT[pakshaOf(i + 1)];
-    const name = tithiName(i + 1);
-    return { en: `${paksha.en} ${name.en}`, hi: `${paksha.hi} ${name.hi}`, hl: `${paksha.hl} ${name.hl}` };
-  };
+  /** On phones the sheet covers the moon, so it carries the tithi and the day's tithi too. */
+  function tithiRow(day) {
+    const row = segmentRow(UI.tithi, 'तिथि', day.limbs.tithi, (i) => nameOfTithi(i + 1));
+    const first = nameOfTithi(day.tithi);
+    if (day.limbs.tithi[currentIndex(day.limbs.tithi)].index + 1 !== day.tithi) {
+      row.querySelector('dd').append(h('p', { class: 'aaj-limb-detail' }, fill(UI.udaya, { x: ctx.lang() === 'hi' ? first.hi : roman(first) })));
+    }
+    return row;
+  }
 
   function renderPeek() {
     const day = state.day;
     const name = (value) => (ctx.lang() === 'hi' ? value.hi : roman(value));
-    let line = '';
-    if (day) {
-      const k = currentIndex(day.limbs.tithi);
-      const tithi = name(tithiName(day.limbs.tithi[k].index + 1));
-      const nakshatra = name(NAKSHATRA[day.limbs.nakshatra[currentIndex(day.limbs.nakshatra)].index]);
-      // Once a later tithi is running, say "now" (and drop sunrise so the line still fits a phone).
-      line = (k > 0 ? [`${t(UI.nowLabel)} ${tithi}`, nakshatra] : [tithi, nakshatra, `☀ ${clock(day.sunrise)}`]).join(' · ');
-    }
+    const nakshatra = day ? name(NAKSHATRA[day.limbs.nakshatra[currentIndex(day.limbs.nakshatra)].index]) : '';
+    const times = day ? [`☀ ${clock(day.sunrise)}`, day.moonrise ? `☾ ${clock(day.moonrise)}` : null].filter(Boolean).join(' · ') : '';
     peek.replaceChildren(
       h('span', { class: 'aaj-peek-title', lang: 'hi' }, 'पंचांग'),
-      h('span', { class: 'aaj-peek-line' }, line),
+      h('span', { class: 'aaj-peek-line' }, h('b', {}, nakshatra), h('span', {}, times)),
       h('span', { class: 'aaj-peek-up', 'aria-hidden': 'true' }, '▴'),
     );
-    peek.setAttribute('aria-label', `${t(UI.openPanchang)}: ${line}`);
+    peek.setAttribute('aria-label', `${t(UI.openPanchang)}: ${nakshatra} · ${times}`);
     peek.hidden = !day;
   }
 
@@ -397,110 +428,148 @@ export async function mount(root, ctx) {
       peek.hidden = true;
       return;
     }
+    const ridge = backdrop.ridge(day);
     const sun = (label, date, icon) => h('div', { class: 'aaj-sun' },
-      h('span', { class: `aaj-sun-icon ${icon}`, 'aria-hidden': 'true' }),
+      s('svg', { viewBox: '0 0 24 24', class: `aaj-sun-icon ${icon}`, 'aria-hidden': 'true' }, s('path', { d: SKY_ICONS[icon] })),
       h('span', {}, h('small', {}, t(label)), h('b', {}, date ? when(date) : t(UI.none))));
     limbs.replaceChildren(
       h('header', { class: 'aaj-limbs-head' },
-        h('div', {}, h('h2', { lang: 'hi' }, 'पंचांग'), h('p', {}, t(UI.fiveLimbs))),
+        h('div', {}, h('h2', { lang: 'hi' }, 'पंचांग'), h('p', {}, t(phone.matches ? UI.fiveLimbs : UI.otherLimbs))),
         h('span', { class: 'aaj-approx' }, t(UI.approx))),
       h('dl', {},
-        segmentRow(UI.tithi, 'तिथि', day.limbs.tithi, tithiOf),
-        limbRow(UI.vara, 'वार', VARA[day.vara], ''),
+        phone.matches ? tithiRow(day) : null,
         segmentRow(UI.nakshatra, 'नक्षत्र', day.limbs.nakshatra, (i) => NAKSHATRA[i]),
         segmentRow(UI.yoga, 'योग', day.limbs.yoga, (i) => YOGA[i]),
         segmentRow(UI.karana, 'करण', day.limbs.karana, (i) => KARANA[karanaName(i)])),
       h('div', { class: 'aaj-suns' },
-        sun(UI.sunrise, day.sunrise, 'rise'), sun(UI.sunset, day.sunset, 'set'),
+        sun(UI.sunrise, day.sunrise, 'rise'),
+        sun(UI.sunset, day.sunset, 'set'),
         sun(UI.moonrise, day.moonrise, 'moonrise'), sun(UI.moonset, day.moonset, 'moonset')),
-      h('p', { class: 'aaj-brahma' }, h('span', {}, t(UI.brahma)), h('b', {}, `${clock(day.brahma[0])} – ${clock(day.brahma[1])}`)),
+      h('div', { class: 'aaj-hours' },
+        h('p', { class: 'aaj-brahma' }, h('span', {}, t(UI.brahma)), h('b', {}, `${clock(day.brahma[0])} – ${clock(day.brahma[1])}`)),
+        ridge?.first && ridge?.last
+          ? h('p', { class: 'aaj-ridge' }, h('span', {}, t(UI.ridgeSun)), h('b', {}, `${clock(ridge.first)} – ${clock(ridge.last)}`))
+          : null),
     );
     renderPeek();
   }
 
+  /* ---------- day chart, skyline and sky ---------- */
+
   function renderCycle() {
-    if (!state.day) { cycle.hidden = true; return; }
-    cycle.hidden = false;
-    cycleTitle.textContent = t(UI.dayCycle);
+    if (!state.day) { horizonBlock.hidden = true; return; }
+    horizonBlock.hidden = false;
+    cycleTitle.replaceChildren(t(UI.dayCycle), h('span', {}, t(UI.scrubHint)));
     drawCycle(cycleChart, {
-      day: state.day, series: state.series, now: ctx.now(), time: clock,
-      labels: { title: t(UI.dayCycle), now: t(UI.nowLabel), sun: t(UI.sun), moon: t(UI.moon), brahma: t({ en: 'brahma', hi: 'ब्रह्म', hl: 'brahma' }) },
+      day: state.day, series: state.series, now: ctx.now(), time: clock, ridge: backdrop.ridge(state.day),
+      horizonAt: backdrop.view?.horizonAt, scrubAt: state.scrub, onScrub,
+      labels: { title: t(UI.dayCycle), now: t(UI.nowLabel), sun: t(UI.sun), moon: t(UI.moon), brahma: t(UI.brahmaShort), ridge: t(UI.ridgeShort) },
     });
   }
 
+  function renderViewLine() {
+    const view = backdrop.view;
+    viewLine.hidden = !view;
+    if (!view) return;
+    const lang = ctx.lang();
+    const place = lang === 'hi' ? state.dham.name.hi : state.dham.name.en;
+    viewLine.replaceChildren(
+      h('span', {}, t(UI.east)),
+      h('p', {}, h('b', {}, fill(UI.viewFrom, { p: place })), view.credit ? h('small', {}, view.credit) : null),
+      h('span', {}, t(UI.west)),
+    );
+  }
+
+  function moonHole() {
+    const box = moonCanvas.getBoundingClientRect();
+    if (!box.width) return null;
+    const frame = hero.getBoundingClientRect();
+    return { x: box.left - frame.left + box.width / 2, y: box.top - frame.top + box.height / 2, r: box.width / 2, ring: dial.stage.offsetWidth * 0.43 };
+  }
+
+  /** Distance from the hero's top, ignoring any entrance transform. */
+  function offsetInHero(element) {
+    let y = 0;
+    for (let node = element; node && node !== hero; node = node.offsetParent) y += node.offsetTop;
+    return y;
+  }
+
+  function renderSky() {
+    const at = state.scrub || ctx.now();
+    const now = A ? instant(A, at) : null;
+    // The skyline stands just behind the day chart (on phones, behind the lower half of the moon).
+    const chart = offsetInHero(cycle) + 36;
+    const horizon = phone.matches ? Math.min(chart, scroller.clientHeight * 0.8) : chart;
+    backdrop.render({
+      hero,
+      when: at,
+      observer: state.day?.observer,
+      moonPhase: now?.phase ?? 0,
+      moonLit: now?.illumination ?? 0,
+      month: civilDate(at).m,
+      series: state.series,
+      hole: moonHole(),
+      horizon,
+      narrow: phone.matches,
+      band: timeBand(at),
+      bar: parseFloat(getComputedStyle(hero).paddingTop) || 84,
+    });
+  }
+
+  let scrubFrame = 0;
+  /** Dragging along the day chart moves the light across the mountains. */
+  function onScrub(time) {
+    state.scrub = time;
+    cancelAnimationFrame(scrubFrame);
+    scrubFrame = requestAnimationFrame(() => {
+      renderSky();
+      if (!preview && A) drawMoon(instant(A, ctx.now()).phase, state.scrub || ctx.now());
+    });
+  }
+
+  function onTerrain() {
+    renderViewLine();
+    if (state.day) renderLimbs();
+    renderCycle();
+    renderSky();
+    renderWinter();
+  }
+
   /* ---------- sections ---------- */
+
+  function swap(key, node) {
+    sections[key].replaceWith(node);
+    sections[key] = node;
+    reveal(key, node);
+  }
+
+  function renderWinter() {
+    const month = civilDate(ctx.now()).m;
+    swap('winter', winterPanorama(ctx, {
+      UI, art, seasons, places, month, snowline: backdrop.view?.climate?.snowline?.[month - 1],
+      chosen: state.seat, onChoose: (id) => { state.seat = id; },
+    }));
+  }
 
   function renderSections() {
     const now = ctx.now();
     const civil = civilDate(now);
     const month = civil.m;
     const dayOfYear = Math.round((Date.UTC(civil.y, civil.m - 1, civil.d) - Date.UTC(civil.y, 0, 1)) / 864e5);
-    const next = {
-      reflect: state.day ? reflectSection(ctx, {
-        UI, seasons, verses, sunriseTithi: state.day.tithi, nowTithi: instant(A, now).tithi, band: timeBand(now), month, dayOfYear,
-      }) : h('div'),
-      winter: winterSection(ctx, { UI, art, seasons, places, month }),
-      customs: customsSection(ctx, { UI, art, customs, media, month }),
-      portals: portalsSection(ctx, UI),
-    };
-    for (const [key, node] of Object.entries(next)) {
-      sections[key].replaceWith(node);
-      sections[key] = node;
-    }
+    swap('reflect', state.day ? reflectSection(ctx, {
+      UI, seasons, verses, sunriseTithi: state.day.tithi, nowTithi: instant(A, now).tithi, band: timeBand(now), month, dayOfYear,
+    }) : h('div'));
+    renderWinter();
+    swap('customs', customsSection(ctx, { UI, art, customs, media, month }));
+    swap('portals', portalsSection(ctx, UI));
   }
 
-  /* ---------- sky and snow ---------- */
-
-  function renderSky(force) {
-    const band = timeBand(ctx.now());
-    const width = hero.clientWidth;
-    const height = hero.clientHeight;
-    const size = `${band}|${width}x${height}`;
-    if (!width || (!force && size === state.band)) return;
-    state.band = size;
-    hero.dataset.band = band;
-    art.paintSky(sky, width, height, band);
-  }
-
-  let flakes = [];
-  let snowFrame = 0;
-  let snowing = false;
-  let lastSnow = 0;
   function updateSnow() {
     const entry = weather.entry(state.dham.id);
-    snowing = Boolean(entry && (entry.snowfall > 0 || weatherKind(entry.code)[0] === 'snow')) && !ctx.reducedMotion();
-    snowCanvas.hidden = !snowing;
-    if (snowing && active && !snowFrame) snowFrame = requestAnimationFrame(fallSnow);
-  }
-  function fallSnow(time) {
-    snowFrame = 0;
-    if (!snowing || !active || document.hidden) return;
-    snowFrame = requestAnimationFrame(fallSnow);
-    if (time - lastSnow < 32) return;
-    lastSnow = time;
-    if (scroller.scrollTop > hero.offsetHeight) return;
-    const width = snowCanvas.clientWidth;
-    const height = snowCanvas.clientHeight;
-    if (snowCanvas.width !== width || snowCanvas.height !== height) {
-      snowCanvas.width = width;
-      snowCanvas.height = height;
-      flakes = Array.from({ length: Math.round(width / 9) }, () => ({ x: Math.random() * width, y: Math.random() * height, r: 0.5 + Math.random() ** 2 * 1.8, v: 0.5 + Math.random() * 1.1, p: Math.random() * 6 }));
-    }
-    const context = snowCanvas.getContext('2d');
-    context.clearRect(0, 0, width, height);
-    context.fillStyle = '#f5f1e8';
-    for (const flake of flakes) {
-      flake.y += flake.v * (0.6 + flake.r / 3);
-      flake.x += Math.sin((flake.y + flake.p * 40) / 46) * 0.5;
-      if (flake.y > height) { flake.y = -4; flake.x = Math.random() * width; }
-      context.globalAlpha = 0.28 + flake.r / 5;
-      context.beginPath();
-      context.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
-      context.fill();
-    }
+    backdrop.snow(Boolean(entry && (entry.snowfall >= 0.05 || weatherKind(entry.code)[0] === 'snow')));
   }
 
-  /* ---------- dham picker ---------- */
+  /* ---------- the place picker ---------- */
 
   function openDhams() {
     const lang = ctx.lang();
@@ -508,7 +577,7 @@ export async function mount(root, ctx) {
       type: 'button', role: 'option', 'aria-selected': String(shrine.id === state.dham.id),
       on: { click: () => { dhamDrawer.close(); pick(shrine.id); dhamButton.focus({ preventScroll: true }); } },
     },
-    h('span', {}, lang === 'hi' ? shrine.name.hi : shrine.name.en, h('small', {}, lang === 'hi' ? shrine.name.en : shrine.name.hi)),
+    h('span', {}, lang === 'hi' ? shrine.name.hi : shrine.name.en, h('small', { lang: devaLang(lang === 'hi' ? shrine.name.en : shrine.name.hi) }, lang === 'hi' ? shrine.name.en : shrine.name.hi)),
     h('em', {}, metres(shrine.alt))));
     const list = h('div', { class: 'aaj-dham-list', role: 'listbox', 'aria-label': t(UI.chooseDham) }, options);
     list.addEventListener('keydown', (event) => {
@@ -531,16 +600,22 @@ export async function mount(root, ctx) {
     list.querySelector('[aria-selected="true"]')?.focus();
   }
 
-  function pick(id, scrollUp) {
+  function pick(id) {
     const shrine = shrines.find((p) => p.id === id);
-    if (!shrine) return;
+    if (!shrine || shrine === state.dham) return;
     state.dham = shrine;
     ctx.prefs.set('aaj.dham', id);
-    preview = 0;
+    clearPreview();
+    state.scrub = null;
+    backdrop.setSite(shrine);
     update(true);
     weather.select(id);
     updateSnow();
-    if (scrollUp) scroller.scrollTo({ top: 0, behavior: ctx.reducedMotion() ? 'auto' : 'smooth' });
+  }
+
+  function showSky() {
+    scroller.scrollTo({ top: 0, behavior: ctx.reducedMotion() ? 'auto' : 'smooth' });
+    dhamButton.focus({ preventScroll: true });
   }
 
   /* ---------- update loop ---------- */
@@ -554,13 +629,14 @@ export async function mount(root, ctx) {
       state.sig = signature;
       renderWhen();
       renderLimbs();
+      renderViewLine();
       renderSections();
     }
     renderCycle();
-    renderSky(false);
+    renderSky();
     if (now && !preview) {
       renderMoon(now);
-      moon.draw(now.phase);
+      drawMoon(now.phase, ctx.now());
     }
   }
 
@@ -572,6 +648,7 @@ export async function mount(root, ctx) {
     root.classList.remove('aaj-paused');
     ticker = setInterval(() => { if (!document.hidden) update(false); }, 30e3);
     weather.start();
+    backdrop.resume();
     // Let the view appear first; the moon surface takes a moment to paint.
     requestAnimationFrame(() => setTimeout(() => { if (active) { update(false); updateSnow(); } }, 0));
   }
@@ -579,8 +656,7 @@ export async function mount(root, ctx) {
     active = false;
     root.classList.add('aaj-paused');
     clearInterval(ticker);
-    cancelAnimationFrame(snowFrame);
-    snowFrame = 0;
+    backdrop.pause();
     weather.stop();
   }
 
@@ -597,9 +673,9 @@ export async function mount(root, ctx) {
       cancelAnimationFrame(resizeFrame);
       resizeFrame = requestAnimationFrame(() => {
         if (!active) return;
-        renderSky(false);
         renderCycle();
-        if (A) moon.draw(preview ? (preview - 0.5) * 12 : instant(A, ctx.now()).phase);
+        renderSky();
+        if (A) drawMoon(preview ? (preview - 0.5) * 12 : instant(A, ctx.now()).phase, ctx.now());
       });
     }).observe(hero);
   }
@@ -607,6 +683,7 @@ export async function mount(root, ctx) {
   recompute();
   renderWhen();
   renderLimbs();
+  renderViewLine();
   renderSections();
   if (A) renderMoon(instant(A, ctx.now()));
   weather.render();
@@ -616,8 +693,10 @@ export async function mount(root, ctx) {
     show(params = {}) {
       visibleView = true;
       if (params.place && shrines.some((p) => p.id === params.place)) pick(params.place);
-      renderSky(false);
+      playEntrance();
       resume();
+      renderSky();
+      backdrop.sweep();
     },
     hide() {
       visibleView = false;
@@ -627,7 +706,7 @@ export async function mount(root, ctx) {
     },
     setLang() {
       state.sig = '';
-      preview = 0;
+      clearPreview();
       update(true);
       weather.render();
       weather.select(state.dham.id);

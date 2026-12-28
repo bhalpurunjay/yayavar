@@ -10,6 +10,15 @@ uniform sampler2D uH8, uH10, uPage;
 uniform vec4 uWorld;   // min x, min z, width, depth (km)
 uniform vec4 uAtlas;   // atlas width, height, slot size, gutter (texels)
 uniform float uTexel8, uTexel10, uTile10;
+// Close-up patch around a featured site (zero size when none is loaded).
+uniform sampler2D uH12;
+uniform vec4 uPatch;      // min x, min z, width, depth (km)
+uniform vec2 uPatchInfo;  // base height (m), texel (km)
+bool inPatch(vec2 p) {
+  vec2 q = p - uPatch.xy;
+  return uPatch.z > 0.0 && q.x > 0.0 && q.y > 0.0 && q.x < uPatch.z && q.y < uPatch.w;
+}
+float patchHeight(vec2 p) { return textureLod(uH12, (p - uPatch.xy) / uPatch.zw, 0.0).r + uPatchInfo.x; }
 vec3 atlasAt(vec2 p) {
   vec2 t = (p - uWorld.xy) / uTile10;
   ivec2 cell = ivec2(floor(t));
@@ -28,6 +37,7 @@ float heightAt(vec2 p, float spacing) {
     vec3 a = atlasAt(p);
     if (a.z > 0.0) h = mix(h, textureLod(uH10, a.xy, 0.0).r, fine);
   }
+  if (inPatch(p)) h = mix(h, patchHeight(p), 1.0 - smoothstep(1.0 * uTexel10, 2.0 * uTexel10, spacing));
   return h;
 }
 `;
@@ -131,9 +141,9 @@ export const terrainFS = ({ defines = '', source = PLAIN_GROUND } = {}) => HEAD 
 in vec3 vPos;
 in float vH;
 out vec4 outColor;
-uniform sampler2D uN8, uN10, uLake, uClimate;
+uniform sampler2D uN8, uN10, uN12, uLake, uClimate;
 uniform vec3 uLightDir, uLightColor, uSkyAmb, uGroundAmb, uFillDir, uAlpen, uAlpenDir;
-uniform float uSnowline, uGreen, uViewDist, uExag, uMist, uMistTop, uCloud, uNight;
+uniform float uSnowline, uGreen, uViewDist, uExag, uMist, uMistTop, uCloud, uNight, uGolden;
 
 vec3 lin(vec3 c) { return pow(c, vec3(2.2)); }
 
@@ -172,6 +182,14 @@ void main() {
       vec4 n10 = textureLod(uN10, a.xy, 0.0);
       if (n10.a > 0.005) nt = mix(nt, n10, fine);
       h = mix(h, textureLod(uH10, a.xy, 0.0).r, fine);
+    }
+  }
+  if (inPatch(p)) {
+    float close = 1.0 - smoothstep(1.1, 2.8, max(footMin, foot * 0.4) / uPatchInfo.y);
+    if (close > 0.0) {
+      vec4 n12 = textureLod(uN12, (p - uPatch.xy) / uPatch.zw, 0.0);
+      if (n12.a > 0.005) nt = mix(nt, n12, close);
+      h = mix(h, patchHeight(p), close);
     }
   }
   vec3 n;
@@ -219,17 +237,26 @@ void main() {
   vec3 direct = uLightColor * diff * shadow * cloud;
   vec3 amb = mix(uGroundAmb, uSkyAmb, n.y * 0.5 + 0.5);
   amb += uSkyAmb * 0.55 * max(dot(n, uFillDir), 0.0);
-  amb *= mix(mix(0.38, 0.62, uNight), 1.0, ao * ao) * mix(vec3(1.0), vec3(0.82, 0.93, 1.16), snow);
+  // Shaded snow reads cool, not cobalt.
+  amb = mix(amb, vec3(dot(amb, vec3(0.3, 0.55, 0.15))), 0.34 * snow);
+  amb *= mix(mix(0.38, 0.62, uNight), 1.0, ao * ao) * mix(vec3(1.0), vec3(0.93, 0.98, 1.08), snow);
   vec3 col = albedo * (direct + amb);
   // Cartographic relief shading from the north-west keeps ridges readable when the sun is high.
   float relief = dot(n, vec3(-0.565, 0.6, -0.565));
-  col *= mix(1.0, clamp(0.45 + 0.95 * relief, 0.45, 1.3), 0.55);
+  col *= mix(1.0, clamp(0.45 + 0.95 * relief, 0.45, 1.3), mix(0.5, 0.68, snow) * (1.0 - uNight));
   // Bright crests, cool shaded gullies.
   col *= 1.0 + curv * 0.13;
-  col *= mix(vec3(1.0), vec3(0.84, 0.91, 1.05), smoothstep(0.0, -0.75, curv) * snow);
+  col *= mix(vec3(1.0), vec3(0.9, 0.95, 1.04), smoothstep(0.0, -0.75, curv) * snow);
   vec3 halfway = normalize(uLightDir + V);
   col += uLightColor * snow * pow(max(dot(n, halfway), 0.0), 36.0) * 0.1 * shadow * cloud;
   col += uAlpen * snow * smoothstep(ALPEN.x, ALPEN.y, h) * (0.2 + 0.8 * max(dot(n, uAlpenDir), 0.0)) * (0.4 + 0.6 * shadow);
+  // Low sun: the high snow facing it turns gold while the valleys sink into blue.
+  if (uGolden > 0.001) {
+    float high = smoothstep(ALPEN.x - 900.0, ALPEN.y - 700.0, h);
+    float facing = smoothstep(-0.05, 0.6, dot(n, uAlpenDir)) * (0.35 + 0.65 * shadow);
+    col += vec3(0.62, 0.30, 0.055) * uGolden * high * facing * (0.35 + 0.65 * snow);
+    col *= mix(vec3(1.0), vec3(0.72, 0.84, 1.16), uGolden * (1.0 - high) * (1.0 - 0.6 * facing));
+  }
 
   float cover = texture(uLake, uv8).r;
   float lake = smoothstep(0.4, 0.62, cover);
@@ -299,6 +326,15 @@ void main() {
   vec2 s = vNdc - uShift;
   vec3 d = normalize(uFwd + uRight * s.x * uTan.x + uUp * s.y * uTan.y);
   vec3 col = abyssColor(d);
+  // High, slow cirrus that catches the hour's light above the far ranges.
+  if (d.y > 0.0) {
+    vec2 q = d.xz / (d.y + 0.09);
+    float c = fbm(vec2(q.x * 0.55 + uTime * 0.0042, q.y * 2.1 - uTime * 0.0013));
+    float wisp = fbm(vec2(q.x * 2.4 + c * 2.0, q.y * 6.0 + uTime * 0.003));
+    float veil = smoothstep(0.5, 0.82, c * 0.72 + wisp * 0.28) * smoothstep(0.012, 0.075, d.y) * (1.0 - smoothstep(0.3, 0.6, d.y));
+    float lit = pow(max(dot(d, uSunPos), 0.0), 6.0);
+    col = mix(col, uMistColor * 1.08 + uGlow * (0.25 + lit), veil * 0.5);
+  }
   float sun = dot(d, uSunPos);
   col += uDisk * (smoothstep(0.99990, 0.99996, sun) * 5.0 + pow(max(sun, 0.0), 900.0) * 0.6) * smoothstep(-0.02, 0.01, d.y);
   if (uStars > 0.01 && d.y > -0.02) {
@@ -341,10 +377,11 @@ uniform float uExag;
 uniform vec2 uTarget;
 float H(vec2 p, float spacing) {
   float h = height8(p, max(0.0, log2(spacing / uTexel8)));
-  if (uMode == 1 && spacing < uTexel8 * 1.1) {
+  if (uMode >= 1 && spacing < uTexel8 * 1.1) {
     vec3 a = atlasAt(p);
     if (a.z > 0.0) h = textureLod(uH10, a.xy, 0.0).r;
   }
+  if (uMode == 2 && inPatch(p)) h = patchHeight(p);
   return h;
 }
 void main() {
@@ -353,9 +390,12 @@ void main() {
   if (uMode == 0) {
     p = uWorld.xy + gl_FragCoord.xy / uTarget * uWorld.zw;
     dx = uTexel8;
-  } else {
+  } else if (uMode == 1) {
     p = vSlot.zw + (gl_FragCoord.xy - vSlot.xy - uAtlas.w) * uTexel10;
     dx = uTexel10;
+  } else {
+    p = uPatch.xy + gl_FragCoord.xy * uPatchInfo.y;
+    dx = uPatchInfo.y;
   }
   float h0 = H(p, dx);
   float hl = H(p - vec2(dx, 0), dx), hr = H(p + vec2(dx, 0), dx);
@@ -471,64 +511,89 @@ void main() {
   float head = uReveal < 1e8 ? smoothstep(uReveal - uScale * 0.3, uReveal, vAlong) : 0.0;
   col = mix(col, vec3(1.0), head);
   float a = cover * (0.45 + 0.55 * travelled) * uGhost;
-  if (uGhost < 0.99) a *= step(0.45, fract(vAlong / uScale * 6.0));
+  if (uGhost < 0.5) a *= step(0.45, fract(vAlong / uScale * 6.0));
   outColor = vec4(col * a, a);
+}
+`;
+
+// A theme may draw its own winter-walk marker with `ground.walker` (premultiplied colour); this is a plain lantern.
+const PLAIN_WALKER = `
+vec4 walker(vec2 p, float time, float night, float phase) {
+  float r = length(p);
+  float core = smoothstep(0.34, 0.26, r) * (0.92 + 0.08 * sin(time * 6.0 + phase));
+  float halo = exp(-r * r * 4.0) * mix(0.35, 0.6, night) * smoothstep(1.0, 0.75, r);
+  return vec4(vec3(1.0, 0.82, 0.48) * core + vec3(1.0, 0.62, 0.26) * halo * (1.0 - core), core);
 }
 `;
 
 export const glowVS = HEAD + `
 layout(location = 0) in vec2 aCorner;
 layout(location = 1) in vec4 iPos;    // xyz, phase
-layout(location = 2) in vec4 iColor;  // rgb, size in css px
+layout(location = 2) in vec4 iColor;  // rgb, size in css px (veils: km)
 uniform mat4 uViewProj;
 uniform vec3 uCam;
 uniform vec2 uViewport;
-uniform float uPixel, uTime, uNight, uBeam, uBeamHeight;
+uniform float uPixel, uTime, uNight, uFocal;
+uniform int uKind;    // 0 lamp, 1 jyoti halo, 2 traveller, 3 palanquin, 4 snow veil
 out vec2 vUv;
 out vec4 vColor;
 void main() {
-  vec3 base = mix(iPos.xyz, uCam, 0.012);
+  float lift = uKind == 1 ? 0.06 : uKind == 4 ? 0.08 : uKind == 3 ? 0.04 : 0.012;
+  vec3 base = mix(iPos.xyz, uCam, lift);
   float flick = 0.86 + 0.09 * sin(uTime * 5.3 + iPos.w * 17.0) + 0.05 * sin(uTime * 11.7 + iPos.w * 5.0);
-  if (uBeam > 0.5) {
-    vec4 a = uViewProj * vec4(base, 1.0);
-    vec4 b = uViewProj * vec4(base + vec3(0.0, uBeamHeight, 0.0), 1.0);
-    if (a.w <= 0.0 || b.w <= 0.0) { gl_Position = vec4(0.0, 0.0, 2.0, 1.0); return; }
-    float t = aCorner.y * 0.5 + 0.5;
-    vec4 c = mix(a, b, t);
-    vec2 dir = normalize((b.xy / b.w - a.xy / a.w) * uViewport + vec2(0.0, 1e-4));
-    vec2 side = vec2(-dir.y, dir.x) * aCorner.x * 14.0 * uPixel;
-    gl_Position = vec4(c.xy + side / uViewport * c.w * 2.0, c.z, c.w);
-    vUv = vec2(aCorner.x, t);
-    vColor = vec4(iColor.rgb, 1.0);
-    return;
-  }
   vec4 c = uViewProj * vec4(base, 1.0);
   if (c.w <= 0.0) { gl_Position = vec4(0.0, 0.0, 2.0, 1.0); return; }
-  float size = iColor.a * uPixel * mix(1.0, flick * 1.35, uNight);
-  gl_Position = vec4(c.xy + aCorner * size / uViewport * c.w * 2.0, c.z, c.w);
+  float size = iColor.a * uPixel;
+  if (uKind == 0) size *= mix(1.0, flick * 1.35, uNight);
+  if (uKind == 4) size = clamp(iColor.a * uFocal / c.w * uViewport.y * 0.5, 18.0 * uPixel, 150.0 * uPixel);
+  // The palanquin floats just above the place's lamp.
+  vec2 corner = aCorner + vec2(0.0, uKind == 3 ? 0.95 : 0.0);
+  gl_Position = vec4(c.xy + corner * size / uViewport * c.w * 2.0, c.z, c.w);
   vUv = aCorner;
   vColor = vec4(iColor.rgb, flick);
 }
 `;
 
-export const glowFS = HEAD + `
+export const glowFS = ({ walker = PLAIN_WALKER } = {}) => HEAD + `
 in vec2 vUv;
 in vec4 vColor;
 out vec4 outColor;
-uniform float uNight, uBeam, uTime;
+uniform float uNight, uTime;
+uniform int uKind;
+uniform sampler2D uNoise;
+` + walker + `
 void main() {
-  float g;
-  if (uBeam > 0.5) {
-    float x = abs(vUv.x), y = vUv.y;
-    g = (exp(-x * x * 22.0) * 0.85 + exp(-x * x * 3.0) * 0.25) * pow(1.0 - y, 1.4) * smoothstep(0.0, 0.03, y);
-    g *= 0.82 + 0.18 * sin(y * 26.0 - uTime * 2.4);
-  } else {
-    float r = length(vUv);
-    float halo = exp(-r * r * 7.0) * mix(0.35, 0.75, uNight);
-    float core = smoothstep(0.16, 0.05, r) * uNight * vColor.a;
-    g = (halo + core) * smoothstep(1.0, 0.7, r);
+  float r = length(vUv);
+  if (uKind == 3) { outColor = walker(vUv, uTime, uNight, vColor.a); return; }
+  if (uKind == 4) {
+    // Winter closes over the shrine: a soft, slowly drifting snow mist.
+    float n = texture(uNoise, vUv * 0.09 + vec2(uTime * 0.008 + vColor.r, uTime * 0.003)).r;
+    float m = texture(uNoise, vUv * 0.21 - vec2(uTime * 0.012, vColor.g)).r;
+    float a = smoothstep(1.0, 0.15, length(vUv * vec2(1.0, 1.7))) * smoothstep(0.32, 0.72, n * 0.6 + m * 0.4) * 0.85;
+    vec3 mist = mix(vec3(0.86, 0.9, 0.97), vec3(0.2, 0.25, 0.4), uNight);
+    outColor = vec4(mist * a, a);
+    return;
   }
-  outColor = vec4(vColor.rgb * g, 0.0);
+  vec3 col;
+  if (uKind == 1) {
+    // A soft jyoti: a breathing halo around a small rising flame.
+    float breathe = 0.5 + 0.5 * sin(uTime * 1.7);
+    float aura = exp(-r * r * 6.0) * (0.34 + 0.1 * breathe);
+    float ring = exp(-pow((r - 0.52 - 0.05 * breathe) * 11.0, 2.0)) * (0.26 - 0.08 * breathe);
+    float y = vUv.y - 0.08;
+    float w = 0.075 * (1.0 - smoothstep(-0.02, 0.4, y)) + 0.008;
+    float sway = sin(uTime * 3.1 + vUv.y * 9.0) * 0.012 * smoothstep(0.0, 0.3, y);
+    float flame = exp(-pow((vUv.x - sway) / w, 2.0)) * smoothstep(-0.1, 0.03, y) * smoothstep(0.44, 0.1, y) * vColor.a;
+    col = (vColor.rgb * (aura + ring) + mix(vColor.rgb, vec3(1.0, 0.95, 0.82), 0.65) * flame * 0.95)
+        * smoothstep(1.0, 0.75, r) * mix(0.85, 1.1, uNight);
+  } else {
+    float night = uKind == 2 ? 1.0 : uNight;
+    float halo = exp(-r * r * 7.0) * mix(0.35, 0.8, night);
+    float core = smoothstep(0.16, 0.05, r) * night * vColor.a;
+    vec3 warm = mix(vColor.rgb, vec3(1.0, 0.58, 0.2), uNight * 0.55);
+    col = (warm * halo + mix(warm, vec3(1.0, 0.9, 0.7), 0.5) * core) * smoothstep(1.0, 0.7, r);
+  }
+  outColor = vec4(col, 0.0);
 }
 `;
 

@@ -9,7 +9,9 @@ const MAX_DEPTH = 5;
 const LOD_K = 2.7;
 const MAX_NODES = 1536;
 const RIVER_LIFT = 0.012;
-const UNIT = { h8: 0, h10: 1, page: 2, n8: 3, n10: 4, lake: 5, climate: 6, noise: 7 };
+const UNIT = { h8: 0, h10: 1, page: 2, n8: 3, n10: 4, lake: 5, climate: 6, noise: 7, h12: 8, n12: 9 };
+// Close views over a loaded patch refine the mesh one level further.
+const CLOSE_DIST = 45;
 
 /**
  * @param {any} canvas
@@ -21,7 +23,7 @@ export function createEngine(canvas, { onRestored, look = {} } = {}) {
 
   let R = null;
   let lost = false;
-  const cpu = { terrain: null, atlas: null, rivers: null, path: null, markers: [], lake: null, climate: null };
+  const cpu = { terrain: null, atlas: null, patch: null, rivers: null, path: null, threads: null, sprites: {}, lake: null, climate: null };
   const bake = { jobs: [], light: [0, 1, 0] };
   const instances = new Float32Array(MAX_NODES * 4);
   const nodes = [];
@@ -29,24 +31,22 @@ export function createEngine(canvas, { onRestored, look = {} } = {}) {
 
   /* ---------- GL helpers ---------- */
 
+  // Status is only queried once compiling has finished (see ready()), so building never blocks the page.
+  let pending = [];
+
   function shader(type, source) {
     const s = gl.createShader(type);
     gl.shaderSource(s, source);
     gl.compileShader(s);
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS) && !gl.isContextLost()) {
-      throw new Error('shader: ' + gl.getShaderInfoLog(s));
-    }
     return s;
   }
 
   function program(vs, fs) {
     const id = gl.createProgram();
-    gl.attachShader(id, shader(gl.VERTEX_SHADER, vs));
-    gl.attachShader(id, shader(gl.FRAGMENT_SHADER, fs));
+    const shaders = [shader(gl.VERTEX_SHADER, vs), shader(gl.FRAGMENT_SHADER, fs)];
+    for (const s of shaders) gl.attachShader(id, s);
     gl.linkProgram(id);
-    if (!gl.getProgramParameter(id, gl.LINK_STATUS) && !gl.isContextLost()) {
-      throw new Error('link: ' + gl.getProgramInfoLog(id));
-    }
+    pending.push({ id, shaders });
     const cache = new Map();
     return {
       id,
@@ -55,6 +55,12 @@ export function createEngine(canvas, { onRestored, look = {} } = {}) {
         return cache.get(name);
       },
     };
+  }
+
+  function linkError({ id, shaders }) {
+    if (gl.isContextLost() || gl.getProgramParameter(id, gl.LINK_STATUS)) return null;
+    const bad = shaders.find((s) => !gl.getShaderParameter(s, gl.COMPILE_STATUS));
+    return new Error(bad ? 'shader: ' + gl.getShaderInfoLog(bad) : 'link: ' + gl.getProgramInfoLog(id));
   }
 
   function texture(unit, { internal, format, type, width, height, data = null, levels = 1, min = gl.LINEAR, mag = gl.LINEAR }) {
@@ -122,15 +128,34 @@ export function createEngine(canvas, { onRestored, look = {} } = {}) {
     return { verts: new Float32Array(verts), index: new Uint16Array(index) };
   }
 
-  // A broken theme shader must not take the view down: fall back to the plain ground.
-  function terrainProgram() {
-    try {
-      return program(GLSL.terrainVS, GLSL.terrainFS(look));
-    } catch (error) {
-      console.warn('theme ground shader failed', error);
-      look = {};
-      return program(GLSL.terrainVS, GLSL.terrainFS(look));
-    }
+  const programs = () => ({
+    terrain: program(GLSL.terrainVS, GLSL.terrainFS(look)),
+    sky: program(GLSL.skyVS, GLSL.skyFS),
+    bake: program(GLSL.bakeVS, GLSL.bakeFS),
+    river: program(GLSL.ribbonVS(look), GLSL.riverFS),
+    path: program(GLSL.ribbonVS(look), GLSL.pathFS),
+    glow: program(GLSL.glowVS, GLSL.glowFS(look)),
+    snow: program(GLSL.snowVS, GLSL.snowFS),
+  });
+
+  // A broken theme shader must not take the view down: fall back once to the plain ground.
+  function check(retried = false) {
+    const error = pending.splice(0).map(linkError).find(Boolean);
+    if (!error) return;
+    if (retried) throw error;
+    console.warn('theme shader failed', error);
+    look = {};
+    Object.assign(R, programs());
+    check(true);
+  }
+
+  /** Resolves when the programs are built; with KHR_parallel_shader_compile the page stays responsive. */
+  async function ready() {
+    const parallel = gl.getExtension('KHR_parallel_shader_compile');
+    const building = () => !gl.isContextLost()
+      && pending.some(({ id }) => !gl.getProgramParameter(id, parallel.COMPLETION_STATUS_KHR));
+    while (parallel && building()) await new Promise((resolve) => setTimeout(resolve, 30));
+    check();
   }
 
   function init() {
@@ -138,17 +163,11 @@ export function createEngine(canvas, { onRestored, look = {} } = {}) {
     const aniso = gl.getExtension('EXT_texture_filter_anisotropic');
     R = {
       aniso,
-      terrain: terrainProgram(),
-      sky: program(GLSL.skyVS, GLSL.skyFS),
-      bake: program(GLSL.bakeVS, GLSL.bakeFS),
-      river: program(GLSL.ribbonVS(look), GLSL.riverFS),
-      path: program(GLSL.ribbonVS(look), GLSL.pathFS),
-      glow: program(GLSL.glowVS, GLSL.glowFS),
-      snow: program(GLSL.snowVS, GLSL.snowFS),
+      ...programs(),
       tex: {},
       fbo: {},
       ribbons: {},
-      glowCount: 0,
+      sprites: {},
     };
 
     const mesh = gridMesh();
@@ -169,13 +188,6 @@ export function createEngine(canvas, { onRestored, look = {} } = {}) {
     attribute(0, 4, 24, 0, 1);
     attribute(1, 2, 24, 16, 1);
 
-    R.glowVao = gl.createVertexArray();
-    gl.bindVertexArray(R.glowVao);
-    buffer(new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]));
-    attribute(0, 2, 8, 0);
-    R.glowBuffer = buffer(32, gl.ARRAY_BUFFER, gl.DYNAMIC_DRAW);
-    attribute(1, 4, 32, 0, 1);
-    attribute(2, 4, 32, 16, 1);
     R.beamVao = gl.createVertexArray();
     gl.bindVertexArray(R.beamVao);
     buffer(new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]));
@@ -192,6 +204,7 @@ export function createEngine(canvas, { onRestored, look = {} } = {}) {
     t.n10 = texture(UNIT.n10, { internal: gl.RGBA8, format: gl.RGBA, type: gl.UNSIGNED_BYTE, width: 1, height: 1, data: new Uint8Array([128, 128, 255, 255]) });
     t.lake = texture(UNIT.lake, { internal: gl.R8, format: gl.RED, type: gl.UNSIGNED_BYTE, width: 1, height: 1 });
     t.climate = texture(UNIT.climate, { internal: gl.RG8, format: gl.RG, type: gl.UNSIGNED_BYTE, width: 1, height: 1 });
+    placeholderPatch();
     noise = noise || noiseData(512);
     t.noise = texture(UNIT.noise, {
       internal: gl.RGBA8, format: gl.RGBA, type: gl.UNSIGNED_BYTE, width: 512, height: 512, data: noise,
@@ -273,6 +286,40 @@ export function createEngine(canvas, { onRestored, look = {} } = {}) {
     });
   }
 
+  /* ---------- close-up patch ---------- */
+
+  function placeholderPatch() {
+    R.tex.h12 = texture(UNIT.h12, { internal: gl.R16F, format: gl.RED, type: gl.FLOAT, width: 1, height: 1 });
+    R.tex.n12 = texture(UNIT.n12, { internal: gl.RGBA8, format: gl.RGBA, type: gl.UNSIGNED_BYTE, width: 1, height: 1, data: new Uint8Array(4) });
+  }
+
+  function uploadPatch() {
+    gl.deleteTexture(R.tex.h12);
+    gl.deleteTexture(R.tex.n12);
+    if (R.fbo.n12) gl.deleteFramebuffer(R.fbo.n12);
+    R.fbo.n12 = null;
+    bake.jobs = bake.jobs.filter((job) => job.mode !== 2);
+    const patch = cpu.patch;
+    if (!patch) { placeholderPatch(); return; }
+    // Heights relative to a base keep half-float precision at about a metre.
+    const base = (patch.lo + patch.hi) / 2;
+    patch.base = base;
+    const relative = patch.data.map((h) => h - base);
+    R.tex.h12 = texture(UNIT.h12, { internal: gl.R16F, format: gl.RED, type: gl.FLOAT, width: patch.w, height: patch.h, data: relative });
+    R.tex.n12 = texture(UNIT.n12, { internal: gl.RGBA8, format: gl.RGBA, type: gl.UNSIGNED_BYTE, width: patch.w, height: patch.h });
+    R.fbo.n12 = makeTarget(R.tex.n12, 0);
+    bake.jobs.unshift(...patchJobs());
+  }
+
+  function patchJobs() {
+    const { w, h } = cpu.patch;
+    const jobs = [];
+    for (let y = 0; y < h; y += 256) {
+      for (let x = 0; x < w; x += 256) jobs.push({ rects: [x, y, Math.min(256, w - x), Math.min(256, h - y), 0, 0], mode: 2, cost: 2 });
+    }
+    return jobs;
+  }
+
   /* ---------- light-map baking ---------- */
 
   function planBake(light, focus) {
@@ -309,7 +356,7 @@ export function createEngine(canvas, { onRestored, look = {} } = {}) {
       jobs.splice(4, 0, ...atlasJobs.slice(0, 8));
       jobs.push(...atlasJobs.slice(8));
     }
-    bake.jobs = jobs;
+    bake.jobs = cpu.patch ? [...patchJobs(), ...jobs] : jobs;
   }
 
   function stepBake(budget) {
@@ -328,9 +375,9 @@ export function createEngine(canvas, { onRestored, look = {} } = {}) {
     while (bake.jobs.length && spent < budget) {
       const job = bake.jobs.shift();
       spent += job.cost;
-      const w = job.mode === 0 ? terrain.OW : cpu.atlas.width;
-      const h = job.mode === 0 ? terrain.OH : cpu.atlas.height;
-      gl.bindFramebuffer(gl.FRAMEBUFFER, job.mode === 0 ? R.fbo.n8 : R.fbo.n10);
+      const w = job.mode === 0 ? terrain.OW : job.mode === 1 ? cpu.atlas.width : cpu.patch.w;
+      const h = job.mode === 0 ? terrain.OH : job.mode === 1 ? cpu.atlas.height : cpu.patch.h;
+      gl.bindFramebuffer(gl.FRAMEBUFFER, job.mode === 0 ? R.fbo.n8 : job.mode === 1 ? R.fbo.n10 : R.fbo.n12);
       gl.viewport(0, 0, w, h);
       gl.uniform1i(p.u('uMode'), job.mode);
       gl.uniform2f(p.u('uTarget'), w, h);
@@ -359,6 +406,10 @@ export function createEngine(canvas, { onRestored, look = {} } = {}) {
     gl.uniform1f(p.u('uTexel8'), proj.texel8);
     gl.uniform1f(p.u('uTexel10'), proj.texel10);
     gl.uniform1f(p.u('uTile10'), proj.tile10);
+    const patch = cpu.patch;
+    gl.uniform1i(p.u('uH12'), UNIT.h12);
+    gl.uniform4f(p.u('uPatch'), patch?.x0 || 0, patch?.z0 || 0, patch?.width || 0, patch?.depth || 0);
+    gl.uniform2f(p.u('uPatchInfo'), patch?.base || 0, patch?.texel || 1);
   }
 
   function setSkyUniforms(p, f, a) {
@@ -386,7 +437,11 @@ export function createEngine(canvas, { onRestored, look = {} } = {}) {
     return planes;
   }
 
-  function select(f) {
+  const detailLevel = (f) => (cpu.patch && f.viewDist < CLOSE_DIST
+    ? { maxDepth: MAX_DEPTH + 1, k: LOD_K * 1.2 }
+    : { maxDepth: MAX_DEPTH, k: LOD_K });
+
+  function select(f, { maxDepth, k: lodK }) {
     const { proj, bounds, depths, gridW, gridH } = cpu.terrain;
     const planes = planesOf(f.viewProj);
     const [cx, cy, cz] = f.pos;
@@ -406,7 +461,7 @@ export function createEngine(canvas, { onRestored, look = {} } = {}) {
       const dy = Math.max(y0 - cy, 0, cy - y1);
       const dz = Math.max(z0 - cz, 0, cz - z0 - size);
       const dist = Math.hypot(dx, dy, dz);
-      if (d < MAX_DEPTH && dist < size * LOD_K) {
+      if (d < maxDepth && dist < size * lodK) {
         visit(d + 1, i * 2, j * 2);
         visit(d + 1, i * 2 + 1, j * 2);
         visit(d + 1, i * 2, j * 2 + 1);
@@ -511,7 +566,8 @@ export function createEngine(canvas, { onRestored, look = {} } = {}) {
 
   function render(f, a) {
     if (lost || !cpu.terrain || !R?.tex.h8) return;
-    const count = select(f);
+    const level = detailLevel(f);
+    const count = select(f, level);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.clearColor(0, 0, 0, 1);
@@ -535,11 +591,12 @@ export function createEngine(canvas, { onRestored, look = {} } = {}) {
     gl.uniformMatrix4fv(p.u('uViewProj'), false, f.viewProj);
     const morph = new Float32Array(16);
     morph.set([1e9, 2e9]);
-    for (let d = 1; d <= MAX_DEPTH; d++) {
-      const range = (cpu.terrain.proj.tile / (1 << (d - 1))) * LOD_K;
+    for (let d = 1; d <= level.maxDepth; d++) {
+      const range = (cpu.terrain.proj.tile / (1 << (d - 1))) * level.k;
       morph.set([range * 0.8, range * 0.97], d * 2);
     }
     gl.uniform2fv(p.u('uMorph'), morph);
+    gl.uniform1i(p.u('uN12'), UNIT.n12);
     gl.uniform1f(p.u('uExag'), EXAG);
     gl.uniform1f(p.u('uGrid'), GRID);
     gl.uniform3fv(p.u('uLightDir'), a.light);
@@ -556,6 +613,7 @@ export function createEngine(canvas, { onRestored, look = {} } = {}) {
     gl.uniform1f(p.u('uMistTop'), a.mistTop);
     gl.uniform1f(p.u('uCloud'), a.cloud);
     gl.uniform1f(p.u('uNight'), a.night);
+    gl.uniform1f(p.u('uGolden'), a.golden);
     gl.bindVertexArray(R.gridVao);
     gl.bindBuffer(gl.ARRAY_BUFFER, R.instanceBuffer);
     gl.bufferSubData(gl.ARRAY_BUFFER, 0, instances, 0, count * 4);
@@ -592,40 +650,42 @@ export function createEngine(canvas, { onRestored, look = {} } = {}) {
     gl.uniform1f(p.u('uTime'), f.time);
     drawRibbon('river', p, f);
 
-    if (cpu.path && R.ribbons.path) {
+    const drawPath = (key, { color, ghost, soft }, reveal, stage) => {
       p = R.path;
       gl.useProgram(p.id);
-      const path = cpu.path;
       gl.uniform1f(p.u('uKind'), 1);
       gl.uniform1f(p.u('uMinSize'), 0);
       gl.uniform1f(p.u('uTime'), f.time);
-      gl.uniform1f(p.u('uReveal'), f.reveal);
-      gl.uniform1f(p.u('uStage'), f.stage);
+      gl.uniform1f(p.u('uReveal'), reveal);
+      gl.uniform1f(p.u('uStage'), stage);
       gl.uniform1f(p.u('uScale'), Math.min(40, Math.max(0.8, D * 0.05)));
-      gl.uniform3fv(p.u('uColor'), path.color);
-      // Faint dashed trace where ridges hide the path.
+      gl.uniform3fv(p.u('uColor'), color);
+      // Faint dashed trace where ridges hide the path (a preview is all trace).
+      const solid = ghost ? 0.96 : soft ? 0.7 : 1;
       gl.depthFunc(gl.GREATER);
       gl.uniform1f(p.u('uBias'), 0.004);
       gl.uniform1f(p.u('uWidth'), 2);
       gl.uniform1f(p.u('uHalo'), 0);
       gl.uniform1f(p.u('uGhost'), 0.3);
-      drawRibbon('path', p, f);
+      drawRibbon(key, p, f);
       gl.depthFunc(gl.LEQUAL);
       gl.uniform1f(p.u('uBias'), 0.009);
-      gl.uniform1f(p.u('uGhost'), 1);
+      gl.uniform1f(p.u('uGhost'), solid);
       // MAX, not additive: overlapping joint triangles must not stack into sparkles.
       gl.blendEquation(gl.MAX);
-      gl.uniform1f(p.u('uWidth'), 16);
+      gl.uniform1f(p.u('uWidth'), soft ? 11 : 16);
       gl.uniform1f(p.u('uHalo'), 1);
-      drawRibbon('path', p, f);
+      if (!ghost) drawRibbon(key, p, f);
       gl.blendEquation(gl.FUNC_ADD);
       gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-      gl.uniform1f(p.u('uWidth'), 3.4);
+      gl.uniform1f(p.u('uWidth'), ghost ? 5 : soft ? 2.4 : 3.4);
       gl.uniform1f(p.u('uHalo'), 0);
-      drawRibbon('path', p, f);
-    }
+      drawRibbon(key, p, f);
+    };
+    // Warm threads tie closed shrines to their winter seats.
+    if (cpu.threads && R.ribbons.threads && D < 420) drawPath('threads', cpu.threads, 1e9, -1);
+    if (cpu.path && R.ribbons.path) drawPath('path', cpu.path, f.reveal, f.stage);
 
-    gl.blendFunc(gl.ONE, gl.ONE);
     p = R.glow;
     gl.useProgram(p.id);
     gl.uniformMatrix4fv(p.u('uViewProj'), false, f.viewProj);
@@ -634,19 +694,30 @@ export function createEngine(canvas, { onRestored, look = {} } = {}) {
     gl.uniform1f(p.u('uPixel'), f.pixel);
     gl.uniform1f(p.u('uTime'), f.time);
     gl.uniform1f(p.u('uNight'), a.night);
-    if (f.beam) {
-      gl.uniform1f(p.u('uBeam'), 1);
-      gl.uniform1f(p.u('uBeamHeight'), Math.max(1.2, Math.min(60, D * 0.16)));
+    gl.uniform1f(p.u('uFocal'), 1 / f.tan[1]);
+    gl.uniform1i(p.u('uNoise'), UNIT.noise);
+    const one = (kind, data) => {
+      if (!data) return;
+      gl.uniform1i(p.u('uKind'), kind);
       gl.bindBuffer(gl.ARRAY_BUFFER, R.beamBuffer);
-      gl.bufferSubData(gl.ARRAY_BUFFER, 0, f.beam);
+      gl.bufferSubData(gl.ARRAY_BUFFER, 0, data);
       gl.bindVertexArray(R.beamVao);
       gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, 1);
-    }
-    if (R.glowCount) {
-      gl.uniform1f(p.u('uBeam'), 0);
-      gl.bindVertexArray(R.glowVao);
-      gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, R.glowCount);
-    }
+    };
+    const many = (kind, set) => {
+      if (!set?.count) return;
+      gl.uniform1i(p.u('uKind'), kind);
+      gl.bindVertexArray(set.vao);
+      gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, set.count);
+    };
+    if (D < 420) many(4, R.sprites.veils);
+    gl.blendFunc(gl.ONE, gl.ONE);
+    one(1, f.beam);
+    many(0, R.sprites.lamps);
+    one(2, f.walker);
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    if (D < 420) many(3, R.sprites.dolis);
+    one(3, f.doli);
 
     if (f.snow > 0.01) {
       gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
@@ -670,14 +741,34 @@ export function createEngine(canvas, { onRestored, look = {} } = {}) {
 
   /* ---------- public data setters ---------- */
 
-  function setMarkers(list) {
-    cpu.markers = list;
+  function spriteSet() {
+    const vao = gl.createVertexArray();
+    gl.bindVertexArray(vao);
+    buffer(new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]));
+    attribute(0, 2, 8, 0);
+    const data = buffer(32, gl.ARRAY_BUFFER, gl.DYNAMIC_DRAW);
+    attribute(1, 4, 32, 0, 1);
+    attribute(2, 4, 32, 16, 1);
+    gl.bindVertexArray(null);
+    return { vao, data, count: 0 };
+  }
+
+  /** Instanced billboards: 'lamps', 'veils' or 'dolis', each {pos, phase, color, size}. */
+  function setSprites(kind, list) {
+    cpu.sprites[kind] = list;
     if (!R) return;
+    R.sprites[kind] ||= spriteSet();
+    const set = R.sprites[kind];
     const data = new Float32Array(list.length * 8);
     list.forEach((m, i) => { data.set([...m.pos, m.phase, ...m.color, m.size], i * 8); });
-    gl.bindBuffer(gl.ARRAY_BUFFER, R.glowBuffer);
+    gl.bindBuffer(gl.ARRAY_BUFFER, set.data);
     gl.bufferData(gl.ARRAY_BUFFER, data.byteLength ? data : 32, gl.DYNAMIC_DRAW);
-    R.glowCount = list.length;
+    set.count = list.length;
+  }
+
+  function setThreads(threads) {
+    cpu.threads = threads;
+    if (R) buildRibbon('threads', threads ? threads.lines : []);
   }
 
   function setPath(path) {
@@ -687,13 +778,16 @@ export function createEngine(canvas, { onRestored, look = {} } = {}) {
 
   function restore() {
     init();
+    check();
     if (cpu.terrain) {
       uploadOverview();
       uploadMasks();
       if (cpu.atlas) uploadAtlas();
+      if (cpu.patch) uploadPatch();
       if (cpu.rivers) buildRibbon('river', riverLines());
     }
-    setMarkers(cpu.markers);
+    for (const [kind, list] of Object.entries(cpu.sprites)) setSprites(kind, list);
+    setThreads(cpu.threads);
     setPath(cpu.path);
   }
 
@@ -713,6 +807,7 @@ export function createEngine(canvas, { onRestored, look = {} } = {}) {
 
   return {
     gl,
+    ready,
     get lost() { return lost; },
     setTerrain(terrain, { lake, climate }) {
       cpu.terrain = terrain;
@@ -725,11 +820,16 @@ export function createEngine(canvas, { onRestored, look = {} } = {}) {
       cpu.atlas = atlas;
       return uploadAtlas(pause);
     },
+    setPatch(patch) {
+      cpu.patch = patch;
+      if (R && !lost) uploadPatch();
+    },
     setRivers(lines) {
       cpu.rivers = lines;
       buildRibbon('river', riverLines());
     },
-    setMarkers,
+    setSprites,
+    setThreads,
     setPath,
     planBake,
     stepBake,

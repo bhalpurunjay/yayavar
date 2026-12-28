@@ -42,13 +42,21 @@
 .yt-label[data-side="left"] .yt-name { right: 9px; top: 0; transform: translateY(-50%); text-align: right; align-items: flex-end; }
 .yt-label[data-side="top"] .yt-name { left: 0; bottom: 11px; transform: translateX(-50%); text-align: center; align-items: center; }
 .yt-label[data-state="dot"] .yt-name { opacity: 0; pointer-events: none; }
-.yt-name b { font-weight: 600; font-size: 13px; letter-spacing: .01em; }
-.yt-name small { font-size: 10.5px; opacity: .82; }
-.yt-label.major .yt-name b { font-size: 15px; }
+.yt-name b { font-weight: 500; font-size: 12.5px; letter-spacing: .01em; }
+.yt-name small { font-size: 10.5px; opacity: .8; }
+.yt-name u { text-decoration: none; font-size: 10px; line-height: 1.3; color: #c4dbff; }
+.yt-name u::before { content: '❄ '; font-size: 9px; }
+.yt-name u:empty { display: none; }
+.yt-label[data-state="full"]:not(.major, .selected, .stop, :hover, :focus-visible) .yt-name { opacity: .86; }
+.yt-label:not(.major, .selected, .stop) .yt-mark i { transform: scale(.86); }
+.yt-label.major .yt-name b { font-size: 15.5px; font-weight: 700; color: #fff0cf; }
 .yt-name em {
-  display: none; max-width: 220px; margin-top: 4px; padding: 6px 10px; white-space: normal; font: 12px/1.45 var(--font-verse);
-  color: #ffe3ad; background: rgba(12, 16, 34, .88); border: 1px solid var(--line); border-radius: 10px; text-shadow: none;
+  display: none; position: absolute; top: 100%; left: 0; width: max-content; max-width: 230px; margin-top: 4px; padding: 6px 10px;
+  white-space: normal; text-align: left; font: 13px/1.45 var(--font-verse);
+  color: #ffe3ad; background: rgba(12, 16, 34, .9); border: 1px solid var(--line); border-radius: 10px; text-shadow: none;
 }
+.yt-label[data-side="left"] .yt-name em { left: auto; right: 0; text-align: right; }
+.yt-label[data-side="top"] .yt-name em { left: 50%; transform: translateX(-50%); text-align: center; }
 .yt-label:hover, .yt-label:focus-visible, .yt-label.selected { z-index: 3; }
 .yt-label:hover .yt-name, .yt-label:focus-visible .yt-name { opacity: 1; }
 .yt-label:hover .yt-name em:not(:empty), .yt-label:focus-visible .yt-name em:not(:empty) { display: block; }
@@ -64,15 +72,15 @@
 .yt-label.dim { opacity: .55; }
 @keyframes yt-ripple { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(1.9); opacity: 0; } }
 
-/* ---------- route list ---------- */
+/* ---------- route list: a slim rail, details in a flyout ---------- */
 .yt-paths {
   position: absolute; left: max(16px, env(safe-area-inset-left)); top: calc(var(--yt-top, var(--bar)) + 4px); z-index: 5; display: flex; flex-direction: column;
-  width: clamp(252px, 17.5vw, 312px); max-height: calc(100% - var(--yt-top, var(--bar)) - 20px); overflow: hidden;
+  width: clamp(208px, 13vw, 250px); max-height: calc(100% - var(--yt-top, var(--bar)) - 20px); overflow: hidden;
   transition: width .5s var(--ease);
 }
-.yt-paths header { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 10px 8px 18px; }
-.yt-paths-title h2 { font: 22px/1.2 var(--font-display); color: #ffe2aa; white-space: nowrap; }
-.yt-paths-title p { font-size: 9.5px; letter-spacing: .22em; text-transform: uppercase; opacity: .6; white-space: nowrap; }
+.yt-paths header { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 9px 6px 18px; }
+.yt-paths-title h2 { font: 19px/1.25 var(--font-display); color: #ffe2aa; white-space: nowrap; }
+.yt-paths-title p { font: 12.5px/1.4 var(--font-verse); opacity: .78; white-space: nowrap; }
 .yt-fold { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line); }
 .yt-fold svg { width: 16px; height: 16px; transition: transform .45s var(--ease); }
 .yt-fold:hover { background: rgba(255, 255, 255, .08); }
@@ -86,29 +94,39 @@
 .yt-paths-body { overflow: auto; scrollbar-width: thin; scrollbar-color: rgba(246, 193, 91, .25) transparent; padding: 0 8px 10px; }
 .yt-route-list, .yt-stoplist { list-style: none; }
 .yt-route {
-  position: relative; display: block; width: 100%; padding: 8px 10px 8px 20px; border-radius: 12px; text-align: left;
+  position: relative; display: block; width: 100%; padding: 6px 10px 6px 20px; border-radius: 12px; text-align: left;
   transition: background .35s var(--ease), transform .35s var(--ease);
 }
 .yt-route::before {
-  content: ''; position: absolute; left: 7px; top: 11px; bottom: 11px; width: 3px; border-radius: 3px;
+  content: ''; position: absolute; left: 7px; top: 9px; bottom: 9px; width: 3px; border-radius: 3px;
   background: var(--c); box-shadow: 0 0 10px var(--c); transition: top .35s var(--ease), bottom .35s var(--ease);
 }
-.yt-route:hover, .yt-route:focus-visible { background: rgba(255, 255, 255, .065); transform: translateX(2px); }
-.yt-route:hover::before { top: 6px; bottom: 6px; }
+.yt-route:hover, .yt-route:focus-visible { background: rgba(255, 255, 255, .08); transform: translateX(2px); }
+.yt-route:hover::before { top: 5px; bottom: 5px; }
 .yt-route-name { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-.yt-route-name b { font: 16.5px/1.35 var(--font-display); }
-.yt-route-name small { flex: none; font-size: 10.5px; opacity: .6; }
-.yt-route-intro {
-  display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden;
-  font-size: 11.5px; line-height: 1.7; max-height: 1.7em; opacity: .66;
+.yt-route-name b { font: 15.5px/1.4 var(--font-display); color: #f7efdd; }
+.yt-route-name small { flex: none; font-size: 11px; opacity: .75; }
+.yt-route-intro { display: none; font-size: 12.5px; line-height: 1.55; opacity: .85; }
+@media (hover: none), (pointer: coarse), (max-width: 700px) {
+  .yt-route-intro { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 }
-.yt-route:hover .yt-route-intro, .yt-route:focus-visible .yt-route-intro { -webkit-line-clamp: 4; max-height: 6.8em; }
+.yt-flyout {
+  --c: #f6c15b; position: absolute; z-index: 8; width: 300px; padding: 14px 16px; pointer-events: none;
+  background: linear-gradient(165deg, rgba(20, 26, 50, .93), rgba(8, 11, 24, .92)); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  animation: yt-fly-in .28s var(--ease) both;
+}
+.yt-flyout[hidden] { display: none; }
+.yt-flyout h3 { font: 19px/1.3 var(--font-display); color: #fff1d0; text-shadow: 0 0 18px var(--c); }
+.yt-flyout p { margin-top: 4px; font-size: 13px; line-height: 1.6; opacity: .92; }
+.yt-flyout ol { display: flex; flex-wrap: wrap; gap: 3px 0; margin-top: 10px; list-style: none; font-size: 12px; color: #ffdfa8; }
+.yt-flyout li:not(:last-child)::after { content: '→'; margin: 0 6px; color: var(--c); }
+@keyframes yt-fly-in { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
 .yt-route-head { padding: 0 10px 8px; }
-.yt-back { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 6px -2px; font-size: 11.5px; opacity: .72; }
+.yt-back { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 6px -2px; font-size: 12px; opacity: .85; }
 .yt-back:hover { opacity: 1; color: var(--gold); }
 .yt-back svg { width: 15px; height: 15px; }
-.yt-route-head h3 { font: 20px/1.3 var(--font-display); color: #fff1d0; text-shadow: 0 0 18px var(--c); }
-.yt-route-head p { font-size: 12px; line-height: 1.55; opacity: .78; margin-top: 2px; }
+.yt-route-head h3 { font: 19px/1.3 var(--font-display); color: #fff1d0; text-shadow: 0 0 18px var(--c); }
+.yt-route-head p { font-size: 12.5px; line-height: 1.55; opacity: .9; margin-top: 2px; }
 .yt-stoplist { position: relative; padding: 2px 4px; }
 .yt-stoplist li { position: relative; }
 .yt-stoplist li:not(:last-child)::after {
@@ -121,18 +139,18 @@
   font-size: 11px; border: 1.5px solid var(--c); background: rgba(10, 14, 30, .8); position: relative; z-index: 1;
 }
 .yt-stoplist li.done i { background: #2a2c45; background: color-mix(in srgb, var(--c) 45%, #0a0e1e); }
-.yt-stoplist [aria-current] { background: rgba(246, 193, 91, .12); }
+.yt-stoplist [aria-current] { background: rgba(246, 193, 91, .14); }
 .yt-stoplist [aria-current] i { background: var(--c); color: #14182c; box-shadow: 0 0 12px var(--c); font-weight: 700; }
 .yt-stoplist button > span { display: flex; flex-direction: column; font-size: 13.5px; line-height: 1.4; }
-.yt-stoplist small { font-size: 10.5px; opacity: .6; }
-.yt-note { padding: 8px 10px 2px; font-size: 10.5px; line-height: 1.5; opacity: .55; }
+.yt-stoplist small { font-size: 11px; opacity: .78; }
+.yt-note { padding: 8px 10px 2px; font-size: 11px; line-height: 1.5; opacity: .72; }
 
 /* ---------- journey controls ---------- */
 .yt-journey {
   --c: #f6c15b; position: absolute; bottom: 20px; z-index: 7; display: flex; align-items: center; gap: 4px;
   left: calc(var(--yt-left) + (100% - var(--yt-left) - var(--yt-right)) / 2); transform: translateX(-50%);
-  width: min(620px, calc(100% - var(--yt-left) - var(--yt-right) - 110px)); min-width: 380px;
-  padding: 8px 10px; border-radius: 999px; transition: left .55s var(--ease), width .55s var(--ease);
+  width: min(760px, calc(100% - var(--yt-left) - var(--yt-right) - 110px)); min-width: 420px;
+  padding: 10px 12px; border-radius: 30px; transition: left .55s var(--ease), width .55s var(--ease);
   animation: yt-rise .6s var(--ease) both;
 }
 .yt-journey[hidden] { display: none; }
@@ -140,23 +158,44 @@
 .yt-jbtn:hover:not(:disabled) { background: rgba(255, 255, 255, .09); transform: translateY(-1px); }
 .yt-jbtn:disabled { opacity: .3; cursor: default; }
 .yt-jbtn svg { width: 19px; height: 19px; }
-.yt-play { width: 46px; height: 46px; background: linear-gradient(180deg, rgba(246, 193, 91, .38), rgba(242, 138, 31, .2));
+.yt-play { position: relative; width: 46px; height: 46px; background: linear-gradient(180deg, rgba(246, 193, 91, .38), rgba(242, 138, 31, .2));
   box-shadow: inset 0 0 0 1px rgba(246, 193, 91, .5), 0 0 18px rgba(242, 138, 31, .25); }
-.yt-journey-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; padding: 0 8px; }
+.yt-play .yt-dwell { position: absolute; left: -4px; top: -4px; width: calc(100% + 8px); height: calc(100% + 8px); transform: rotate(-90deg); pointer-events: none; fill: none; }
+.yt-dwell circle {
+  stroke: #ffe3a6; stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100;
+  animation: yt-dwell var(--ms) linear var(--delay) both; animation-play-state: var(--state);
+}
+@keyframes yt-dwell { to { stroke-dashoffset: 0; } }
+.yt-journey-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; padding: 0 10px; touch-action: pan-y; }
 .yt-journey-info { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; overflow: hidden; }
 .yt-journey-info b { font: 17px/1.3 var(--font-display); color: #fff1d0; }
-.yt-journey-info small { font-size: 11px; opacity: .68; overflow: hidden; text-overflow: ellipsis; }
-.yt-progress { position: relative; display: flex; align-items: center; justify-content: space-between; height: 12px; }
-.yt-track { position: absolute; left: 5px; right: 5px; height: 2px; border-radius: 2px; background: rgba(255, 255, 255, .14); }
-.yt-track span { display: block; height: 100%; width: calc(var(--p, 0) * 100%); background: var(--c); box-shadow: 0 0 8px var(--c); transition: width .8s var(--ease); }
-.yt-progress button { position: relative; width: 10px; height: 10px; border-radius: 50%; background: #262c48; border: 1.5px solid rgba(255, 255, 255, .4); transition: transform .3s var(--ease); }
+.yt-journey-info small { font-size: 12px; opacity: .82; overflow: hidden; text-overflow: ellipsis; }
+.yt-stats { font-size: 11px; color: #ffd9a0; opacity: .9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.yt-stats:empty { display: none; }
+
+/* The progress track; with data it is the elevation profile of the way. */
+.yt-progress { position: relative; height: 14px; margin: 0 7px; }
+.yt-progress.profiled { height: 44px; margin-top: 2px; }
+.yt-progress svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.yt-area { fill: var(--c); opacity: .16; }
+.yt-line { fill: none; stroke: var(--c); stroke-width: 1.6; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.yt-line.arc { stroke-dasharray: 4 4; opacity: .55; }
+.yt-track { position: absolute; left: 0; right: 0; top: 6px; height: 2px; border-radius: 2px; background: rgba(255, 255, 255, .16); }
+.yt-progress button {
+  position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #262c48;
+  border: 1.5px solid rgba(255, 255, 255, .55); transition: transform .3s var(--ease);
+}
 .yt-progress button::before { content: ''; position: absolute; inset: -6px; }
 .yt-progress button.done { background: var(--c); border-color: var(--c); }
 .yt-progress button[aria-current] {
-  transform: scale(1.4); box-shadow: 0 0 10px var(--c);
+  z-index: 1; transform: scale(1.35); box-shadow: 0 0 10px var(--c);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 35%, transparent), 0 0 10px var(--c);
 }
-.yt-progress button:only-of-type { margin: 0 auto; }
+.yt-lamp {
+  position: absolute; z-index: 2; width: 9px; height: 9px; margin: -5px 0 0 -4.5px; border-radius: 50%; pointer-events: none;
+  background: #fff2cf; box-shadow: 0 0 8px 3px #ffb04a, 0 0 18px 6px rgba(255, 150, 40, .45);
+}
+.yt-lamp[hidden] { display: none; }
 
 /* ---------- camera tools, captions ---------- */
 .yt-tools {
@@ -208,7 +247,7 @@
 }
 .yt-card-close:hover { border-color: rgba(246, 193, 91, .6); }
 .yt-sheet-handle { display: none; }
-.yt-hero { position: relative; height: clamp(176px, 27vh, 270px); margin: 0; overflow: hidden; background: linear-gradient(180deg, #24305a, #0f1428); }
+.yt-hero { position: relative; height: clamp(210px, 32vh, 340px); margin: 0; overflow: hidden; background: linear-gradient(180deg, #24305a, #0f1428); }
 .yt-hero img, .yt-hero .yt-skyline { display: block; width: 100%; height: 100%; object-fit: cover; }
 .yt-hero img { opacity: 0; transform: scale(1.07); transition: opacity .9s var(--ease), transform 7s var(--ease); }
 .yt-hero img.ready { opacity: 1; transform: scale(1); }
@@ -240,7 +279,17 @@
 .yt-wx[hidden] { display: none; }
 .yt-wx b { font-size: 15px; font-weight: 600; white-space: nowrap; }
 .yt-wx small { font-size: 9px; letter-spacing: .08em; opacity: .55; white-space: nowrap; }
-.yt-sun { display: inline-flex; align-items: center; gap: 10px; padding: 5px 12px; border-radius: 12px; font-size: 12px; border: 1px solid var(--line); color: #ffe2b0; }
+.yt-sun { display: inline-flex; align-items: center; gap: 14px; padding: 4px 13px; border-radius: 12px; font-size: 13px; border: 1px solid var(--line); color: #ffe2b0; }
+.yt-sun span { display: inline-flex; align-items: baseline; gap: 6px; white-space: nowrap; }
+.yt-sun small { font-size: 11px; color: var(--mist); }
+.yt-actions { padding: 12px 22px 0; }
+.yt-darshan {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px; width: 100%; min-height: 40px; border-radius: 14px;
+  font: 16px/1.2 var(--font-display); color: #fff3d6; border: 1px solid rgba(246, 193, 91, .55);
+  background: linear-gradient(180deg, rgba(246, 193, 91, .3), rgba(242, 138, 31, .14)); box-shadow: 0 0 22px rgba(242, 138, 31, .18);
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+}
+.yt-darshan:hover { transform: translateY(-1px); box-shadow: 0 0 28px rgba(242, 138, 31, .34); }
 .yt-winter { margin: 14px 22px 0; padding: 11px 14px; border-radius: 14px; border: 1px solid var(--line); font-size: 12.5px; line-height: 1.6; }
 .yt-winter.active { border-color: rgba(156, 196, 242, .4); background: linear-gradient(160deg, rgba(120, 160, 230, .18), rgba(120, 160, 230, .05)); }
 .yt-winter-title { font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: #bcd6ff; }
@@ -267,6 +316,21 @@
 .yt-links a { color: #ffd98c; text-decoration: none; }
 .yt-links a:hover { text-decoration: underline; }
 .yt-fly { margin: 22px 22px 0; }
+
+/* ---------- the doli walk ---------- */
+.yt-doli {
+  position: absolute; z-index: 7; bottom: 24px; left: calc(var(--yt-left) + (100% - var(--yt-left) - var(--yt-right)) / 2); transform: translateX(-50%);
+  width: min(560px, calc(100% - var(--yt-left) - var(--yt-right) - 120px)); min-width: 320px; padding: 14px 52px 14px 20px;
+  background: linear-gradient(170deg, rgba(36, 28, 48, .84), rgba(10, 12, 28, .86)); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  animation: yt-rise .6s var(--ease) both;
+}
+.yt-doli[hidden] { display: none; }
+.yt-doli-route { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.yt-doli-route b { font: 19px/1.4 var(--font-display); color: #ffe7b8; }
+.yt-doli-text { margin-top: 4px; font-size: 13px; line-height: 1.6; opacity: .92; }
+.yt-doli-stop { position: absolute; right: 12px; top: 12px; width: 32px; height: 32px; border-radius: 50%; font-size: 20px; line-height: 1; border: 1px solid var(--line); }
+.yt-doli-stop:hover { border-color: rgba(246, 193, 91, .6); }
+.yt-doli-btn { margin-top: 8px; margin-right: 8px; height: 32px; font-size: 12.5px; border-color: rgba(246, 193, 91, .55); }
 
 /* ---------- loading ---------- */
 .yt-loading {
@@ -296,7 +360,7 @@
   .yt-card { width: 360px; }
   .yt-title h2 { font-size: 30px; }
   .yt-tagline { font-size: 15.5px; }
-  .yt-hero { height: 176px; }
+  .yt-hero { height: 210px; }
   .yt-journey-info small { display: none; }
   .yt-caption { font-size: 11px; }
 }
@@ -306,7 +370,16 @@
 }
 
 /* ---------- phones: bottom sheets above the shell's dock ---------- */
+.yt-info { display: none; }
 @media (max-width: 700px) {
+  .yt-info {
+    display: grid; place-items: center; position: absolute; z-index: 3; left: 8px; top: calc(var(--yt-top, var(--bar)) + 36px);
+    width: 30px; height: 30px; border-radius: 50%; font: italic 600 15px/1 Georgia, serif; color: var(--snow);
+    background: rgba(8, 11, 24, .5); border: 1px solid var(--line);
+  }
+  .yt-info::before { content: ''; position: absolute; inset: -7px; }
+  .yt-info:not([aria-expanded="true"]) + .yt-attribution { display: none; }
+  .yt-sheet-full .yt-info, .yt-walking .yt-paths.collapsed { display: none; }
   .yt-paths {
     left: 8px; right: 8px; top: auto; bottom: calc(var(--dock, 0px) + 4px); width: auto; max-height: 60%; z-index: 9;
     background: linear-gradient(170deg, rgba(22, 28, 52, .94), rgba(9, 12, 26, .94)); transition: none;
@@ -369,9 +442,22 @@
     font-size: 11px; transition: none;
   }
   .yt-attribution {
-    display: block; top: calc(var(--yt-top, var(--bar)) + 36px); bottom: auto; left: 8px; max-width: calc(100% - 76px);
-    white-space: normal; line-height: 1.35; font-size: 8.5px; border-radius: 8px; pointer-events: none; transition: none; background: rgba(8, 11, 24, .32);
+    display: block; top: calc(var(--yt-top, var(--bar)) + 36px); bottom: auto; left: 46px; max-width: calc(100% - 120px);
+    white-space: normal; line-height: 1.35; font-size: 10px; border-radius: 8px; transition: none; background: rgba(8, 11, 24, .82); padding: 5px 9px;
   }
+  .yt-doli { left: 8px; right: 8px; width: auto; min-width: 0; transform: none; bottom: calc(var(--dock, 0px) + 8px); animation: yt-sheet-in .5s var(--ease) both; }
+  .yt-doli-route b { font-size: 16px; }
+  .yt-doli-stop { width: 44px; height: 44px; right: 4px; top: 4px; }
+  .yt-card .yt-tools {
+    position: absolute; top: 8px; left: 8px; right: auto; bottom: auto; flex-direction: row; z-index: 4; padding: 0; gap: 8px;
+    background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  .yt-card .yt-tools button { background: rgba(8, 11, 24, .62); border: 1px solid var(--line); }
+  .yt-card-scroll { touch-action: pan-y; }
+  .yt-actions { padding: 10px 18px 0; }
+  .yt-journeying .yt-card:not([data-sheet="full"], .dragging) { height: calc(40% + var(--dock, 0px)); }
+  .yt-journey .yt-progress.profiled { height: 24px; }
+  .yt-card-open .yt-stats { display: none; }
   .yt-hint {
     display: block; left: 50%; bottom: calc(var(--dock, 0px) + var(--yt-sheet) + 80px); width: max-content; max-width: 92%;
     white-space: normal; text-align: center; font-size: 11.5px; line-height: 1.45;
@@ -420,4 +506,5 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .yt-loading svg path { stroke-dashoffset: 0; animation: none; }
+  .yt-flyout, .yt-doli, .yt-card.open, .yt-journey { animation: none; }
 }

@@ -75,6 +75,9 @@ export function mediaImage(ctx, entry, fallback, attrs = {}) {
 
 export const creditText = (entry) => [entry.title, entry.author, entry.license].filter(Boolean).join(' · ');
 
+/** The `lang` of a word shown beside the chosen language, so Devanagari is never letter-spaced. */
+export const scriptLang = (text) => (/[\u0900-\u097F]/.test(text) ? 'hi' : 'en');
+
 /** The same breakpoint at which the shell moves its tabs to the bottom. */
 export const phoneQuery = () => window.matchMedia('(max-width: 700px)');
 

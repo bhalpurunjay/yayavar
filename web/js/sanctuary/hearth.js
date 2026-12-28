@@ -189,14 +189,14 @@ const EMBER_VS = `${HEADER}
 layout(location = 0) in vec4 aSeed;
 uniform vec2 uView;
 uniform vec4 uHearth;
-uniform float uTime, uFire, uDpr, uCalm;
+uniform float uTime, uFire, uDpr, uCalm, uRise;
 out vec4 vColor;
 void main() {
   float R = uHearth.z;
   float life = fract(uTime * (0.2 + aSeed.x * 0.4) * (1.0 - 0.5 * uCalm) + aSeed.y);
   float sway = sin(uTime * 2.1 + aSeed.w * 30.0 + life * 6.5) * R * 0.34 * life;
   vec2 p = uHearth.xy + vec2((aSeed.z - 0.5) * R * 0.7 + sway + life * life * R * 0.6,
-    -R * 0.25 - life * R * (1.6 + aSeed.w * 2.6));
+    -R * 0.25 - life * R * (1.6 + aSeed.w * 2.6) * uRise);
   float flick = 0.55 + 0.45 * sin(uTime * 18.0 + aSeed.w * 91.0);
   float a = smoothstep(0.0, 0.07, life) * pow(1.0 - life, 1.25) * uFire * flick;
   vColor = vec4(mix(vec3(1.0, 0.8, 0.38), vec3(1.0, 0.26, 0.04), smoothstep(0.08, 0.8, life)) * a * 1.6, 0.0);
@@ -216,9 +216,11 @@ void main() {
 
 const EMBERS = 64;
 
-export function createHearth(gl, quad) {
-  const hearth = createProgram(gl, RECT_VS, HEARTH_FS);
+/** art: {fragment, embers, rise} draws the theme's own fire; without it, a stone campfire. */
+export function createHearth(gl, quad, art) {
+  const hearth = createProgram(gl, RECT_VS, art?.fragment ? `${HEADER}\n${NOISE}\n${art.fragment}` : HEARTH_FS);
   const embers = createProgram(gl, EMBER_VS, EMBER_FS);
+  const count = Math.min(EMBERS, art?.embers ?? EMBERS);
   const seeds = new Float32Array(EMBERS * 4);
   for (let i = 0; i < seeds.length; i++) seeds[i] = Math.random();
   const vao = gl.createVertexArray();
@@ -257,8 +259,9 @@ export function createHearth(gl, quad) {
         gl.uniform1f(u.uFire, level);
         gl.uniform1f(u.uDpr, f.dpr);
         gl.uniform1f(u.uCalm, f.calm);
+        gl.uniform1f(u.uRise, art?.rise ?? 1);
         gl.bindVertexArray(vao);
-        gl.drawArrays(gl.POINTS, 0, f.calm ? 16 : EMBERS);
+        gl.drawArrays(gl.POINTS, 0, f.calm ? Math.ceil(count / 4) : count);
       }
     },
   };

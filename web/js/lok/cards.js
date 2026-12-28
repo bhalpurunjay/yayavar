@@ -1,5 +1,5 @@
 // The picture of a custom (its painting, photograph or generated motif) and the gallery card around it.
-import { h, mediaImage } from './dom.js';
+import { h, mediaImage, scriptLang } from './dom.js';
 import { TAGS } from './strings.js';
 
 /**
@@ -35,7 +35,7 @@ export function createCard(ctx, library, custom, { inSeason, onOpen }) {
         type: 'button', class: 'lok-open', 'aria-describedby': `lok-r-${custom.id}`,
         on: { click: () => onOpen(custom, node) },
       }, primary)),
-      secondary ? h('p', { class: 'lok-name-alt', lang: ctx.lang() === 'hi' ? null : 'hi' }, secondary) : null,
+      secondary ? h('p', { class: 'lok-name-alt', lang: scriptLang(secondary) }, secondary) : null,
       h('p', { class: 'lok-excerpt' }, t(custom.belief) || t(custom.practice)),
       h('p', { class: 'lok-meta' },
         TAGS[custom.tag] ? h('span', { class: `tag tag-${custom.tag}` }, t(TAGS[custom.tag])) : null,

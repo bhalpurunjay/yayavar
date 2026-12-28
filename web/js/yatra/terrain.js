@@ -1,104 +1,11 @@
-// CPU side of the relief: tile decoding, overview + feathered detail composition, lakes, climate, rivers.
+// CPU side of the relief: tiles, overview + feathered detail, close-up patches, lakes, climate, rivers.
 import { clamp, createProjection, smoothstep, mercX, mercY } from './geo.js';
+import { createDecoder } from './decoder.js';
 
 const FEATHER = 48; // z10 pixels blended into the overview at the edge of detail coverage
+const PATCH_FEATHER = 96; // close-up pixels blended into detail at a patch edge
+const PATCH_CACHE = 3;
 export const GUTTER = 2;
-
-/* ---------- terrarium PNG decoding (exact, independent of browser colour management) ---------- */
-
-/** Unfilters 8-bit RGB/RGBA scanlines straight into elevations (metres). */
-function toElevation(raw, channels) {
-  const stride = 256 * channels;
-  const out = new Float32Array(65536);
-  let prev = new Uint8Array(stride), line = new Uint8Array(stride);
-  for (let y = 0, s = 0; y < 256; y++) {
-    const filter = raw[s++];
-    line.set(raw.subarray(s, s + stride));
-    s += stride;
-    if (filter === 1) for (let i = channels; i < stride; i++) line[i] += line[i - channels];
-    else if (filter === 2) for (let i = 0; i < stride; i++) line[i] += prev[i];
-    else if (filter === 3) {
-      for (let i = 0; i < channels; i++) line[i] += prev[i] >> 1;
-      for (let i = channels; i < stride; i++) line[i] += (line[i - channels] + prev[i]) >> 1;
-    } else if (filter === 4) {
-      for (let i = 0; i < channels; i++) line[i] += prev[i];
-      for (let i = channels; i < stride; i++) {
-        const a = line[i - channels], b = prev[i], c = prev[i - channels];
-        const pa = Math.abs(b - c), pb = Math.abs(a - c), pc = Math.abs(a + b - 2 * c);
-        line[i] += pa <= pb && pa <= pc ? a : pb <= pc ? b : c;
-      }
-    }
-    for (let x = 0, k = 0; x < 256; x++, k += channels) out[y * 256 + x] = line[k] * 256 + line[k + 1] + line[k + 2] / 256 - 32768;
-    [prev, line] = [line, prev];
-  }
-  return out;
-}
-
-async function decodePng(buffer) {
-  const bytes = new Uint8Array(buffer), view = new DataView(buffer);
-  let channels = 0;
-  const idat = [];
-  for (let p = 8; p + 8 <= bytes.length;) {
-    const length = view.getUint32(p);
-    const type = String.fromCharCode(...bytes.subarray(p + 4, p + 8));
-    if (type === 'IHDR') {
-      const supported = view.getUint32(p + 8) === 256 && view.getUint32(p + 12) === 256 && bytes[p + 16] === 8 && bytes[p + 20] === 0;
-      channels = supported ? { 2: 3, 6: 4 }[bytes[p + 17]] || 0 : 0;
-    } else if (type === 'IDAT') idat.push(bytes.subarray(p + 8, p + 8 + length));
-    else if (type === 'IEND') break;
-    p += 12 + length;
-  }
-  if (!channels) return null;
-  const stream = new Blob(idat).stream().pipeThrough(new DecompressionStream('deflate'));
-  return toElevation(new Uint8Array(await new Response(stream).arrayBuffer()), channels);
-}
-
-/** Older Safari without DecompressionStream: decode through a 2D canvas. */
-function canvasDecoder() {
-  const canvas = typeof OffscreenCanvas === 'function' ? new OffscreenCanvas(256, 256)
-    : Object.assign(document.createElement('canvas'), { width: 256, height: 256 });
-  const g = canvas.getContext('2d', { willReadFrequently: true });
-  const image = (blob) => new Promise((resolve, reject) => {
-    const url = URL.createObjectURL(blob), img = new Image();
-    img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
-    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('tile decode failed')); };
-    img.src = url;
-  });
-  return async (buffer) => {
-    const source = await image(new Blob([buffer], { type: 'image/png' }));
-    g.globalCompositeOperation = 'copy';
-    g.drawImage(source, 0, 0);
-    const { data } = g.getImageData(0, 0, 256, 256);
-    const out = new Float32Array(65536);
-    for (let i = 0, k = 0; i < 65536; i++, k += 4) out[i] = data[k] * 256 + data[k + 1] + data[k + 2] / 256 - 32768;
-    return out;
-  };
-}
-
-function createDecoder() {
-  if (typeof DecompressionStream !== 'function') return canvasDecoder();
-  let fallback = null;
-  return async (buffer) => {
-    const decoded = await decodePng(buffer);
-    if (decoded) return decoded;
-    fallback ||= canvasDecoder();
-    return fallback(buffer);
-  };
-}
-
-/** Box-filters a 256x256 tile down to size x size (for low-memory devices). */
-function shrink(data, size) {
-  if (size === 256) return data;
-  const step = 256 / size, out = new Float32Array(size * size);
-  for (let y = 0; y < size; y++) {
-    for (let x = 0; x < size; x++) {
-      let sum = 0;
-      for (let j = 0; j < step; j++) for (let i = 0; i < step; i++) sum += data[(y * step + j) * 256 + x * step + i];
-      out[y * size + x] = sum / (step * step);
-    }
-  }
-  return out;
-}
 
 async function pool(items, size, task, signal) {
   let next = 0;
@@ -109,14 +16,15 @@ async function pool(items, size, task, signal) {
 }
 
 /**
- * `lite` halves both resolutions (about a quarter of the memory), for phones.
+ * `lite` halves both resolutions (about a quarter of the memory) and skips close-up patches, for phones.
  * @param {string} metaUrl
  * @param {any} meta
  * @param {{ signal?: AbortSignal, lite?: boolean }} [options]
  */
 export async function createTerrain(metaUrl, meta, { signal, lite = false } = {}) {
   const base = metaUrl.slice(0, metaUrl.lastIndexOf('/') + 1);
-  const decode = createDecoder();
+  const decoder = createDecoder();
+  signal?.addEventListener('abort', () => decoder.release());
   const { overview } = meta;
   const proj = createProjection(overview, meta.refPoint?.[0]);
   const nx = overview.x1 - overview.x0 + 1, ny = overview.y1 - overview.y0 + 1;
@@ -139,14 +47,14 @@ export async function createTerrain(metaUrl, meta, { signal, lite = false } = {}
   async function loadTile(z, x, y, size) {
     const res = await fetch(tileUrl(z, x, y), { signal });
     if (!res.ok) return null;
-    return shrink(await decode(await res.arrayBuffer()), size);
+    return decoder.decode(await res.arrayBuffer(), size);
   }
 
   async function loadOverview(onProgress) {
     const tiles = [];
     for (let y = overview.y0; y <= overview.y1; y++) for (let x = overview.x0; x <= overview.x1; x++) tiles.push([x, y]);
     let done = 0, loaded = 0;
-    await pool(tiles, 8, async ([x, y]) => {
+    await pool(tiles, 12, async ([x, y]) => {
       const data = await loadTile(overview.z, x, y, Q).catch(() => null);
       if (data) {
         loaded++;
@@ -178,8 +86,8 @@ export async function createTerrain(metaUrl, meta, { signal, lite = false } = {}
     return tile ? tile.data[((py & (R - 1)) << SH) | (px & (R - 1))] : upsampled(px, py);
   }
 
-  /** Elevation in metres at a world position (km). */
-  function heightAt(x, z) {
+  /** Elevation without close-up patches. */
+  function baseHeightAt(x, z) {
     const px = proj.px10X(x) * detailScale - 0.5, py = proj.px10Z(z) * detailScale - 0.5;
     const ix = Math.floor(px), iy = Math.floor(py);
     const gx = ix >> SH, gy = iy >> SH;
@@ -191,6 +99,23 @@ export async function createTerrain(metaUrl, meta, { signal, lite = false } = {}
       return a + (b - a) * fy;
     }
     return sample8((x - proj.minX) / proj.texel8 - 0.5, (z - proj.minZ) / proj.texel8 - 0.5);
+  }
+
+  let closeUp = null; // the patch the renderer currently shows
+
+  /** Elevation in metres at a world position (km). */
+  function heightAt(x, z) {
+    const p = closeUp;
+    if (p) {
+      const u = (x - p.x0) / p.texel - 0.5, v = (z - p.z0) / p.texel - 0.5;
+      if (u >= 0 && v >= 0 && u < p.w - 1 && v < p.h - 1) {
+        const x0 = u | 0, y0 = v | 0, fx = u - x0, fy = v - y0, i = y0 * p.w + x0;
+        const a = p.data[i] + (p.data[i + 1] - p.data[i]) * fx;
+        const b = p.data[i + p.w] + (p.data[i + p.w + 1] - p.data[i + p.w]) * fx;
+        return a + (b - a) * fy;
+      }
+    }
+    return baseHeightAt(x, z);
   }
 
   /* ---------- min / max pyramid for culling ---------- */
@@ -259,35 +184,50 @@ export async function createTerrain(metaUrl, meta, { signal, lite = false } = {}
     return [...tiles.values()];
   };
 
-  function feather(tile, raw, present) {
+  /** Blends a tile into the overview wherever a neighbouring tile is missing (in place). */
+  function feather(tile, data, present) {
     const { gx, gy } = tile;
     const has = (dx, dy) => present.has((gy + dy) * gw + gx + dx) && gx + dx >= 0 && gx + dx < gw;
-    const n = [has(-1, 0), has(1, 0), has(0, -1), has(0, 1), has(-1, -1), has(1, -1), has(-1, 1), has(1, 1)];
-    if (n.every(Boolean)) return raw;
-    const out = new Float32Array(R * R);
+    const [w, e, n, s, nw, ne, sw, se] = [has(-1, 0), has(1, 0), has(0, -1), has(0, 1), has(-1, -1), has(1, -1), has(-1, 1), has(1, 1)];
+    if (w && e && n && s && nw && ne && sw && se) return;
     const baseX = gx * R, baseY = gy * R, band = FEATHER * detailScale;
     for (let j = 0; j < R; j++) {
       const top = j + 0.5, bottom = R - top;
+      let row = band;
+      if (!n && top < row) row = top;
+      if (!s && bottom < row) row = bottom;
       for (let i = 0; i < R; i++) {
         const left = i + 0.5, right = R - left;
-        let d = band;
-        if (!n[0]) d = Math.min(d, left);
-        if (!n[1]) d = Math.min(d, right);
-        if (!n[2]) d = Math.min(d, top);
-        if (!n[3]) d = Math.min(d, bottom);
-        if (!n[4]) d = Math.min(d, Math.hypot(left, top));
-        if (!n[5]) d = Math.min(d, Math.hypot(right, top));
-        if (!n[6]) d = Math.min(d, Math.hypot(left, bottom));
-        if (!n[7]) d = Math.min(d, Math.hypot(right, bottom));
+        let d = row;
+        if (!w && left < d) d = left;
+        if (!e && right < d) d = right;
+        if (!nw && left < d && top < d) d = Math.min(d, Math.sqrt(left * left + top * top));
+        if (!ne && right < d && top < d) d = Math.min(d, Math.sqrt(right * right + top * top));
+        if (!sw && left < d && bottom < d) d = Math.min(d, Math.sqrt(left * left + bottom * bottom));
+        if (!se && right < d && bottom < d) d = Math.min(d, Math.sqrt(right * right + bottom * bottom));
+        if (d >= band) continue;
         const k = j * R + i;
-        if (d >= band) out[k] = raw[k];
-        else {
-          const base = upsampled(baseX + i, baseY + j);
-          out[k] = base + (raw[k] - base) * smoothstep(0, band, d);
-        }
+        const under = upsampled(baseX + i, baseY + j);
+        data[k] = under + (data[k] - under) * smoothstep(0, band, d);
       }
     }
-    return out;
+  }
+
+  /** Min and max of each quadrant, for culling. */
+  function quadrantRanges(data) {
+    const half = R / 2;
+    return [0, 1, 2, 3].map((q) => {
+      let lo = 1e9, hi = -1e9;
+      const ox = (q & 1) * half, oy = (q >> 1) * half;
+      for (let y = oy; y < oy + half; y++) {
+        for (let x = ox; x < ox + half; x++) {
+          const h = data[y * R + x];
+          if (h < lo) lo = h;
+          if (h > hi) hi = h;
+        }
+      }
+      return [lo, hi];
+    });
   }
 
   async function loadDetail(onProgress) {
@@ -295,27 +235,22 @@ export async function createTerrain(metaUrl, meta, { signal, lite = false } = {}
     const present = new Set(tiles.map((t) => t.gy * gw + t.gx));
     let done = 0;
     await pool(tiles, 8, async (t) => {
-      const raw = await loadTile(t.z, t.x, t.y, R).catch(() => null);
-      if (raw) t.data = feather(t, raw, present);
+      const data = await loadTile(t.z, t.x, t.y, R).catch(() => null);
+      if (data) {
+        feather(t, data, present);
+        t.data = data;
+        t.ranges = quadrantRanges(data);
+      }
       onProgress?.(++done / tiles.length);
     }, signal);
     if (signal?.aborted) return;
-    const span = Q / perTile, half = R / 2;
+    const span = Q / perTile;
     for (const t of tiles) {
       if (!t.data) continue;
       detail[t.gy * gw + t.gx] = t;
       for (let q = 0; q < 4; q++) {
-        let lo = 1e9, hi = -1e9;
-        const ox = (q & 1) * half, oy = (q >> 1) * half;
-        for (let y = oy; y < oy + half; y++) {
-          for (let x = ox; x < ox + half; x++) {
-            const h = t.data[y * R + x];
-            if (h < lo) lo = h;
-            if (h > hi) hi = h;
-          }
-        }
         const px = t.gx * span + (q & 1) * span / 2, py = t.gy * span + (q >> 1) * span / 2;
-        updateBounds(px, py, px + span / 2, py + span / 2, [lo, hi]);
+        updateBounds(px, py, px + span / 2, py + span / 2, t.ranges[q]);
       }
     }
     foldBounds();
@@ -347,6 +282,73 @@ export async function createTerrain(metaUrl, meta, { signal, lite = false } = {}
       return out;
     };
     return { width: cols * slot, height: rows * slot, slot, gridW: gw, gridH: gh, page, slots, pixels };
+  }
+
+  /* ---------- close-up patches ---------- */
+
+  const hiZ = meta.closeUps?.z || 12;
+  const perHi = 2 ** (hiZ - overview.z); // close-up tiles across one overview tile
+  const patches = lite ? [] : (meta.closeUps?.patches || []).map((p) => {
+    const size = proj.tile / perHi;
+    const x0 = (p.x0 - overview.x0 * perHi) * size + proj.minX, z0 = (p.y0 - overview.y0 * perHi) * size + proj.minZ;
+    return { ...p, x0w: x0, z0w: z0, x1w: x0 + (p.x1 - p.x0 + 1) * size, z1w: z0 + (p.y1 - p.y0 + 1) * size };
+  });
+  const cache = new Map();
+
+  /** The patch for a place, or the one a world point falls well inside. */
+  function patchFor(x, z, placeId) {
+    const inside = (p, m) => x > p.x0w + m && x < p.x1w - m && z > p.z0w + m && z < p.z1w - m;
+    return patches.find((p) => placeId && p.places?.includes(placeId)) || patches.find((p) => inside(p, 3)) || null;
+  }
+
+  async function composePatch(patch) {
+    const cols = patch.x1 - patch.x0 + 1, rows = patch.y1 - patch.y0 + 1;
+    const w = cols * 256, h = rows * 256;
+    const texel = proj.tile / perHi / 256;
+    const data = new Float32Array(w * h).fill(NaN);
+    const tiles = [];
+    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) tiles.push([x, y]);
+    await pool(tiles, 6, async ([x, y]) => {
+      const tile = await loadTile(hiZ, patch.x0 + x, patch.y0 + y, 256).catch(() => null);
+      if (!tile) return;
+      for (let row = 0; row < 256; row++) data.set(tile.subarray(row * 256, row * 256 + 256), (y * 256 + row) * w + x * 256);
+    }, signal);
+    // Feather the rim into the detail data (and fill any missing tile), yielding to keep frames smooth.
+    let slice = performance.now(), lo = 1e9, hi = -1e9;
+    for (let j = 0; j < h; j++) {
+      const dj = Math.min(j + 0.5, h - j - 0.5), wz = patch.z0w + (j + 0.5) * texel;
+      for (let i = 0; i < w; i++) {
+        const k = j * w + i, d = Math.min(dj, i + 0.5, w - i - 0.5);
+        const value = data[k];
+        if (d < PATCH_FEATHER || Number.isNaN(value)) {
+          const under = baseHeightAt(patch.x0w + (i + 0.5) * texel, wz);
+          data[k] = Number.isNaN(value) ? under : under + (value - under) * smoothstep(0, PATCH_FEATHER, d);
+        }
+        if (data[k] < lo) lo = data[k];
+        if (data[k] > hi) hi = data[k];
+      }
+      if (performance.now() - slice > 7) {
+        await new Promise((r) => setTimeout(r, 0));
+        slice = performance.now();
+      }
+    }
+    // Widen the culling bounds under the patch.
+    updateBounds((patch.x0w - proj.minX) / proj.texel8, (patch.z0w - proj.minZ) / proj.texel8,
+      (patch.x1w - proj.minX) / proj.texel8, (patch.z1w - proj.minZ) / proj.texel8, [lo, hi]);
+    foldBounds();
+    return { id: patch.id, data, w, h, texel, x0: patch.x0w, z0: patch.z0w, width: w * texel, depth: h * texel, lo, hi };
+  }
+
+  function loadPatch(patch) {
+    let entry = cache.get(patch.id);
+    if (entry) cache.delete(patch.id);
+    else entry = composePatch(patch).catch((error) => { cache.delete(patch.id); throw error; });
+    cache.set(patch.id, entry);
+    for (const key of cache.keys()) {
+      if (cache.size <= PATCH_CACHE) break;
+      if (key !== closeUp?.id) cache.delete(key);
+    }
+    return entry;
   }
 
   /* ---------- lakes and climate ---------- */
@@ -429,6 +431,10 @@ export async function createTerrain(metaUrl, meta, { signal, lite = false } = {}
     gridW: gw, gridH: gh, bounds, depths: DEPTHS,
     loadOverview, loadDetail, loadRivers, buildAtlas, buildOverviewBounds, climate, lakeMask,
     heightAt, lakeAt,
+    patchFor, loadPatch,
+    /** Must match what the renderer shows, so labels, paths and the camera sit on the same ground. */
+    setCloseUp(patch) { closeUp = patch; },
+    get closeUp() { return closeUp; },
     hasDetail(x, z) {
       const gx = Math.floor(proj.px10X(x) / 256), gy = Math.floor(proj.px10Z(z) / 256);
       return gx >= 0 && gy >= 0 && gx < gw && gy < gh && !!detail[gy * gw + gx];

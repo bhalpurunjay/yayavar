@@ -93,7 +93,7 @@ function disturb(c, x, y, vx, vy, radius, amount) {
   }
 }
 
-/** motifs: { pennants: {colours, order} | null, threads: {main, accent} | null } */
+/** motifs: { pennants: {colours, order} | null, threads: {main, accent} | null, bracket: false if a lintel replaces it } */
 export function createCloth(gl, motifs) {
   const flagColours = motifs.pennants?.colours;
   const flagOrder = motifs.pennants?.order || [0];
@@ -317,7 +317,7 @@ export function createCloth(gl, motifs) {
         buildRope(s);
         buildFlags(s, breeze);
       }
-      buildRod(s);
+      if (motifs.bracket !== false) buildRod(s);
       buildThreads(s);
       const g = f.grade;
       for (let c = 0; c < 3; c++) tint[c] = 0.3 + 0.72 * g.tint[c] * Math.min(1.05, g.exposure);

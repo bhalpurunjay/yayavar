@@ -18,7 +18,21 @@ export function el(tag, props, ...children) {
   return node;
 }
 
-export function createCard(root, { ctx, tr, data, onClose, onRoute, onGoto, onFly, onResize }) {
+const TAG_HI = { shastra: 'शास्त्र', katha: 'कथा', lok: 'लोक-मान्यता', itihas: 'इतिहास' };
+
+/** 'hi' for Devanagari text, so fonts, screen readers and letter-spacing treat it as Hindi. */
+export const devaLang = (text) => (/[\u0900-\u097F]/.test(text || '') ? 'hi' : null);
+
+/** The source chip every belief carries: the Hindi word, then the reader's own. */
+export function tagChip(tr, lang, name) {
+  if (!TAG_HI[name]) return null;
+  const label = tr(`tag${name[0].toUpperCase()}${name.slice(1)}`);
+  // One inner span keeps the chip a single flex item with natural spacing.
+  return el('span', { class: `tag tag-${name}` },
+    lang === 'hi' ? label : el('span', {}, el('span', { lang: 'hi', text: TAG_HI[name] }), ` · ${label}`));
+}
+
+export function createCard(root, { ctx, tr, data, onClose, onRoute, onGoto, onFly, onResize, onDoli }) {
   const panel = el('aside', { class: 'yt-card glass', 'aria-label': 'Place', hidden: true, 'data-sheet': 'peek' });
   const closeButton = el('button', { class: 'yt-card-close', type: 'button', onclick: () => onClose() }, '×');
   const handle = el('button', { class: 'yt-sheet-handle', type: 'button' }, el('span', { 'aria-hidden': 'true' }));
@@ -85,12 +99,7 @@ export function createCard(root, { ctx, tr, data, onClose, onRoute, onGoto, onFl
   const format = (n) => new Intl.NumberFormat('en-IN').format(Math.round(n));
   const clock = (d) => (d ? d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false }) : '—');
 
-  const tag = (name) => {
-    const hi = { shastra: 'शास्त्र', katha: 'कथा', lok: 'लोक-मान्यता', itihas: 'इतिहास' }[name];
-    if (!hi) return null;
-    const label = tr(`tag${name[0].toUpperCase()}${name.slice(1)}`);
-    return el('span', { class: `tag tag-${name}`, text: ctx.lang() === 'hi' ? label : `${hi} · ${label}` });
-  };
+  const tag = (name) => tagChip(tr, ctx.lang(), name);
 
   const section = (title, ...body) => (body.flat().filter(Boolean).length
     ? el('section', { class: 'yt-sec' }, el('h3', { text: title }), ...body)
@@ -185,6 +194,9 @@ export function createCard(root, { ctx, tr, data, onClose, onRoute, onGoto, onFl
         el('p', { class: 'yt-winter-title' }, el('span', { 'aria-hidden': 'true', text: '❄ ' }), tr(active ? 'winterSeat' : 'winterSeatOther')),
         el('p', { class: 'yt-winter-seat', text: t(seat.seat) }),
         active ? el('p', {}, tag(seat.tag), ' ', t(seat.text)) : null,
+        other && seat.seatPlace && places.some((p) => p.id === seat.shrine)
+          ? el('button', { type: 'button', class: 'chip yt-doli-btn', onclick: () => onDoli(seat.shrine) }, tr(active ? 'descent' : 'ascent'))
+          : null,
         other ? el('button', { type: 'button', class: 'chip yt-goto', onclick: () => onGoto(other) }, '→ ', t(other.name)) : null));
     }
     return boxes;
@@ -195,7 +207,8 @@ export function createCard(root, { ctx, tr, data, onClose, onRoute, onGoto, onFl
     const row = el('div', { class: 'yt-now' });
     const wx = el('a', { class: 'yt-wx', href: 'https://open-meteo.com/', hidden: true });
     row.append(wx, el('span', { class: 'yt-sun' },
-      el('span', { title: tr('sunrise') }, '↑ ', clock(rise)), el('span', { title: tr('sunset') }, '↓ ', clock(set))));
+      el('span', {}, el('small', { text: tr('sunrise') }), clock(rise)),
+      el('span', {}, el('small', { text: tr('sunset') }), clock(set))));
     if (ctx.online()) {
       const mine = token;
       weatherFor(place).then((w) => {
@@ -229,16 +242,23 @@ export function createCard(root, { ctx, tr, data, onClose, onRoute, onGoto, onFl
     const altitude = place.alt != null ? tr('altitude', { m: format(place.alt) }) : null;
     const kind = place.kind || 'temple';
     const kindName = tr.find(`kind.${kind}`) ?? kind.charAt(0).toUpperCase() + kind.slice(1);
+    // The full-screen view only when there is a photograph of this very place.
+    const darshan = images(place).some((i) => i.kind === 'photo')
+      ? el('button', { type: 'button', class: 'yt-darshan', onclick: () => ctx.navigate('darshan', { place: place.id }) },
+        el('span', { 'aria-hidden': 'true', text: data.art?.darshanGlyph || '✦' }), tr('darshan'))
+      : null;
 
     scroll.replaceChildren(...[
       hero(place),
       journey ? el('p', { class: 'yt-journey-tag' }, el('i', { css: { background: journey.color } }), `${t(journey.name)} · ${tr('stopOf', { i: journey.index + 1, n: journey.total })}`) : null,
       el('header', { class: 'yt-title' },
         el('p', { class: 'yt-kind', text: [kindName, altitude].filter(Boolean).join(' · ') }),
-        el('h2', { text: primary || place.id }),
-        el('p', { class: 'yt-latin', text: [secondary, t(place.region)].filter(Boolean).join(' · ') }),
+        el('h2', { lang: devaLang(primary), text: primary || place.id }),
+        el('p', { class: 'yt-latin' }, secondary ? el('span', { lang: devaLang(secondary), text: secondary }) : null,
+          secondary && place.region ? ' · ' : null, t(place.region)),
         place.tagline ? el('p', { class: 'yt-tagline', text: t(place.tagline) }) : null,
         place.altNote ? el('p', { class: 'yt-altnote', text: t(place.altNote) }) : null),
+      darshan ? el('div', { class: 'yt-actions' }, darshan) : null,
       nowRow(place),
       ...winter(place),
       section(tr('story'), story),

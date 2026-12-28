@@ -378,3 +378,8 @@ try {
 }
 await bridge.init();
 await route();
+
+// Build the heaviest view ahead of time, when the page is idle, so opening it is quick.
+setTimeout(() => requestIdleCallback(() => {
+  if (!mounted.has('yatra')) mounted.set('yatra', mountView('yatra'));
+}, { timeout: 10000 }), 4000);

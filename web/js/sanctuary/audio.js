@@ -22,6 +22,7 @@ export function createAudio(strings) {
   let nextGurgle = 0;
   let nextPluck = 0;
   let stringIndex = 0;
+  let solo = null;
   const pitches = [...new Set(strings || [])];
   const buffers = { crackles: [], plucks: new Map(), bell: null };
 
@@ -276,6 +277,21 @@ export function createAudio(strings) {
     }
   }
 
+  // While the soundscape is off, a clicked bell still rings once, on a path of its own.
+  function soloBell(strength) {
+    if (!ac) build();
+    if (!ac) return;
+    if (!buffers.bell) {
+      setTimeout(() => soloBell(strength), 90);
+      return;
+    }
+    clearTimeout(suspendTimer);
+    ac.resume()?.catch(() => {});
+    solo ??= gain(0.42, ac.destination);
+    play(buffers.bell, gain(0.2 + 0.8 * strength, solo), 0, 1 + (Math.random() - 0.5) * 0.004);
+    if (!enabled) suspendTimer = setTimeout(() => { if (!enabled) ac.suspend(); }, 8000);
+  }
+
   return {
     setEnabled(on) {
       enabled = on;
@@ -295,11 +311,17 @@ export function createAudio(strings) {
       fire = level;
       nodes?.fireBus.gain.setTargetAtTime(level > 0.5 ? 1 : 0.2, ac.currentTime, 0.8);
     },
-    ring(strength) {
-      if (!enabled || !active || !buffers.bell) return;
-      play(buffers.bell, gain(0.2 + 0.8 * strength, nodes.bell), 0, 1 + (Math.random() - 0.5) * 0.004);
+    ring(strength, explicit) {
+      if (enabled && active && buffers.bell) {
+        play(buffers.bell, gain(0.2 + 0.8 * strength, nodes.bell), 0, 1 + (Math.random() - 0.5) * 0.004);
+      } else if (explicit && active && !enabled) soloBell(strength);
     },
-    plip() {
+    /** One deep, soft strike as a new view appears, only while sound is on. */
+    toll() {
+      if (!enabled || !active || !buffers.bell) return;
+      play(buffers.bell, gain(0.3, nodes.bell), 0, 0.5);
+    },
+    plip(water = true) {
       if (!enabled || !active || !ac) return;
       const t = ac.currentTime;
       const tone = (from, to, peak, length) => {
@@ -314,7 +336,8 @@ export function createAudio(strings) {
         osc.start(t);
         osc.stop(t + length + 0.05);
       };
-      tone(760, 330, 0.2, 0.3);
+      // a splash on water; on stone only the soft chime
+      if (water) tone(760, 330, 0.2, 0.3);
       tone(1244.5, 1244.5, 0.035, 2.2);
     },
   };

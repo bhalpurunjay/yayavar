@@ -1,5 +1,7 @@
 {
   "art": "art/aaj.js",
+  "ridgeSun": { "en": "Sun over the ridges", "hi": "धार के पार धूप", "hl": "Dhaar ke paar dhoop" },
+  "ridgeShort": { "en": "ridge", "hi": "धार", "hl": "dhaar" },
   "chooseDham": { "en": "Choose a shrine", "hi": "धाम चुनें", "hl": "Dham chuno" },
   "thisMonth": { "en": "This month in the hills", "hi": "इस महीने पहाड़ में", "hl": "Is mahine pahaad mein" },
   "approxLong": {
