@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Drawing;
 using System.Globalization;
 using System.IO;
 using System.Text;
@@ -109,14 +110,26 @@ namespace Yayavar
 
         public void Open()
         {
+            using (Start("--app=" + _url + " --user-data-dir=\"" + AppPaths.EdgeProfile
+                + "\" --no-first-run --no-default-browser-check --window-size=1600,1000")) { }
+            Log.Write("opening a window");
+        }
+
+        /// <summary>A full-screen window on one display, in its own profile so that Edge honours the position.</summary>
+        public Process OpenFullScreen(string suffix, int screen, Rectangle bounds)
+        {
+            return Start("--app=\"" + _url + suffix + "\" --user-data-dir=\"" + AppPaths.EdgeProfile + "-" + screen
+                + "\" --no-first-run --no-default-browser-check --disable-sync --hide-crash-restore-bubble"
+                + " --window-position=" + (bounds.X + 40) + "," + (bounds.Y + 40) + " --window-size=800,600 --start-fullscreen");
+        }
+
+        private Process Start(string arguments)
+        {
             string executable = _override ?? FindEdge();
             if (executable == null) throw new FileNotFoundException("Edge (msedge.exe) was not found.");
-            string arguments = "--app=" + _url + " --user-data-dir=\"" + AppPaths.EdgeProfile
-                + "\" --no-first-run --no-default-browser-check --window-size=1600,1000";
             ProcessStartInfo start = new ProcessStartInfo(executable, arguments);
             start.UseShellExecute = true; // the browser then inherits none of our socket handles
-            using (Process.Start(start)) { }
-            Log.Write("opening a window");
+            return Process.Start(start);
         }
 
         private static string FindEdge()

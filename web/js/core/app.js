@@ -2,6 +2,8 @@ import { createBridge } from './bridge.js';
 import { UI } from './i18n.js';
 
 const params = new URLSearchParams(location.search);
+// A window the shell opened on another display; leaving full screen there closes them all.
+const companion = params.has('screen');
 const VIEWS = {
   darshan: '../sanctuary/index.js',
   yatra: '../yatra/index.js',
@@ -255,10 +257,25 @@ function toggleMauna(force) {
   bus.emit('mauna', on);
 }
 
-function toggleFullscreen() {
-  if (document.fullscreenElement) document.exitFullscreen();
-  else document.documentElement.requestFullscreen().catch(() => {});
+// Full screen also fills every other display, each with the next view.
+async function toggleFullscreen() {
+  if (companion) { bridge.span(false); return; }
+  if (document.fullscreenElement) { document.exitFullscreen(); return; }
+  try { await document.documentElement.requestFullscreen(); } catch { return; }
+  const ids = Object.keys(VIEWS);
+  const next = ids.indexOf(current) + 1;
+  bridge.span(true, [...ids.slice(next), ...ids.slice(0, next)], lang);
 }
+
+let spanned = false;
+bus.on('awake', (state) => {
+  // Closed from another display: this window leaves full screen as well.
+  if (spanned && !state.spanned && !companion && document.fullscreenElement) document.exitFullscreen();
+  spanned = !!state.spanned;
+});
+document.addEventListener('fullscreenchange', () => {
+  if (!companion && !document.fullscreenElement) bridge.span(false);
+});
 
 /* ---------- about and credits ---------- */
 
@@ -364,6 +381,7 @@ document.addEventListener('keydown', (event) => {
   else if (k === 's') toggleSound();
   else if (k === 'l') setLanguage(LANGS[(LANGS.indexOf(lang) + 1) % LANGS.length]);
   else if (k === 'escape' && document.body.classList.contains('mauna')) toggleMauna(false);
+  else if (k === 'escape' && companion) bridge.span(false);
 });
 
 document.addEventListener('visibilitychange', () => bus.emit('visibility', !document.hidden));
@@ -379,7 +397,10 @@ try {
 await bridge.init();
 await route();
 
-// Build the heaviest view ahead of time, when the page is idle, so opening it is quick.
-setTimeout(() => requestIdleCallback(() => {
-  if (!mounted.has('yatra')) mounted.set('yatra', mountView('yatra'));
-}, { timeout: 10000 }), 4000);
+// Build the heaviest view ahead of time, when the page is idle, so opening it is quick. Windows on other
+// displays skip it, as each would build its own copy.
+if (!companion) {
+  setTimeout(() => requestIdleCallback(() => {
+    if (!mounted.has('yatra')) mounted.set('yatra', mountView('yatra'));
+  }, { timeout: 10000 }), 4000);
+}

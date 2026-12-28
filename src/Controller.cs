@@ -172,6 +172,12 @@ namespace Yayavar
             lock (_gate) _listeners.Remove(listener);
         }
 
+        /// <summary>Sends the current state to every window again.</summary>
+        public void Broadcast()
+        {
+            lock (_gate) foreach (EventWaitHandle listener in _listeners) listener.Set();
+        }
+
         public Dictionary<string, object> State()
         {
             lock (_gate)

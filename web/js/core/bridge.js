@@ -14,9 +14,9 @@ const INITIAL = { available: false, awake: false, keepScreenOn: true, screenHeld
 
 /**
  * What the views see. The Tauri app fills every field of its `PowerState`; the launcher and the web
- * app have no `systemHeld`, `screenControl` or `platform`.
+ * app have no `systemHeld`, `screenControl` or `platform`. `spanned` means other displays are filled.
  * @typedef {Partial<import('../../../types/generated/PowerState').PowerState> &
- *   { available: boolean, awake: boolean, keepScreenOn: boolean, web?: boolean }} AwakeState
+ *   { available: boolean, awake: boolean, keepScreenOn: boolean, web?: boolean, spanned?: boolean }} AwakeState
  */
 
 /**
@@ -38,16 +38,23 @@ const openInBrowser = (url) => window.open(url, '_blank', 'noopener');
 function tauriBridge(set, current) {
   const { invoke } = window.__TAURI__.core;
   const phone = (platform) => platform === 'ios' || platform === 'android';
-  const apply = (next) => set({ ...next, available: true, web: phone(next.platform) });
+  let spanned = false;
+  const apply = (next) => set({ ...next, available: true, web: phone(next.platform), spanned });
   async function update(command, args) {
     try { apply(await invoke(command, args)); } catch (error) { console.warn(error); }
     return current();
   }
+  const setSpanned = (value) => { spanned = value; set({ ...current(), spanned }); };
   return {
     state: current,
     async init() {
       await window.__TAURI__.event.listen('state', (event) => apply(event.payload));
+      await window.__TAURI__.event.listen('span-ended', () => setSpanned(false));
       await update('get_state');
+    },
+    /** A view full screen on every other display (on), or back to one window. */
+    async span(on, views = [], lang = 'en') {
+      try { setSpanned(await invoke('span', { on, views, lang })); } catch (error) { console.warn(error); }
     },
     setAwake: (awake) => update('set_awake', { awake }),
     setKeepScreenOn: (keepScreenOn) => update('set_keep_screen_on', { keepScreenOn }),
@@ -88,6 +95,7 @@ function wakeLockBridge(set, current, prefs) {
     init: sync,
     setAwake: (awake) => { wanted = awake; prefs.set('screenAwake', awake); return sync(); },
     setKeepScreenOn: async () => current(),
+    span: async () => {},
     themes: async () => null,
     open: async (url) => { if (/^https:\/\//i.test(url)) openInBrowser(url); },
   };
@@ -122,6 +130,16 @@ function launcherBridge(set, current) {
       const events = new EventSource(apiUrl('events'));
       events.onmessage = (event) => set({ ...JSON.parse(event.data), available: true });
       events.onerror = () => update('state');
+      if (!params.has('screen')) {
+        // Closing the main window closes the windows on the other displays.
+        addEventListener('pagehide', () => {
+          if (current().spanned) navigator.sendBeacon(apiUrl('span'), JSON.stringify({ on: false }));
+        });
+      }
+    },
+    /** A view full screen on every other display (on), or back to one window. */
+    async span(on, views = [], lang = 'en') {
+      if (current().available) await update('span', { on, views, lang });
     },
     setAwake: (awake) => update('awake', { awake }),
     setKeepScreenOn: (keepScreenOn) => update('screen', { keepScreenOn }),

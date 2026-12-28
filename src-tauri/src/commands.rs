@@ -1,10 +1,38 @@
-//! The four commands the web UI may call, granted by `capabilities/main.json`.
+//! The commands the web UI may call, granted by `capabilities/main.json`.
 
-use tauri::AppHandle;
+use tauri::{AppHandle, Emitter, WebviewWindow};
 use tauri_plugin_opener::OpenerExt;
 use yayavar_core::state::{IpcError, IpcErrorCode, PowerState, check_url};
 
-use crate::runner;
+use crate::{runner, screens};
+
+/// A view full screen on every other display (on), or none. True while any is open.
+// Async: a window created from a synchronous command deadlocks on Windows.
+#[tauri::command]
+pub async fn span(
+    app: AppHandle,
+    window: WebviewWindow,
+    on: bool,
+    views: Vec<String>,
+    lang: String,
+) -> bool {
+    let views: Vec<String> = views.into_iter().filter(|view| is_word(view)).collect();
+    if !on || views.is_empty() {
+        screens::close(&app);
+        crate::report(app.emit("span-ended", ()));
+        return false;
+    }
+    let lang = if is_word(&lang) { lang.as_str() } else { "en" };
+    screens::open(&app, &window, &views, lang).unwrap_or_else(|error| {
+        log::warn!("could not fill the other displays: {error}");
+        false
+    })
+}
+
+/// Ids go into a URL, so only short lower-case words are accepted.
+fn is_word(text: &str) -> bool {
+    (1..=16).contains(&text.len()) && text.bytes().all(|b| b.is_ascii_lowercase())
+}
 
 #[tauri::command]
 pub fn get_state(app: AppHandle) -> PowerState {
