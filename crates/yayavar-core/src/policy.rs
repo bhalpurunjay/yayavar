@@ -34,9 +34,41 @@ pub struct Input {
 }
 
 impl Input {
+    /// Idle time, also right when the tick count wraps. Injected input can carry a tick later than
+    /// the current one: that is no idle time, not 49 days.
     pub fn idle_seconds(self) -> u32 {
-        self.now_tick.wrapping_sub(self.last_tick) / 1000
+        let elapsed = self.now_tick.wrapping_sub(self.last_tick);
+        if elapsed > i32::MAX as u32 {
+            0
+        } else {
+            elapsed / 1000
+        }
     }
+}
+
+/// The timeout of a screen saver that locks, ported from `ScreenSaverLockSeconds` in
+/// `src/Power.cs`. Policy overrides each value on its own, so each is read from `policy` first and
+/// then from `user`. A lookup returns `None` when the value is not set.
+pub fn screen_saver_lock_seconds<E>(
+    mut policy: impl FnMut(&str) -> Result<Option<String>, E>,
+    mut user: impl FnMut(&str) -> Result<Option<String>, E>,
+) -> Result<Option<u32>, E> {
+    let mut effective = |name: &str| -> Result<Option<String>, E> {
+        match policy(name)? {
+            Some(value) => Ok(Some(value)),
+            None => user(name),
+        }
+    };
+    let locks = effective("ScreenSaverIsSecure")?.as_deref() == Some("1")
+        && effective("ScreenSaveActive")?.as_deref() != Some("0")
+        && effective("SCRNSAVE.EXE")?.is_some_and(|exe| !exe.is_empty());
+    if !locks {
+        return Ok(None);
+    }
+    Ok(effective("ScreenSaveTimeOut")?
+        .and_then(|text| text.trim().parse::<i32>().ok())
+        .and_then(|seconds| u32::try_from(seconds).ok())
+        .filter(|&seconds| seconds > 0))
 }
 
 /// What the OS reports on one tick.

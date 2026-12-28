@@ -21,7 +21,7 @@ use windows_sys::Win32::System::Threading::{
     POWER_REQUEST_CONTEXT_SIMPLE_STRING, REASON_CONTEXT, REASON_CONTEXT_0,
 };
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::{GetLastInputInfo, LASTINPUTINFO};
-use yayavar_core::policy::{Assertions, Input};
+use yayavar_core::policy::{Assertions, Input, screen_saver_lock_seconds};
 use yayavar_core::ports::{OsError, Power, PowerSource, Session};
 use yayavar_core::state::Platform;
 
@@ -152,13 +152,10 @@ impl Session for OsSession {
         if unsafe { GetLastInputInfo(&mut info) } == 0 {
             return None;
         }
-        // Read after the input, so that it is not older.
+        // Read after the input, so that it is not older. Injected input can still be newer, which
+        // `Input::idle_seconds` counts as no idle time.
         // SAFETY: GetTickCount has no preconditions.
-        let mut now = unsafe { GetTickCount() };
-        // An input up to a minute "in the future" means no idle time, not 49 days of it.
-        if now.wrapping_sub(info.dwTime) > u32::MAX - 60_000 {
-            now = info.dwTime;
-        }
+        let now = unsafe { GetTickCount() };
         Some(Input {
             last_tick: info.dwTime,
             now_tick: now,
@@ -172,8 +169,10 @@ impl Session for OsSession {
                 .map(|minutes| minutes.saturating_mul(60)),
             // Group Policy "Interactive logon: Machine inactivity limit", in seconds.
             number(LOCAL_MACHINE, SYSTEM_POLICIES, "InactivityTimeoutSecs")?,
-            secure_screen_saver(SCREEN_SAVER_POLICY)?,
-            secure_screen_saver(SCREEN_SAVER)?,
+            screen_saver_lock_seconds(
+                |name| value(CURRENT_USER, SCREEN_SAVER_POLICY, name),
+                |name| value(CURRENT_USER, SCREEN_SAVER, name),
+            )?,
         ];
         Ok(limits
             .into_iter()
@@ -263,18 +262,6 @@ fn session_flags() -> Option<i32> {
     // SAFETY: `buffer` was allocated by WTSQuerySessionInformationW.
     unsafe { WTSFreeMemory(buffer.cast()) };
     flags
-}
-
-/// The timeout of a screen saver that locks, set by one policy or user key.
-fn secure_screen_saver(path: &str) -> Result<Option<u32>, OsError> {
-    let locks = number(CURRENT_USER, path, "ScreenSaverIsSecure")? == Some(1)
-        && value(CURRENT_USER, path, "ScreenSaveActive")?.as_deref() != Some("0")
-        && value(CURRENT_USER, path, "SCRNSAVE.EXE")?.is_some_and(|exe| !exe.is_empty());
-    if locks {
-        number(CURRENT_USER, path, "ScreenSaveTimeOut")
-    } else {
-        Ok(None)
-    }
 }
 
 fn number(root: &Key, path: &str, name: &str) -> Result<Option<u32>, OsError> {

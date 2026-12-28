@@ -7,7 +7,7 @@ mod common;
 use common::*;
 use jiff::SignedDuration;
 use yayavar_core::engine::Effects;
-use yayavar_core::policy::Notice;
+use yayavar_core::policy::{Input, Notice, screen_saver_lock_seconds};
 use yayavar_core::state::Platform;
 
 #[derive(Clone, Copy)]
@@ -321,6 +321,61 @@ fn idle_time_survives_the_tick_count_wrapping() {
             (Ticks(1), &[SYSTEM, QUERY, LOCK]),
         ],
     );
+}
+
+#[test]
+fn input_newer_than_the_tick_is_not_idle_time() {
+    for (last_tick, now_tick, idle) in [
+        (1_000, 181_000, 180),
+        (u32::MAX - 999, 2_000, 3),
+        (5_000, 4_000, 0),
+        (0, i32::MAX as u32, 2_147_483),
+        (0, i32::MAX as u32 + 1, 0),
+    ] {
+        let input = Input {
+            last_tick,
+            now_tick,
+        };
+        assert_eq!(input.idle_seconds(), idle, "{last_tick} to {now_tick}");
+    }
+}
+
+#[test]
+fn each_screen_saver_value_comes_from_policy_first() {
+    const USER: &[(&str, &str)] = &[
+        ("ScreenSaverIsSecure", "1"),
+        ("SCRNSAVE.EXE", "scrnsave.scr"),
+        ("ScreenSaveTimeOut", "900"),
+    ];
+    type Values = &'static [(&'static str, &'static str)];
+    let lookup = |values: Values| {
+        move |name: &str| -> Result<Option<String>, ()> {
+            Ok(values
+                .iter()
+                .find(|(key, _)| *key == name)
+                .map(|(_, value)| value.to_string()))
+        }
+    };
+    let table: &[(Values, Values, Option<u32>)] = &[
+        (&[], &[], None),
+        (&[], USER, Some(900)),
+        (USER, &[], Some(900)),
+        (&[("ScreenSaveTimeOut", "60")], USER, Some(60)),
+        (&[("ScreenSaveTimeOut", "0")], USER, None),
+        (&[("ScreenSaverIsSecure", "0")], USER, None),
+        (&[("ScreenSaveActive", "0")], USER, None),
+        (&[("SCRNSAVE.EXE", "")], USER, None),
+        (&[("ScreenSaverIsSecure", "1")], &USER[1..], Some(900)),
+    ];
+    for (row, &(policy, user, expected)) in table.iter().enumerate() {
+        assert_eq!(
+            screen_saver_lock_seconds(lookup(policy), lookup(user)),
+            Ok(expected),
+            "row {row}"
+        );
+    }
+    let denied = |_: &str| -> Result<Option<String>, ()> { Err(()) };
+    assert_eq!(screen_saver_lock_seconds(denied, lookup(USER)), Err(()));
 }
 
 #[test]
