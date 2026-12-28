@@ -135,7 +135,8 @@ async function run(browser, { context: options, tauri, views = Object.keys(VIEWS
     await page.goto(`${ORIGIN}/`);
     for (const view of views.filter((id) => !missingViews.includes(id))) {
       await page.evaluate((id) => { location.hash = id; }, view);
-      await page.locator(`#view-${view}:not([hidden]) > *`).first().waitFor({ state: 'attached' });
+      // Software WebGL on a shared runner can take well over the default 30 s.
+      await page.locator(`#view-${view}:not([hidden]) > *`).first().waitFor({ state: 'attached', timeout: 120000 });
       await page.waitForTimeout(1500);
       if (await page.locator(`#view-${view} > .view-error`).count()) problems.push(`${view} did not load`);
     }
