@@ -6,7 +6,7 @@ ${NOISE}
 in vec2 vP;
 out vec4 o;
 uniform vec4 uDiya;
-uniform float uTime, uSeed, uNight, uCalm;
+uniform float uTime, uSeed, uNight, uCalm, uWet;
 uniform vec3 uPetalA, uPetalB;
 uniform int uPetals;
 
@@ -81,7 +81,7 @@ void main() {
   float shadow = length((q - vec2(0.0, 0.5)) / vec2(1.55, 0.34));
   acc = over(acc, vec4(0.0, 0.006, 0.012, 1.0) * smoothstep(1.2, 0.25, shadow) * 0.5);
 
-  if (q.y > 0.55) {
+  if (q.y > 0.55 && uWet > 0.5) {
     float wobble = (noise(vec2(q.y * 4.0 - t * 3.2, uSeed * 7.0)) - 0.5) * 0.5 * (q.y - 0.45);
     vec2 m = vec2(q.x + wobble, 1.14 - q.y);
     float fade = exp(-(q.y - 0.55) * 0.85) * (0.45 + 0.55 * smoothstep(0.35, 0.65, noise(vec2(q.y * 8.0 - t * 4.4, uSeed * 3.0))));
@@ -151,14 +151,16 @@ export function createDiyas(gl, quad, petals) {
       for (const lamp of lamps) {
         if (!lamp.on) continue;
         lamp.age += dt;
-        const speed = (9 + 17 * lamp.depth) * f.scale * (f.calm ? 0.4 : 1);
+        // lamps drift on water and stay put on stone
+        const water = f.wet > 0.5;
+        const speed = water ? (9 + 17 * lamp.depth) * f.scale * (f.calm ? 0.4 : 1) : 0;
         lamp.x += speed * (1 + 0.25 * Math.sin(lamp.age * 0.37 + lamp.seed * 6)) * dt;
-        lamp.y += Math.sin(lamp.age * 0.23 + lamp.seed * 12) * 1.6 * f.scale * dt;
+        if (water) lamp.y += Math.sin(lamp.age * 0.23 + lamp.seed * 12) * 1.6 * f.scale * dt;
         const left = lamp.life - lamp.age;
         const edge = Math.min(1, Math.max(0, (f.width + 40 - lamp.x) / 160));
         lamp.glow = Math.min(1, lamp.age / 1.1) * Math.min(1, Math.max(0, left / 6)) * edge;
         const settle = Math.min(1, lamp.age / 0.9);
-        lamp.drop = (1 - settle) * (1 - settle) * 18 * lamp.depth * f.scale;
+        lamp.drop = (1 - settle) * (1 - settle) * (water ? 18 : 6) * lamp.depth * f.scale;
         if (left <= 0 || lamp.x > f.width + 60) {
           lamp.on = false;
           changed = true;
@@ -192,6 +194,7 @@ export function createDiyas(gl, quad, petals) {
       gl.uniform1f(u.uTime, f.time);
       gl.uniform1f(u.uNight, f.grade.night);
       gl.uniform1f(u.uCalm, f.calm);
+      gl.uniform1f(u.uWet, f.wet);
       gl.uniform1i(u.uPetals, petals ? 7 : 0);
       if (petals) {
         gl.uniform3fv(u.uPetalA, petals[0]);

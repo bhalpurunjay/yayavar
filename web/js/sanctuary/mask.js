@@ -186,11 +186,12 @@ export function skyMask(image) {
   const crisp = edges ? edge / edges : 0;
   const fraction = count / n;
 
-  // coarse map of brightness and detail, used to keep words off busy, bright areas
+  // coarse map of brightness, detail and open sky, used to keep words off busy, bright areas
   const GW = 24;
   const GH = 16;
   const lum = new Float32Array(GW * GH);
   const busy = new Float32Array(GW * GH);
+  const open = new Float32Array(GW * GH);
   const cells = new Float32Array(GW * GH);
   let mean = 0;
   for (let y = 0; y < h - 1; y++) {
@@ -201,6 +202,7 @@ export function skyMask(image) {
       const l = (0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2]) / 255;
       lum[k] += l;
       busy[k] += gradient[y * w + x];
+      open[k] += sky[y * w + x];
       cells[k]++;
       mean += l;
     }
@@ -208,6 +210,7 @@ export function skyMask(image) {
   for (let k = 0; k < GW * GH; k++) {
     lum[k] /= cells[k] || 1;
     busy[k] /= cells[k] || 1;
+    open[k] /= cells[k] || 1;
   }
 
   // Dark land under a dark sky can let the flood run right down: then trust only the upper sky.
@@ -238,6 +241,6 @@ export function skyMask(image) {
     height: h,
     fraction,
     strength: fraction < 0.004 ? 0 : Math.min(1, Math.max(0.35, (crisp - 0.025) / 0.07)),
-    stats: { columns: GW, rows: GH, lum, busy, mean: mean / ((w - 1) * (h - 1)) },
+    stats: { columns: GW, rows: GH, lum, busy, open, mean: mean / ((w - 1) * (h - 1)) },
   };
 }

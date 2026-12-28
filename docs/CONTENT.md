@@ -54,11 +54,20 @@ Moods: `brahma dawn day dusk night diya walk mountain river silence`. Verify San
 
 ```
 { "photos": [ { "id", "file": "media/photos/x.jpg", "title", "place"?, "custom"?, "times": ["brahma|dawn|day|dusk|night"],
-                "focal": [x, y], "author", "license", "licenseUrl", "sourceUrl", "changes" } ],
+                "focal": [x, y], "water"?: true|false, "caption"?: {en,hi,hl},
+                "author", "license", "licenseUrl", "sourceUrl", "changes" } ],
   "art":    [ { ...same fields, "subject": {en,hi,hl} } ] }
 ```
 Paths are relative to the theme folder; `focal` is the subject's position from 0 to 1. `custom` (a custom's id)
 puts the picture on that custom's card; other cards may use a picture with the same `place`.
+
+The darshan (home) view uses two optional keys:
+
+- `water`: `true` for lakes, rivers and peaks, whose foot it mirrors in still water; `false` for temples, towns,
+  courtyards and crowds, which stand above a stone ghat instead (mirrored, they would look flooded). Defaults to
+  `true`.
+- `caption`: a short headline shown instead of the place name, or for a photo without a `place` instead of its
+  `title` (which is usually English only).
 
 ## `content/ui-<view>.json`
 

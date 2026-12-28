@@ -3,6 +3,7 @@
     {
       "id": "kedarnath-monsoon",
       "file": "media/photos/kedarnath-monsoon.jpg",
+      "water": false,
       "title": "Kedarnath Temple in Rainy season",
       "place": "kedarnath",
       "times": ["day"],
@@ -16,6 +17,7 @@
     {
       "id": "kedarnath-snow",
       "file": "media/photos/kedarnath-snow.jpg",
+      "water": false,
       "title": "Kedarnath temple in Uttarakhand",
       "place": "kedarnath",
       "times": ["day"],
@@ -29,6 +31,8 @@
     {
       "id": "neelkanth-dawn",
       "file": "media/photos/neelkanth-dawn.jpg",
+      "water": true,
+      "caption": { "en": "Neelkanth above Badrinath", "hi": "बद्रीनाथ के ऊपर नीलकंठ", "hl": "Badrinath ke upar Neelkanth" },
       "title": "Nilkantha (Neelkanth) peak above Badrinath",
       "place": "badrinath",
       "times": ["brahma", "dawn", "dusk"],
@@ -42,6 +46,7 @@
     {
       "id": "badrinath-day",
       "file": "media/photos/badrinath-day.jpg",
+      "water": false,
       "title": "Badrinath Mandir",
       "place": "badrinath",
       "times": ["day"],
@@ -55,6 +60,7 @@
     {
       "id": "badrinath-night",
       "file": "media/photos/badrinath-night.jpg",
+      "water": false,
       "title": "Badrinath at night",
       "place": "badrinath",
       "times": ["night"],
@@ -68,6 +74,7 @@
     {
       "id": "gangotri-river",
       "file": "media/photos/gangotri-river.jpg",
+      "water": false,
       "title": "Gangotri (ganga river)",
       "place": "gangotri",
       "times": ["day"],
@@ -81,6 +88,7 @@
     {
       "id": "gangotri-evening",
       "file": "media/photos/gangotri-evening.jpg",
+      "water": false,
       "title": "Gangotri temple in evening",
       "place": "gangotri",
       "times": ["dusk", "night"],
@@ -95,6 +103,7 @@
       "id": "gaumukh",
       "custom": "yatra-ways",
       "file": "media/photos/gaumukh.jpg",
+      "water": false,
       "title": "Gaumukh, snout of the Gangotri glacier, with the Bhagirathi peaks",
       "place": "gaumukh",
       "times": ["day"],
@@ -108,6 +117,7 @@
     {
       "id": "yamunotri",
       "file": "media/photos/yamunotri.jpg",
+      "water": false,
       "title": "Yamunotri shrine",
       "place": "yamunotri",
       "times": ["day"],
@@ -121,6 +131,7 @@
     {
       "id": "tungnath",
       "file": "media/photos/tungnath.jpg",
+      "water": false,
       "title": "Tungnath, India",
       "place": "tungnath",
       "times": ["day"],
@@ -134,6 +145,7 @@
     {
       "id": "rudranath",
       "file": "media/photos/rudranath.jpg",
+      "water": false,
       "title": "Pandava temples at Rudranath",
       "place": "rudranath",
       "times": ["day"],
@@ -147,6 +159,7 @@
     {
       "id": "madhyamaheshwar",
       "file": "media/photos/madhyamaheshwar.jpg",
+      "water": true,
       "title": "Majestic Chaukhamba at Boodha Madhyamaheshwar",
       "place": "madhyamaheshwar",
       "times": ["day"],
@@ -160,6 +173,7 @@
     {
       "id": "triyuginarayan",
       "file": "media/photos/triyuginarayan.jpg",
+      "water": false,
       "title": "Triyuginarayan Temple",
       "place": "triyuginarayan",
       "times": ["day"],
@@ -173,6 +187,7 @@
     {
       "id": "devprayag",
       "file": "media/photos/devprayag.jpg",
+      "water": false,
       "title": "Devprayag Confluence, October 2019",
       "place": "devprayag",
       "times": ["day"],
@@ -186,6 +201,7 @@
     {
       "id": "haridwar-aarti",
       "file": "media/photos/haridwar-aarti.jpg",
+      "water": true,
       "title": "Ganga Aarti in Haridwar",
       "place": "haridwar",
       "times": ["dusk", "night"],
@@ -199,6 +215,7 @@
     {
       "id": "mana",
       "file": "media/photos/mana.jpg",
+      "water": false,
       "title": "Mana Village, Badrinath",
       "place": "mana",
       "times": ["day"],
@@ -212,6 +229,7 @@
     {
       "id": "jyotirmath",
       "file": "media/photos/jyotirmath.jpg",
+      "water": false,
       "title": "Joshimath, Uttarakhand",
       "place": "jyotirmath",
       "times": ["day", "dusk"],
@@ -226,6 +244,7 @@
       "id": "nanda-devi-predawn",
       "custom": "nanda-raj-jat",
       "file": "media/photos/nanda-devi-predawn.jpg",
+      "water": true,
       "title": "Nanda Devi before sunrise",
       "place": "nanda-devi",
       "times": ["brahma", "dawn", "dusk"],
@@ -239,6 +258,7 @@
     {
       "id": "kasar-devi",
       "file": "media/photos/kasar-devi.jpg",
+      "water": false,
       "title": "Kasar Devi village seen from Crank's Ridge",
       "place": "kasar-devi",
       "times": ["day"],
@@ -253,6 +273,7 @@
       "id": "manali-hidimba",
       "custom": "devta-parampara",
       "file": "media/photos/manali-hidimba.jpg",
+      "water": false,
       "title": "Hidimba Devi Temple, Dhungri Manali",
       "place": "manali-hidimba",
       "times": ["day"],
@@ -266,6 +287,7 @@
     {
       "id": "manikaran",
       "file": "media/photos/manikaran.jpg",
+      "water": true,
       "title": "Hot springs and gurdwara at Manikaran, on the Parvati river",
       "place": "manikaran",
       "times": ["day"],
@@ -277,21 +299,9 @@
       "changes": "resized, re-encoded"
     },
     {
-      "id": "kullu-dussehra",
-      "file": "media/photos/kullu-dussehra.jpg",
-      "title": "Kullu Dussehra - main procession",
-      "place": "kullu",
-      "times": ["day"],
-      "focal": [0.65, 0.55],
-      "author": "Kondephy",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kullu_Dussehra_-_Main_procession.jpg",
-      "changes": "cropped, resized, re-encoded"
-    },
-    {
       "id": "mandi",
       "file": "media/photos/mandi.jpg",
+      "water": false,
       "title": "Triloknath Temple, Mandi",
       "place": "mandi",
       "times": ["day"],
@@ -305,6 +315,7 @@
     {
       "id": "prashar-lake",
       "file": "media/photos/prashar-lake.jpg",
+      "water": true,
       "title": "Natural Treasures of India - Prashar Lake",
       "place": "prashar-lake",
       "times": ["day"],
@@ -318,6 +329,7 @@
     {
       "id": "rewalsar",
       "file": "media/photos/rewalsar.jpg",
+      "water": true,
       "title": "Rewalsar lake",
       "place": "rewalsar",
       "times": ["day", "dusk"],
@@ -331,6 +343,7 @@
     {
       "id": "manimahesh",
       "file": "media/photos/manimahesh.jpg",
+      "water": true,
       "title": "Mt. Kailash Manimahesh Lake",
       "place": "manimahesh",
       "times": ["day"],
@@ -344,6 +357,7 @@
     {
       "id": "jwalamukhi",
       "file": "media/photos/jwalamukhi.jpg",
+      "water": false,
       "title": "Jwalamukhi temple, Jvala ji",
       "place": "jwalamukhi",
       "times": ["day"],
@@ -357,6 +371,7 @@
     {
       "id": "sarahan-bhimakali",
       "file": "media/photos/sarahan-bhimakali.jpg",
+      "water": false,
       "title": "Sarahan Bhimakali temple",
       "place": "sarahan-bhimakali",
       "times": ["day"],
@@ -370,6 +385,7 @@
     {
       "id": "kinnaur-kailash",
       "file": "media/photos/kinnaur-kailash.jpg",
+      "water": false,
       "title": "Kinner Kailash Mountain Range at dawn, seen over Kalpa",
       "place": "kinnaur-kailash",
       "times": ["brahma", "dawn", "dusk"],
@@ -383,6 +399,7 @@
     {
       "id": "kalpa",
       "file": "media/photos/kalpa.jpg",
+      "water": false,
       "title": "Golden hues (sunset at Kalpa)",
       "place": "kalpa",
       "times": ["dusk", "dawn"],
@@ -396,6 +413,7 @@
     {
       "id": "triloknath",
       "file": "media/photos/triloknath.jpg",
+      "water": false,
       "title": "Trilokinath temple near Udaipur, Himachal Pradesh",
       "place": "triloknath",
       "times": ["day"],
@@ -409,6 +427,7 @@
     {
       "id": "chandratal",
       "file": "media/photos/chandratal.jpg",
+      "water": true,
       "title": "Chander Tal, Spiti",
       "place": "chandratal",
       "times": ["day"],
@@ -422,6 +441,8 @@
     {
       "id": "spiti-langza",
       "file": "media/photos/spiti-langza.jpg",
+      "water": true,
+      "caption": { "en": "Chau Chau Kang Nilda from Langza, Spiti", "hi": "लांग्ज़ा, स्पीति से चौ चौ कांग निल्दा", "hl": "Langza, Spiti se Chau Chau Kang Nilda" },
       "title": "Chau Chau Kang Nilda Peak from Langza, Spiti Valley",
       "times": ["day"],
       "focal": [0.4, 0.52],
@@ -434,6 +455,7 @@
     {
       "id": "vaishno-devi",
       "file": "media/photos/vaishno-devi.jpg",
+      "water": false,
       "title": "Vaishno Devi Bhawan on the mountainside",
       "place": "vaishno-devi",
       "times": ["day"],
@@ -447,6 +469,7 @@
     {
       "id": "amarnath",
       "file": "media/photos/amarnath.jpg",
+      "water": false,
       "title": "Amarnath cave view",
       "place": "amarnath",
       "times": ["day"],
@@ -461,6 +484,7 @@
       "id": "kailash-barkha",
       "custom": "parikrama",
       "file": "media/photos/kailash-barkha.jpg",
+      "water": true,
       "title": "Kailash from Barkha",
       "place": "kailash",
       "times": ["day"],
@@ -474,6 +498,7 @@
     {
       "id": "mansarovar",
       "file": "media/photos/mansarovar.jpg",
+      "water": true,
       "title": "Gurla Mandhata & Manasarovar",
       "place": "mansarovar",
       "times": ["day"],
@@ -487,6 +512,7 @@
     {
       "id": "pashupatinath",
       "file": "media/photos/pashupatinath.jpg",
+      "water": false,
       "title": "Pashupatinath Temple, 2020",
       "place": "pashupatinath",
       "times": ["day"],
@@ -500,6 +526,7 @@
     {
       "id": "muktinath",
       "file": "media/photos/muktinath.jpg",
+      "water": false,
       "title": "Muktinath Valley, Ridge, Nepal",
       "place": "muktinath",
       "times": ["day"],
@@ -513,6 +540,7 @@
     {
       "id": "gosaikunda",
       "file": "media/photos/gosaikunda.jpg",
+      "water": true,
       "title": "The Gosaikunda Lake",
       "place": "gosaikunda",
       "times": ["day"],
@@ -526,6 +554,8 @@
     {
       "id": "annapurna-sunrise",
       "file": "media/photos/annapurna-sunrise.jpg",
+      "water": true,
+      "caption": { "en": "Sunrise on Annapurna South", "hi": "अन्नपूर्णा दक्षिण पर सूर्योदय", "hl": "Annapurna South par suryoday" },
       "title": "Annapurna South at early sunrise",
       "times": ["dawn", "dusk"],
       "focal": [0.52, 0.35],
@@ -538,6 +568,7 @@
     {
       "id": "machapuchare-stars",
       "file": "media/photos/machapuchare-stars.jpg",
+      "water": true,
       "title": "Milky way above Mt. Fishtail",
       "place": "machapuchare",
       "times": ["night", "brahma"],
@@ -551,6 +582,7 @@
     {
       "id": "kangchenjunga",
       "file": "media/photos/kangchenjunga.jpg",
+      "water": true,
       "title": "Kanchenjunga from Pelling",
       "place": "kangchenjunga",
       "times": ["brahma", "dawn", "dusk"],
@@ -564,6 +596,8 @@
     {
       "id": "milkyway-amphulaptsa",
       "file": "media/photos/milkyway-amphulaptsa.jpg",
+      "water": true,
+      "caption": { "en": "The Milky Way above Amphu Lapcha", "hi": "अम्फू लाप्चा के ऊपर आकाशगंगा", "hl": "Amphu Lapcha ke upar Aakashganga" },
       "title": "Milky Way Galaxy As Seen From Amphulaptsa Base Camp",
       "times": ["night", "brahma"],
       "focal": [0.52, 0.55],
@@ -576,6 +610,8 @@
     {
       "id": "milkyway-surkhang",
       "file": "media/photos/milkyway-surkhang.jpg",
+      "water": true,
+      "caption": { "en": "The Milky Way over Surkhang", "hi": "सुरखांग के ऊपर आकाशगंगा", "hl": "Surkhang ke upar Aakashganga" },
       "title": "Milky Way over Surkhang",
       "times": ["night", "brahma"],
       "focal": [0.38, 0.5],
