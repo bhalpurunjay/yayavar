@@ -8,7 +8,7 @@ namespace Yayavar
 {
     internal sealed class StaticFiles
     {
-        private const string ContentSecurityPolicy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
+        private const string ContentSecurityPolicy = "default-src 'self'; script-src 'self'; style-src 'self'; "
             + "img-src 'self' data: blob: https://upload.wikimedia.org; media-src 'self'; font-src 'self'; "
             + "connect-src 'self' https://api.open-meteo.com https://*.wikimedia.org https://en.wikipedia.org; "
             + "object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'";
