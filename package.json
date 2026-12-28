@@ -1,0 +1,20 @@
+{
+  "name": "yayavar",
+  "private": true,
+  "description": "Development tools only: the app itself uses no packages.",
+  "license": "MIT",
+  "scripts": {
+    "lint": "biome lint",
+    "typecheck": "tsc -p jsconfig.json",
+    "content": "node tools/check-content.js",
+    "smoke": "node tools/web-smoke.js",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "@tauri-apps/api": "2.13.0",
+    "@tauri-apps/cli": "2.13.1",
+    "playwright": "1.66.1",
+    "typescript": "7.1.2"
+  }
+}
