@@ -19,6 +19,9 @@ function lines(text) {
 /**
  * place() positions the verse for the current picture and says whether the spot is calm;
  * afterRender() lets the view fit the text.
+ * @param {any} box
+ * @param {any} ctx
+ * @param {{ place?: () => boolean, afterRender?: () => void }} [hooks]
  */
 export function createVerses(box, ctx, { place, afterRender } = {}) {
   const deva = box.querySelector('.sx-deva');

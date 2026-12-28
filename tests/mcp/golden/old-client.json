@@ -1,0 +1,100 @@
+[
+ {
+  "replies": [
+   {
+    "id": 1,
+    "jsonrpc": "2.0",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "instructions": "Yayavar keeps this laptop awake on request and answers from its Himalaya guide (places, routes, customs, verses). keep_awake holds the system only, never the screen, and ends when it expires, on allow_sleep, or when this connection closes. Beliefs are tagged scripture, legend, local belief or history: keep the tag when you repeat them.",
+     "protocolVersion": "2024-11-05",
+     "serverInfo": {
+      "name": "yayavar",
+      "title": "Yayavar",
+      "version": "<version>"
+     }
+    }
+   }
+  ],
+  "sent": "initialize {\"protocolVersion\":\"2024-11-05\",\"capabilities\":{},\"clientInfo\":{\"name\":\"parity\",\"version\"…"
+ },
+ {
+  "replies": [
+   {
+    "id": 2,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": {
+        "places": [
+         {
+          "altitudeMetres": 4200,
+          "id": "alpha",
+          "kind": "lake",
+          "name": {
+           "en": "Alpha Tal",
+           "hi": "अल्फ़ा ताल"
+          },
+          "region": "North valley",
+          "tagline": "A still lake"
+         }
+        ],
+        "total": 4
+       },
+       "type": "text"
+      }
+     ],
+     "isError": false
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"search_places\",\"arguments\":{\"limit\":1}}"
+ },
+ {
+  "replies": [
+   {
+    "id": 3,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": {
+        "awake": false,
+        "note": "This server is not keeping the laptop awake.",
+        "onBattery": "<boolean>"
+       },
+       "type": "text"
+      }
+     ],
+     "isError": false
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"awake_status\",\"arguments\":{}}"
+ },
+ {
+  "replies": [
+   {
+    "id": 4,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "No place with id 'nowhere'. Use search_places to find ids.",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"get_place\",\"arguments\":{\"id\":\"nowhere\"}}"
+ },
+ {
+  "replies": [],
+  "sent": "end of input"
+ }
+]

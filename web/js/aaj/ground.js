@@ -257,6 +257,7 @@ const toLinear = (c) => c.map((v) => (v / 255) ** 2.2);
 const direction = (az, alt) => [Math.sin(az * RAD) * Math.cos(alt * RAD), Math.cos(az * RAD) * Math.cos(alt * RAD), Math.sin(alt * RAD)];
 
 /** The light of one moment, from the Sun and Moon and the season, as shader values. */
+/** @param {{ sun: any, moon: any, moonLit: number, month: number, climate?: any }} input */
 function lightFor({ sun, moon, moonLit, month, climate = {} }) {
   const alt = sun.alt;
   const day = smooth(-8, 14, alt);
@@ -354,7 +355,7 @@ export function createGround(canvas, onRestore) {
 
   function load(view) {
     if (loaded === view) return;
-    textures.forEach((handle) => gl.deleteTexture(handle));
+    for (const handle of textures) gl.deleteTexture(handle);
     textures = [texture(gl, 0, view.maps.fine), texture(gl, 1, view.maps.wide)];
     loaded = view;
   }

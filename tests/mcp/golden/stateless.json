@@ -1,0 +1,947 @@
+[
+ {
+  "replies": [
+   {
+    "id": 1,
+    "jsonrpc": "2.0",
+    "result": {
+     "_meta": {
+      "io.modelcontextprotocol/serverInfo": {
+       "name": "yayavar",
+       "title": "Yayavar",
+       "version": "<version>"
+      }
+     },
+     "cacheScope": "public",
+     "capabilities": {
+      "tools": {}
+     },
+     "instructions": "Yayavar keeps this laptop awake on request and answers from its Himalaya guide (places, routes, customs, verses). keep_awake holds the system only, never the screen, and ends when it expires, on allow_sleep, or when this connection closes. Beliefs are tagged scripture, legend, local belief or history: keep the tag when you repeat them.",
+     "resultType": "complete",
+     "supportedVersions": [
+      "2026-07-28",
+      "2025-11-25",
+      "2025-06-18",
+      "2025-03-26",
+      "2024-11-05"
+     ],
+     "ttlMs": 3600000
+    }
+   }
+  ],
+  "sent": "server/discover {}"
+ },
+ {
+  "replies": [
+   {
+    "id": 2,
+    "jsonrpc": "2.0",
+    "result": {
+     "_meta": {
+      "io.modelcontextprotocol/serverInfo": {
+       "name": "yayavar",
+       "title": "Yayavar",
+       "version": "<version>"
+      }
+     },
+     "cacheScope": "public",
+     "resultType": "complete",
+     "tools": [
+      {
+       "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Keep the laptop awake"
+       },
+       "description": "Stop this laptop from sleeping for a while, for example during a long task. Only the system is held: the screen may turn off and lock as usual. Calling again replaces the hold.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "minutes": {
+          "default": 60,
+          "description": "How long, 1 to 1440 (default 60).",
+          "maximum": 1440,
+          "minimum": 1,
+          "type": "integer"
+         },
+         "reason": {
+          "description": "A few words on why.",
+          "maxLength": 200,
+          "type": "string"
+         }
+        },
+        "type": "object"
+       },
+       "name": "keep_awake",
+       "title": "Keep the laptop awake"
+      },
+      {
+       "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Allow sleep again"
+       },
+       "description": "Release this server's keep_awake hold.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+       },
+       "name": "allow_sleep",
+       "title": "Allow sleep again"
+      },
+      {
+       "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Keep-awake status"
+       },
+       "description": "Whether this server is holding the laptop awake, until when, and the power source.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+       },
+       "name": "awake_status",
+       "title": "Keep-awake status"
+      },
+      {
+       "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Search Himalayan places"
+       },
+       "description": "Find places in the guide: shrines, confluences, peaks, lakes, villages and more.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "kind": {
+          "description": "Only this kind of place.",
+          "enum": [
+           "dham",
+           "kedar",
+           "prayag",
+           "temple",
+           "peak",
+           "lake",
+           "village",
+           "math",
+           "cave",
+           "tapasthali",
+           "devta",
+           "glacier",
+           "shared"
+          ],
+          "type": "string"
+         },
+         "lang": {
+          "default": "en",
+          "description": "en (English, default), hi (Hindi) or hl (Hinglish).",
+          "enum": [
+           "en",
+           "hi",
+           "hl"
+          ],
+          "type": "string"
+         },
+         "limit": {
+          "default": 10,
+          "description": "Most results to return (default 10).",
+          "maximum": 50,
+          "minimum": 1,
+          "type": "integer"
+         },
+         "query": {
+          "description": "Words to find, in English or Hindi.",
+          "maxLength": 100,
+          "type": "string"
+         }
+        },
+        "type": "object"
+       },
+       "name": "search_places",
+       "title": "Search Himalayan places"
+      },
+      {
+       "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Read one place"
+       },
+       "description": "Everything the guide says about a place: tagged stories, practice, etiquette, season and links.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "id": {
+          "description": "Place id, for example kedarnath (see search_places).",
+          "maxLength": 64,
+          "type": "string"
+         },
+         "lang": {
+          "default": "en",
+          "description": "en (English, default), hi (Hindi) or hl (Hinglish).",
+          "enum": [
+           "en",
+           "hi",
+           "hl"
+          ],
+          "type": "string"
+         }
+        },
+        "required": [
+         "id"
+        ],
+        "type": "object"
+       },
+       "name": "get_place",
+       "title": "Read one place"
+      },
+      {
+       "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Pilgrimage and walking routes"
+       },
+       "description": "All routes in the guide with their stops in order.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "lang": {
+          "default": "en",
+          "description": "en (English, default), hi (Hindi) or hl (Hinglish).",
+          "enum": [
+           "en",
+           "hi",
+           "hl"
+          ],
+          "type": "string"
+         }
+        },
+        "type": "object"
+       },
+       "name": "list_routes",
+       "title": "Pilgrimage and walking routes"
+      },
+      {
+       "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Search hill customs"
+       },
+       "description": "Customs, festivals and beliefs of the mountain people (at most 15 per call).",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "group": {
+          "description": "Only this group.",
+          "enum": [
+           "devta",
+           "parv",
+           "jagar",
+           "jeevan",
+           "tapas",
+           "yatra",
+           "katha"
+          ],
+          "type": "string"
+         },
+         "lang": {
+          "default": "en",
+          "description": "en (English, default), hi (Hindi) or hl (Hinglish).",
+          "enum": [
+           "en",
+           "hi",
+           "hl"
+          ],
+          "type": "string"
+         },
+         "month": {
+          "description": "Month 1 to 12; includes year-round customs.",
+          "maximum": 12,
+          "minimum": 1,
+          "type": "integer"
+         },
+         "query": {
+          "description": "Words to find, in English or Hindi.",
+          "maxLength": 100,
+          "type": "string"
+         }
+        },
+        "type": "object"
+       },
+       "name": "search_customs",
+       "title": "Search hill customs"
+      },
+      {
+       "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "A verse for the moment"
+       },
+       "description": "One verse with its meaning and source. Without a mood, it suits the local time of day.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "lang": {
+          "default": "en",
+          "description": "en (English, default), hi (Hindi) or hl (Hinglish).",
+          "enum": [
+           "en",
+           "hi",
+           "hl"
+          ],
+          "type": "string"
+         },
+         "mood": {
+          "description": "What the verse is for.",
+          "enum": [
+           "brahma",
+           "dawn",
+           "day",
+           "dusk",
+           "night",
+           "diya",
+           "walk",
+           "mountain",
+           "river",
+           "silence"
+          ],
+          "type": "string"
+         }
+        },
+        "type": "object"
+       },
+       "name": "get_verse",
+       "title": "A verse for the moment"
+      }
+     ],
+     "ttlMs": 3600000
+    }
+   }
+  ],
+  "sent": "tools/list {}"
+ },
+ {
+  "replies": [
+   {
+    "id": 3,
+    "jsonrpc": "2.0",
+    "result": {
+     "_meta": {
+      "io.modelcontextprotocol/serverInfo": {
+       "name": "yayavar",
+       "title": "Yayavar",
+       "version": "<version>"
+      }
+     },
+     "content": [
+      {
+       "text": {
+        "altitudeMetres": 4200,
+        "customs": [
+         {
+          "id": "custom-1",
+          "name": {
+           "en": "Custom 1",
+           "hi": "रीति 1"
+          }
+         }
+        ],
+        "id": "alpha",
+        "kind": "lake",
+        "links": [
+         {
+          "altitudeMetres": "Mirror",
+          "name": "Guide",
+          "url": "https://example.org/a?b=1&c=<d>"
+         }
+        ],
+        "name": {
+         "en": "Alpha Tal",
+         "hi": "अल्फ़ा ताल"
+        },
+        "practice": [
+         "step 1",
+         "step 2",
+         "step 3",
+         "step 4",
+         "step 5",
+         "step 6",
+         "step 7",
+         "step 8",
+         "step 9",
+         "step 10",
+         "step 11",
+         "step 12",
+         "step 13",
+         "step 14",
+         "step 15",
+         "step 16",
+         "step 17",
+         "step 18",
+         "step 19",
+         "step 20",
+         "step 21",
+         "step 22",
+         "step 23",
+         "step 24",
+         "step 25",
+         "step 26",
+         "step 27",
+         "step 28",
+         "step 29",
+         "step 30",
+         "step 31",
+         "step 32",
+         "step 33",
+         "step 34",
+         "step 35",
+         "step 36",
+         "step 37",
+         "step 38",
+         "step 39",
+         "step 40",
+         "step 41",
+         "step 42",
+         "step 43",
+         "step 44",
+         "step 45",
+         "step 46",
+         "step 47",
+         "step 48",
+         "step 49",
+         "step 50",
+         "step 51",
+         "step 52",
+         "step 53",
+         "step 54",
+         "step 55",
+         "step 56",
+         "step 57",
+         "step 58",
+         "step 59",
+         "step 60"
+        ],
+        "region": "North valley",
+        "routes": [
+         {
+          "id": "loop",
+          "name": {
+           "en": "Loop",
+           "hi": "परिक्रमा"
+          }
+         }
+        ],
+        "story": [
+         {
+          "tag": "katha",
+          "tagLabel": "Legend",
+          "text": "A sage's bowl"
+         },
+         {
+          "tag": "itihas",
+          "tagLabel": "History",
+          "text": "Surveyed in 1840."
+         },
+         {
+          "tag": "rumour",
+          "text": "Unlabelled."
+         },
+         "a bare line"
+        ],
+        "tagline": "A still lake"
+       },
+       "type": "text"
+      }
+     ],
+     "isError": false,
+     "resultType": "complete",
+     "structuredContent": "<as text>"
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"get_place\",\"arguments\":{\"id\":\"alpha\"}}"
+ },
+ {
+  "replies": [
+   {
+    "id": 4,
+    "jsonrpc": "2.0",
+    "result": {
+     "_meta": {
+      "io.modelcontextprotocol/serverInfo": {
+       "name": "yayavar",
+       "title": "Yayavar",
+       "version": "<version>"
+      }
+     },
+     "content": [
+      {
+       "text": {
+        "awake": false,
+        "note": "This server is not keeping the laptop awake.",
+        "onBattery": "<boolean>"
+       },
+       "type": "text"
+      }
+     ],
+     "isError": false,
+     "resultType": "complete",
+     "structuredContent": "<as text>"
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"awake_status\"}"
+ },
+ {
+  "replies": [
+   {
+    "id": 5,
+    "jsonrpc": "2.0",
+    "result": {
+     "_meta": {
+      "io.modelcontextprotocol/serverInfo": {
+       "name": "yayavar",
+       "title": "Yayavar",
+       "version": "<version>"
+      }
+     },
+     "content": [
+      {
+       "text": "No place with id 'nowhere'. Use search_places to find ids.",
+       "type": "text"
+      }
+     ],
+     "isError": true,
+     "resultType": "complete"
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"get_place\",\"arguments\":{\"id\":\"nowhere\"}}"
+ },
+ {
+  "replies": [
+   {
+    "error": {
+     "code": -32022,
+     "data": {
+      "requested": "2001-01-01",
+      "supported": [
+       "2026-07-28",
+       "2025-11-25",
+       "2025-06-18",
+       "2025-03-26",
+       "2024-11-05"
+      ]
+     }
+    },
+    "id": 6,
+    "jsonrpc": "2.0"
+   }
+  ],
+  "sent": "tools/list {\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2001-01-01\",\"io.modelcontextprotocol…"
+ },
+ {
+  "replies": [
+   {
+    "error": {
+     "code": -32602
+    },
+    "id": 7,
+    "jsonrpc": "2.0"
+   }
+  ],
+  "sent": "tools/list {\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\"}}"
+ },
+ {
+  "replies": [
+   {
+    "error": {
+     "code": -32602
+    },
+    "id": 8,
+    "jsonrpc": "2.0"
+   }
+  ],
+  "sent": "tools/list {\"_meta\":{\"io.modelcontextprotocol/clientCapabilities\":{}}}"
+ },
+ {
+  "replies": [
+   {
+    "error": {
+     "code": -32602
+    },
+    "id": 9,
+    "jsonrpc": "2.0"
+   }
+  ],
+  "sent": "subscriptions/listen {}"
+ },
+ {
+  "replies": [
+   {
+    "jsonrpc": "2.0",
+    "method": "notifications/subscriptions/acknowledged",
+    "params": {
+     "_meta": {
+      "io.modelcontextprotocol/subscriptionId": "cancelled"
+     },
+     "notifications": {}
+    }
+   }
+  ],
+  "sent": "subscriptions/listen {\"notifications\":{\"toolsListChanged\":true}}"
+ },
+ {
+  "replies": [
+   {
+    "jsonrpc": "2.0",
+    "method": "notifications/subscriptions/acknowledged",
+    "params": {
+     "_meta": {
+      "io.modelcontextprotocol/subscriptionId": "open"
+     },
+     "notifications": {}
+    }
+   }
+  ],
+  "sent": "subscriptions/listen {\"notifications\":{}}"
+ },
+ {
+  "replies": [
+   {
+    "id": 10,
+    "jsonrpc": "2.0",
+    "result": {
+     "_meta": {
+      "io.modelcontextprotocol/serverInfo": {
+       "name": "yayavar",
+       "title": "Yayavar",
+       "version": "<version>"
+      }
+     },
+     "cacheScope": "public",
+     "resultType": "complete",
+     "tools": [
+      {
+       "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Keep the laptop awake"
+       },
+       "description": "Stop this laptop from sleeping for a while, for example during a long task. Only the system is held: the screen may turn off and lock as usual. Calling again replaces the hold.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "minutes": {
+          "default": 60,
+          "description": "How long, 1 to 1440 (default 60).",
+          "maximum": 1440,
+          "minimum": 1,
+          "type": "integer"
+         },
+         "reason": {
+          "description": "A few words on why.",
+          "maxLength": 200,
+          "type": "string"
+         }
+        },
+        "type": "object"
+       },
+       "name": "keep_awake",
+       "title": "Keep the laptop awake"
+      },
+      {
+       "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Allow sleep again"
+       },
+       "description": "Release this server's keep_awake hold.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+       },
+       "name": "allow_sleep",
+       "title": "Allow sleep again"
+      },
+      {
+       "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Keep-awake status"
+       },
+       "description": "Whether this server is holding the laptop awake, until when, and the power source.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+       },
+       "name": "awake_status",
+       "title": "Keep-awake status"
+      },
+      {
+       "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Search Himalayan places"
+       },
+       "description": "Find places in the guide: shrines, confluences, peaks, lakes, villages and more.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "kind": {
+          "description": "Only this kind of place.",
+          "enum": [
+           "dham",
+           "kedar",
+           "prayag",
+           "temple",
+           "peak",
+           "lake",
+           "village",
+           "math",
+           "cave",
+           "tapasthali",
+           "devta",
+           "glacier",
+           "shared"
+          ],
+          "type": "string"
+         },
+         "lang": {
+          "default": "en",
+          "description": "en (English, default), hi (Hindi) or hl (Hinglish).",
+          "enum": [
+           "en",
+           "hi",
+           "hl"
+          ],
+          "type": "string"
+         },
+         "limit": {
+          "default": 10,
+          "description": "Most results to return (default 10).",
+          "maximum": 50,
+          "minimum": 1,
+          "type": "integer"
+         },
+         "query": {
+          "description": "Words to find, in English or Hindi.",
+          "maxLength": 100,
+          "type": "string"
+         }
+        },
+        "type": "object"
+       },
+       "name": "search_places",
+       "title": "Search Himalayan places"
+      },
+      {
+       "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Read one place"
+       },
+       "description": "Everything the guide says about a place: tagged stories, practice, etiquette, season and links.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "id": {
+          "description": "Place id, for example kedarnath (see search_places).",
+          "maxLength": 64,
+          "type": "string"
+         },
+         "lang": {
+          "default": "en",
+          "description": "en (English, default), hi (Hindi) or hl (Hinglish).",
+          "enum": [
+           "en",
+           "hi",
+           "hl"
+          ],
+          "type": "string"
+         }
+        },
+        "required": [
+         "id"
+        ],
+        "type": "object"
+       },
+       "name": "get_place",
+       "title": "Read one place"
+      },
+      {
+       "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Pilgrimage and walking routes"
+       },
+       "description": "All routes in the guide with their stops in order.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "lang": {
+          "default": "en",
+          "description": "en (English, default), hi (Hindi) or hl (Hinglish).",
+          "enum": [
+           "en",
+           "hi",
+           "hl"
+          ],
+          "type": "string"
+         }
+        },
+        "type": "object"
+       },
+       "name": "list_routes",
+       "title": "Pilgrimage and walking routes"
+      },
+      {
+       "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Search hill customs"
+       },
+       "description": "Customs, festivals and beliefs of the mountain people (at most 15 per call).",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "group": {
+          "description": "Only this group.",
+          "enum": [
+           "devta",
+           "parv",
+           "jagar",
+           "jeevan",
+           "tapas",
+           "yatra",
+           "katha"
+          ],
+          "type": "string"
+         },
+         "lang": {
+          "default": "en",
+          "description": "en (English, default), hi (Hindi) or hl (Hinglish).",
+          "enum": [
+           "en",
+           "hi",
+           "hl"
+          ],
+          "type": "string"
+         },
+         "month": {
+          "description": "Month 1 to 12; includes year-round customs.",
+          "maximum": 12,
+          "minimum": 1,
+          "type": "integer"
+         },
+         "query": {
+          "description": "Words to find, in English or Hindi.",
+          "maxLength": 100,
+          "type": "string"
+         }
+        },
+        "type": "object"
+       },
+       "name": "search_customs",
+       "title": "Search hill customs"
+      },
+      {
+       "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "A verse for the moment"
+       },
+       "description": "One verse with its meaning and source. Without a mood, it suits the local time of day.",
+       "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+         "lang": {
+          "default": "en",
+          "description": "en (English, default), hi (Hindi) or hl (Hinglish).",
+          "enum": [
+           "en",
+           "hi",
+           "hl"
+          ],
+          "type": "string"
+         },
+         "mood": {
+          "description": "What the verse is for.",
+          "enum": [
+           "brahma",
+           "dawn",
+           "day",
+           "dusk",
+           "night",
+           "diya",
+           "walk",
+           "mountain",
+           "river",
+           "silence"
+          ],
+          "type": "string"
+         }
+        },
+        "type": "object"
+       },
+       "name": "get_verse",
+       "title": "A verse for the moment"
+      }
+     ],
+     "ttlMs": 3600000
+    }
+   }
+  ],
+  "sent": "tools/list {}"
+ },
+ {
+  "replies": [
+   {
+    "id": "open",
+    "jsonrpc": "2.0",
+    "result": {
+     "_meta": {
+      "io.modelcontextprotocol/subscriptionId": "open"
+     },
+     "resultType": "complete"
+    }
+   }
+  ],
+  "sent": "end of input"
+ }
+]

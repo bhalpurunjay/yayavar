@@ -1,0 +1,13 @@
+<!-- The banked flame of src/FlameIcon.cs: grey ash, one ember. Render: tauri icon <this file> -p 64 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs>
+    <linearGradient id="ash" gradientUnits="userSpaceOnUse" x1="0" y1="-1" x2="0" y2="33">
+      <stop offset=".2" stop-color="#9aa1b2"/>
+      <stop offset=".58" stop-color="#858c9e"/>
+      <stop offset=".92" stop-color="#6b7285"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#ash)" d="M17 .5C18 7 27 11 27 20c0 7-5 11.5-11 11.5S5 27 5 20.5c0-5.5 4.5-8 5-13 2 2.5 3 4.5 4 6C16.5 9 14.5 5 17 .5Z"/>
+  <ellipse cx="16" cy="24.5" rx="5.5" ry="4.5" fill="#e06a1c"/>
+  <ellipse cx="16" cy="24.5" rx="2.5" ry="2" fill="#ffc65c"/>
+</svg>

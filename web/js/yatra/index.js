@@ -375,6 +375,10 @@ export async function mount(root, ctx) {
     return { x, z, pitch: pitch * DEG, dist: dist * (tall ? tallScale : 1), yaw: (tall ? tallYaw : yaw) * DEG };
   }
 
+  /**
+   * @param {any} place
+   * @param {{ instant?: boolean }} [options]
+   */
   function flyToPlace(place, { instant } = {}) {
     if (!ready) return;
     stopSpin();
@@ -589,6 +593,7 @@ export async function mount(root, ctx) {
     else frameRoute();
   }
 
+  /** @param {{ keepView?: boolean }} [options] */
   function exitJourney({ keepView } = {}) {
     if (!journey) return;
     pausePlay();
@@ -770,6 +775,10 @@ export async function mount(root, ctx) {
     return params;
   }
 
+  /**
+   * @param {number} i
+   * @param {{ direct?: boolean }} [options]
+   */
   function goStop(i, { direct } = {}) {
     if (!journey) return;
     const from = journey.index;

@@ -138,7 +138,7 @@ export async function mount(root, ctx) {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
         entry.target.classList.add('is-seen');
-        seen.add(entry.target.dataset.section);
+        seen.add(/** @type {HTMLElement} */ (entry.target).dataset.section);
         observer.unobserve(entry.target);
       }
     }, { root: scroller, rootMargin: '0px 0px -10% 0px' })
@@ -291,7 +291,7 @@ export async function mount(root, ctx) {
     const next = segments[k + 1];
     if (next) {
       const after = tithiName(next.index + 1);
-      text += ` · ${fill(UI.then, { x: ctx.lang() === 'hi' ? after.hi : roman(after) })}`;
+      text += ` · ${fill(UI.thenNext, { x: ctx.lang() === 'hi' ? after.hi : roman(after) })}`;
     }
     return text;
   }
@@ -391,7 +391,7 @@ export async function mount(root, ctx) {
       detail = fill(UI.till, { t: when(current.end, true) });
       if (next) {
         const after = nameOf(next.index);
-        detail += ` · ${fill(UI.then, { x: ctx.lang() === 'hi' ? after.hi : roman(after) })}`;
+        detail += ` · ${fill(UI.thenNext, { x: ctx.lang() === 'hi' ? after.hi : roman(after) })}`;
       }
     }
     return limbRow(label, deva, nameOf(current.index), detail);

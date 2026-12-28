@@ -121,7 +121,7 @@ export async function mount(root, ctx) {
   const observer = 'IntersectionObserver' in window
     ? new IntersectionObserver((entries) => {
       entries.filter((e) => e.isIntersecting).forEach((entry, i) => {
-        entry.target.style.setProperty('--delay', `${Math.min(i, 8) * 60}ms`);
+        /** @type {HTMLElement} */ (entry.target).style.setProperty('--delay', `${Math.min(i, 8) * 60}ms`);
         entry.target.classList.add('is-in');
         observer.unobserve(entry.target);
       });
@@ -177,7 +177,8 @@ export async function mount(root, ctx) {
         h('span', {}, t(ui.atPlace).replace('{p}', name)), h('span', { 'aria-hidden': 'true' }, '✕'));
     }
     const scrollLeft = bar.querySelector('.lok-bar-inner')?.scrollLeft || 0;
-    const focused = bar.contains(document.activeElement) ? document.activeElement.dataset.group || document.activeElement.className : null;
+    const active = /** @type {HTMLElement} */ (document.activeElement);
+    const focused = bar.contains(active) ? active.dataset.group || active.className : null;
     bar.replaceChildren(h('div', { class: 'lok-bar-inner' }, toolbar, placeChip, season));
     bar.hidden = !loaded;
     bar.firstElementChild.scrollLeft = scrollLeft;
@@ -235,7 +236,7 @@ export async function mount(root, ctx) {
       sections.push(h('div', { class: 'lok-empty' }, h('p', {}, t(ui.empty)),
         h('button', { type: 'button', class: 'chip', on: { click: () => setFilter({ group: 'all', month: null, place: null }) } }, t(ui.clear))));
     }
-    chapters.querySelectorAll('.lok-chapter-head:not(.is-in)').forEach((node) => observer?.unobserve(node));
+    chapters.querySelectorAll('.lok-chapter-head:not(.is-in)').forEach((node) => { observer?.unobserve(node); });
     chapters.replaceChildren(...sections);
     layout();
     if (animate && !ctx.reducedMotion()) {
@@ -347,7 +348,7 @@ export async function mount(root, ctx) {
       const top = scroller.scrollTop;
       const left = year.offset;
       renderAll();
-      cardsById.forEach((node) => node.classList.add('is-in'));
+      cardsById.forEach((node) => { node.classList.add('is-in'); });
       scroller.scrollTop = top;
       year.offset = left;
       sheet.refresh();

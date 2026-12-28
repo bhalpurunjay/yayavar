@@ -227,7 +227,7 @@ export function createAudio(strings) {
     makeCrackles();
     // Heavier buffers are rendered a moment later so switching sound on never stalls the picture.
     setTimeout(() => { buffers.bell = makeBell(); }, 40);
-    pitches.forEach((f, i) => setTimeout(() => buffers.plucks.set(f, makePluck(f)), 160 + i * 120));
+    pitches.forEach((f, i) => { setTimeout(() => buffers.plucks.set(f, makePluck(f)), 160 + i * 120); });
   }
 
   function schedule() {

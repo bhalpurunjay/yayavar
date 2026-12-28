@@ -13,6 +13,10 @@ const UNIT = { h8: 0, h10: 1, page: 2, n8: 3, n10: 4, lake: 5, climate: 6, noise
 // Close views over a loaded patch refine the mesh one level further.
 const CLOSE_DIST = 45;
 
+/**
+ * @param {any} canvas
+ * @param {{ onRestored?: () => void, look?: any }} [options]
+ */
 export function createEngine(canvas, { onRestored, look = {} } = {}) {
   const gl = canvas.getContext('webgl2', { alpha: false, antialias: true, stencil: false, powerPreference: 'default' });
   if (!gl) return null;
@@ -229,7 +233,7 @@ export function createEngine(canvas, { onRestored, look = {} } = {}) {
       internal: gl.R16F, format: gl.RED, type: gl.FLOAT, width: terrain.OW, height: terrain.OH,
       levels: chain.length, min: gl.LINEAR_MIPMAP_LINEAR,
     });
-    chain.forEach((level, i) => gl.texSubImage2D(gl.TEXTURE_2D, i, 0, 0, level.w, level.h, gl.RED, gl.FLOAT, level.data));
+    chain.forEach((level, i) => { gl.texSubImage2D(gl.TEXTURE_2D, i, 0, 0, level.w, level.h, gl.RED, gl.FLOAT, level.data); });
     R.tex.n8 = texture(UNIT.n8, {
       internal: gl.RGBA8, format: gl.RGBA, type: gl.UNSIGNED_BYTE, width: terrain.OW, height: terrain.OH,
       levels: levelsFor(terrain.OW, terrain.OH), min: gl.LINEAR_MIPMAP_LINEAR,
@@ -481,7 +485,7 @@ export function createEngine(canvas, { onRestored, look = {} } = {}) {
     const old = R.ribbons[key];
     if (old) {
       gl.deleteVertexArray(old.vao);
-      old.buffers.forEach((b) => gl.deleteBuffer(b));
+      for (const b of old.buffers) gl.deleteBuffer(b);
       delete R.ribbons[key];
     }
     let points = 0, segments = 0;
@@ -753,9 +757,10 @@ export function createEngine(canvas, { onRestored, look = {} } = {}) {
   function setSprites(kind, list) {
     cpu.sprites[kind] = list;
     if (!R) return;
-    const set = (R.sprites[kind] ||= spriteSet());
+    R.sprites[kind] ||= spriteSet();
+    const set = R.sprites[kind];
     const data = new Float32Array(list.length * 8);
-    list.forEach((m, i) => data.set([...m.pos, m.phase, ...m.color, m.size], i * 8));
+    list.forEach((m, i) => { data.set([...m.pos, m.phase, ...m.color, m.size], i * 8); });
     gl.bindBuffer(gl.ARRAY_BUFFER, set.data);
     gl.bufferData(gl.ARRAY_BUFFER, data.byteLength ? data : 32, gl.DYNAMIC_DRAW);
     set.count = list.length;

@@ -15,7 +15,12 @@ async function pool(items, size, task, signal) {
   await Promise.all(Array.from({ length: size }, run));
 }
 
-/** `lite` halves both resolutions (about a quarter of the memory) and skips close-up patches, for phones. */
+/**
+ * `lite` halves both resolutions (about a quarter of the memory) and skips close-up patches, for phones.
+ * @param {string} metaUrl
+ * @param {any} meta
+ * @param {{ signal?: AbortSignal, lite?: boolean }} [options]
+ */
 export async function createTerrain(metaUrl, meta, { signal, lite = false } = {}) {
   const base = metaUrl.slice(0, metaUrl.lastIndexOf('/') + 1);
   const decoder = createDecoder();

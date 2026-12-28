@@ -175,7 +175,7 @@ export function createGallery(gl, quad, ctx, blank, events, painting, preparer) 
     let pool = scored.filter((s) => s.fit >= 0.45);
     if (pool.length < 3) pool = scored.filter((s) => s.fit >= 0.45 || s.photo.times?.includes('day'));
     if (!pool.length) pool = scored;
-    pool.sort((a, b) => (b.fit >= 0.7) - (a.fit >= 0.7) || a.order - b.order);
+    pool.sort((a, b) => Number(b.fit >= 0.7) - Number(a.fit >= 0.7) || a.order - b.order);
     queue = pool.map((s) => s.photo);
     position = -1;
   }

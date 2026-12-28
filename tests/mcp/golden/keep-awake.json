@@ -1,0 +1,223 @@
+[
+ {
+  "replies": [
+   {
+    "id": 1,
+    "jsonrpc": "2.0",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "instructions": "Yayavar keeps this laptop awake on request and answers from its Himalaya guide (places, routes, customs, verses). keep_awake holds the system only, never the screen, and ends when it expires, on allow_sleep, or when this connection closes. Beliefs are tagged scripture, legend, local belief or history: keep the tag when you repeat them.",
+     "protocolVersion": "2025-11-25",
+     "serverInfo": {
+      "name": "yayavar",
+      "title": "Yayavar",
+      "version": "<version>"
+     }
+    }
+   }
+  ],
+  "sent": "initialize {\"protocolVersion\":\"2025-11-25\",\"capabilities\":{},\"clientInfo\":{\"name\":\"parity\",\"version\"…"
+ },
+ {
+  "replies": [
+   {
+    "id": 2,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": {
+        "awake": false,
+        "note": "This server is not keeping the laptop awake.",
+        "onBattery": "<boolean>"
+       },
+       "type": "text"
+      }
+     ],
+     "isError": false,
+     "structuredContent": "<as text>"
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"awake_status\"}"
+ },
+ {
+  "replies": [
+   {
+    "id": 3,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": {
+        "awake": true,
+        "minutesLeft": 5,
+        "note": "<held>",
+        "onBattery": "<boolean>",
+        "reason": "a long build",
+        "until": "<time>"
+       },
+       "type": "text"
+      }
+     ],
+     "isError": false,
+     "structuredContent": "<as text>"
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"keep_awake\",\"arguments\":{\"minutes\":5,\"reason\":\"  a long\\tbuild\\n \"}}"
+ },
+ {
+  "replies": [
+   {
+    "id": 4,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": {
+        "awake": true,
+        "minutesLeft": 5,
+        "note": "<held>",
+        "onBattery": "<boolean>",
+        "reason": "a long build",
+        "until": "<time>"
+       },
+       "type": "text"
+      }
+     ],
+     "isError": false,
+     "structuredContent": "<as text>"
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"awake_status\"}"
+ },
+ {
+  "replies": [
+   {
+    "id": 5,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": {
+        "awake": true,
+        "minutesLeft": 60,
+        "note": "<held>",
+        "onBattery": "<boolean>",
+        "until": "<time>"
+       },
+       "type": "text"
+      }
+     ],
+     "isError": false,
+     "structuredContent": "<as text>"
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"keep_awake\"}"
+ },
+ {
+  "replies": [
+   {
+    "id": 6,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": {
+        "awake": true,
+        "minutesLeft": 1440,
+        "note": "<held>",
+        "onBattery": "<boolean>",
+        "until": "<time>"
+       },
+       "type": "text"
+      }
+     ],
+     "isError": false,
+     "structuredContent": "<as text>"
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"keep_awake\",\"arguments\":{\"minutes\":1440,\"reason\":\"   \"}}"
+ },
+ {
+  "replies": [
+   {
+    "id": 7,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": {
+        "awake": false,
+        "note": "This server is not keeping the laptop awake.",
+        "onBattery": "<boolean>",
+        "released": true
+       },
+       "type": "text"
+      }
+     ],
+     "isError": false,
+     "structuredContent": "<as text>"
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"allow_sleep\"}"
+ },
+ {
+  "replies": [
+   {
+    "id": 8,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": {
+        "awake": false,
+        "note": "This server is not keeping the laptop awake.",
+        "onBattery": "<boolean>",
+        "released": false
+       },
+       "type": "text"
+      }
+     ],
+     "isError": false,
+     "structuredContent": "<as text>"
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"allow_sleep\"}"
+ },
+ {
+  "replies": [
+   {
+    "id": 9,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": {
+        "awake": false,
+        "note": "This server is not keeping the laptop awake.",
+        "onBattery": "<boolean>"
+       },
+       "type": "text"
+      }
+     ],
+     "isError": false,
+     "structuredContent": "<as text>"
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"awake_status\"}"
+ },
+ {
+  "replies": [],
+  "sent": "end of input"
+ }
+]

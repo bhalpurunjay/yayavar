@@ -28,8 +28,8 @@ export function winterPanorama(ctx, { UI, art, seasons, places, month, snowline,
 
   function show(seat) {
     selected = seat;
-    buttons.forEach((button, id) => button.setAttribute('aria-pressed', String(id === seat.shrine)));
-    paths.forEach((path, id) => path.classList.toggle('on', id === seat.shrine));
+    for (const [id, button] of buttons) button.setAttribute('aria-pressed', String(id === seat.shrine));
+    for (const [id, path] of paths) path.classList.toggle('on', id === seat.shrine);
     const target = seat.seatPlace && places.has(seat.seatPlace) && winter.length ? seat.seatPlace : seat.shrine;
     const where = [t(seat.seat), seat.low ? metres(seat.low.alt) : ''].filter(Boolean).join(' · ');
     detail.replaceChildren(

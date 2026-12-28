@@ -1,0 +1,17 @@
+<!-- The lit flame of src/FlameIcon.cs. Render: tauri icon <this file> -p 64 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs>
+    <linearGradient id="fire" gradientUnits="userSpaceOnUse" x1="0" y1="-1" x2="0" y2="33">
+      <stop offset=".2" stop-color="#ffcf5a"/>
+      <stop offset=".58" stop-color="#f28a1f"/>
+      <stop offset=".92" stop-color="#c8323a"/>
+    </linearGradient>
+    <linearGradient id="core" gradientUnits="userSpaceOnUse" x1="0" y1="-1" x2="0" y2="33">
+      <stop offset=".2" stop-color="#fff7dc"/>
+      <stop offset=".58" stop-color="#fff0b8"/>
+      <stop offset=".92" stop-color="#ffc94d"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#fire)" d="M17 .5C18 7 27 11 27 20c0 7-5 11.5-11 11.5S5 27 5 20.5c0-5.5 4.5-8 5-13 2 2.5 3 4.5 4 6C16.5 9 14.5 5 17 .5Z"/>
+  <path fill="url(#core)" d="M16.5 15c2 4 5.5 5.5 5.5 9.5 0 3.5-3 5.5-6 5.5s-5.5-2-5.5-5c0-4 4.5-5.5 6-10Z"/>
+</svg>

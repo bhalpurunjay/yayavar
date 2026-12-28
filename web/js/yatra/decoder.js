@@ -31,7 +31,11 @@ export function createDecoder() {
   let fallback = null, next = 0, idleTimer = 0, seq = 0;
 
   const local = async (buffer, outSize) => {
-    const data = (typeof DecompressionStream === 'function' && await decodePng(buffer)) || await (fallback ||= canvasDecoder())(buffer);
+    let data = typeof DecompressionStream === 'function' ? await decodePng(buffer) : null;
+    if (!data) {
+      fallback ||= canvasDecoder();
+      data = await fallback(buffer);
+    }
     return shrink(data, outSize);
   };
 

@@ -259,7 +259,7 @@ export function createPaths(root, { ctx, tr, onSelect, onStop, onExit, onToggle,
     ring.setAttribute('viewBox', '0 0 40 40');
     ring.setAttribute('aria-hidden', 'true');
     const circle = document.createElementNS(ns, 'circle');
-    for (const [k, v] of Object.entries({ cx: 20, cy: 20, r: 18.5, pathLength: 100 })) circle.setAttribute(k, v);
+    for (const [k, v] of Object.entries({ cx: 20, cy: 20, r: 18.5, pathLength: 100 })) circle.setAttribute(k, String(v));
     ring.append(circle);
     ring.style.setProperty('--ms', `${state.ms}ms`);
     ring.style.setProperty('--delay', `${-state.elapsed}ms`);

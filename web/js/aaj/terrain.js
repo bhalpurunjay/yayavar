@@ -88,9 +88,9 @@ function paintMap(grid, fallback, place) {
   const { data, width, height, ox, oy } = grid;
   const scale = fallback ? 2 ** (fallback.z - grid.z) : 1;
   for (let k = 0; k < data.length; k++) {
-    if (data[k] === data[k]) continue;
+    if (!Number.isNaN(data[k])) continue;
     const v = fallback ? bilinear(fallback, (ox + (k % width) + 0.5) * scale, (oy + Math.floor(k / width) + 0.5) * scale) : NaN;
-    data[k] = v === v ? v : 0;
+    data[k] = Number.isNaN(v) ? 0 : v;
   }
   return { data, width, height, ox: 0, oy: 0, viewer: [gx - ox, gy - oy], mpp: (40075016.686 * Math.cos(place.lat * RAD)) / (TILE * 2 ** grid.z) };
 }
@@ -100,7 +100,7 @@ function sampler(grids) {
   return (east, south) => {
     for (const grid of grids) {
       const h = bilinear(grid, grid.viewer[0] + east / grid.mpp, grid.viewer[1] + south / grid.mpp);
-      if (h === h) return h;
+      if (!Number.isNaN(h)) return h;
     }
     return NaN;
   };
@@ -115,7 +115,7 @@ function horizonOf(height, eye) {
     let top = -90;
     for (let d = 260; d < MAX_DIST; d += Math.max(120, d * 0.012)) {
       const h = height(east * d, south * d);
-      if (h !== h) break;
+      if (Number.isNaN(h)) break;
       top = Math.max(top, Math.atan2(h - eye - d * d * CURVE, d) / RAD);
     }
     profile[a] = top;
@@ -137,7 +137,7 @@ export function createTerrain(ctx) {
     const near = coarse === fine ? wide : paintMap(fine, coarse, place);
     const height = sampler(near === wide ? [near] : [near, wide]);
     const ground = height(0, 0);
-    if (ground !== ground) return null;
+    if (Number.isNaN(ground)) return null;
     // standing a little above the ground, so the nearest slope does not fill the view
     const eye = Math.max(ground, place.alt || 0) + 30;
     let profile = null;

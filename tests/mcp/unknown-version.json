@@ -1,0 +1,7 @@
+{
+  "steps": [
+    { "request": "initialize", "params": { "protocolVersion": "1999-01-01", "capabilities": {}, "clientInfo": { "name": "parity", "version": "1" } } },
+    { "notify": "notifications/initialized" },
+    { "request": "tools/list" }
+  ]
+}

@@ -1,0 +1,63 @@
+[
+ {
+  "replies": [
+   {
+    "id": 1,
+    "jsonrpc": "2.0",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "instructions": "Yayavar keeps this laptop awake on request and answers from its Himalaya guide (places, routes, customs, verses). keep_awake holds the system only, never the screen, and ends when it expires, on allow_sleep, or when this connection closes. Beliefs are tagged scripture, legend, local belief or history: keep the tag when you repeat them.",
+     "protocolVersion": "2025-11-25",
+     "serverInfo": {
+      "name": "yayavar",
+      "title": "Yayavar",
+      "version": "<version>"
+     }
+    }
+   }
+  ],
+  "sent": "initialize {\"protocolVersion\":\"2025-11-25\",\"capabilities\":{},\"clientInfo\":{\"name\":\"parity\",\"version\"…"
+ },
+ {
+  "replies": [
+   {
+    "id": "*",
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "Too many tool calls (100 in 10 s). Wait a moment and try again.",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   },
+   {
+    "id": "*",
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": {
+        "awake": false,
+        "note": "This server is not keeping the laptop awake.",
+        "onBattery": "<boolean>"
+       },
+       "type": "text"
+      }
+     ],
+     "isError": false,
+     "structuredContent": "<as text>"
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"awake_status\"}"
+ },
+ {
+  "replies": [],
+  "sent": "end of input"
+ }
+]

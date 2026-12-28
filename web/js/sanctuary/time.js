@@ -20,6 +20,7 @@ const DAY = {
   alpenCol: [1.1, 1.0, 0.92], mistCol: [0.84, 0.89, 0.95], deep: [0.03, 0.15, 0.18], light: [1.0, 0.95, 0.84],
   exposure: 1.02, sat: 1.06, contrast: 1.04, night: 0, alpen: 0, stars: 0, mist: 0.4, sun: 0.22, moon: 0, rays: 0, lightX: 0.74, lightY: 0.08,
 };
+/** @type {[number, any][]} */
 const KEYS = [
   [0, NIGHT],
   [3.5, {

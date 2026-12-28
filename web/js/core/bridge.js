@@ -12,12 +12,24 @@ const apiUrl = (path) => `api/${path}?k=${encodeURIComponent(key)}`;
 
 const INITIAL = { available: false, awake: false, keepScreenOn: true, screenHeld: false, onAc: true, battery: null };
 
-/** The same interface over three shells: the Tauri app, the Windows launcher, or a plain browser. */
-export function createBridge(bus) {
+/**
+ * What the views see. The Tauri app fills every field of its `PowerState`; the launcher and the web
+ * app have no `systemHeld`, `screenControl` or `platform`.
+ * @typedef {Partial<import('../../../types/generated/PowerState').PowerState> &
+ *   { available: boolean, awake: boolean, keepScreenOn: boolean, web?: boolean }} AwakeState
+ */
+
+/**
+ * The same interface over three shells: the Tauri app, the Windows launcher, or a plain browser.
+ * @param {{ emit(event: string, state: AwakeState): void }} bus
+ * @param {{ get(key: string, fallback: any): any, set(key: string, value: any): void }} prefs
+ */
+export function createBridge(bus, prefs) {
+  /** @type {AwakeState} */
   let state = INITIAL;
   const set = (next) => { state = next; bus.emit('awake', state); };
   if (window.__TAURI__) return tauriBridge(set, () => state);
-  if (!key && navigator.wakeLock) return wakeLockBridge(set, () => state);
+  if (!key && navigator.wakeLock) return wakeLockBridge(set, () => state, prefs);
   return launcherBridge(set, () => state);
 }
 
@@ -48,8 +60,9 @@ function tauriBridge(set, current) {
 }
 
 /** Browser or home-screen web app: the Screen Wake Lock keeps the screen on while the page is visible. */
-function wakeLockBridge(set, current) {
-  let wanted = true;
+function wakeLockBridge(set, current, prefs) {
+  // Holding the screen costs battery, so a touch device starts with it off until asked.
+  let wanted = prefs.get('screenAwake', !matchMedia('(pointer: coarse)').matches);
   let lock = null;
   const publish = () => set({ ...INITIAL, available: true, web: true, awake: wanted, screenHeld: !!lock });
   async function sync() {
@@ -73,7 +86,7 @@ function wakeLockBridge(set, current) {
   return {
     state: current,
     init: sync,
-    setAwake: (awake) => { wanted = awake; return sync(); },
+    setAwake: (awake) => { wanted = awake; prefs.set('screenAwake', awake); return sync(); },
     setKeepScreenOn: async () => current(),
     themes: async () => null,
     open: async (url) => { if (/^https:\/\//i.test(url)) openInBrowser(url); },
@@ -82,6 +95,7 @@ function wakeLockBridge(set, current) {
 
 function launcherBridge(set, current) {
   async function request(path, body) {
+    /** @type {RequestInit} */
     const init = body === undefined
       ? { cache: 'no-store' }
       : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) };

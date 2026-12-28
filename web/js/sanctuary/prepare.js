@@ -58,7 +58,7 @@ const isCrowded = (detail, skyFraction) => detail > 0.04 || (detail > 0.025 && s
 
 /** view: {width, waterY, dpr} of the screen the picture will fill. */
 export async function prepareImage(blob, view) {
-  const image = await decode(blob);
+  const image = /** @type {any} */ (await decode(blob));
   // as wide as it will be drawn (portrait screens crop the sides), within 1280..2560
   const aspect = (image.naturalWidth || image.width) / (image.naturalHeight || image.height);
   const drawn = Math.max(view.width, view.waterY * aspect) * view.dpr * 1.12;
