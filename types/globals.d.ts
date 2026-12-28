@@ -8,5 +8,13 @@ declare global {
     __TAURI__?: { core: typeof core; event: typeof event };
     /** The vendored library, once Today has loaded it. */
     Astronomy?: any;
+    /** Older Safari. */
+    webkitAudioContext?: typeof AudioContext;
+  }
+  interface Navigator {
+    /** Safari's Audio Session API. */
+    audioSession?: { type: string };
+    /** Approximate memory in GB (Chromium). */
+    deviceMemory?: number;
   }
 }

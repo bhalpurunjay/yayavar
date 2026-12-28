@@ -58,6 +58,10 @@ function zoomPan(x0, z0, w0, x1, z1, w1) {
   };
 }
 
+/**
+ * @param {any} canvas
+ * @param {{ surfaces?: any[], minDist?: number, onUserInput?: (kind: string) => void, onPick?: (x: number, y: number, event: PointerEvent) => void }} [options]
+ */
 export function createCamera(canvas, { surfaces = [], minDist = LIMITS.minDist, onUserInput, onPick } = {}) {
   const limits = { ...LIMITS, minDist };
   let terrain = null;
@@ -102,6 +106,10 @@ export function createCamera(canvas, { surfaces = [], minDist = LIMITS.minDist, 
 
   /* ---------- animation ---------- */
 
+  /**
+   * @param {any} to
+   * @param {{ duration?: number, onDone?: () => void, instant?: boolean }} [options]
+   */
   function flyTo(to, { duration, onDone, instant } = {}) {
     const target = {
       x: to.x ?? goal.x, z: to.z ?? goal.z,
@@ -141,7 +149,12 @@ export function createCamera(canvas, { surfaces = [], minDist = LIMITS.minDist, 
     Object.assign(goal, target);
   }
 
-  /** Fly along a polyline [[x, z], ...] from its start to its end, looking ahead. */
+  /**
+   * Fly along a polyline [[x, z], ...] from its start to its end, looking ahead.
+   * @param {number[][]} points
+   * @param {any} to
+   * @param {{ duration?: number, onDone?: () => void }} [options]
+   */
   function followPath(points, to, { duration, onDone } = {}) {
     const acc = [0];
     for (let i = 1; i < points.length; i++) acc.push(acc[i - 1] + Math.hypot(points[i][0] - points[i - 1][0], points[i][1] - points[i - 1][1]));

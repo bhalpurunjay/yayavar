@@ -42,6 +42,10 @@ const toSrgb = (c, exposure) => c.map((v) => {
   return Math.pow(clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0, 1), 1 / 2.2);
 });
 
+/**
+ * @param {Date} date
+ * @param {{ mistAmount?: number, ref?: number[], climate?: any }} [options]
+ */
 export function atmosphere(date, { mistAmount = 0.3, ref = [0, 0], climate } = {}) {
   const sun = sunPosition(date, ref[0], ref[1]);
   const e = sun.elevation / DEG;

@@ -147,6 +147,10 @@ export function createQuad(gl) {
   };
 }
 
+/**
+ * @param {any} gl
+ * @param {{ source?: TexImageSource, data?: Uint8Array, width?: number, height?: number, format?: string, filter?: number }} image
+ */
 export function createTexture(gl, { source, data, width, height, format = 'rgba', filter = gl.LINEAR }) {
   const texture = gl.createTexture();
   gl.activeTexture(gl.TEXTURE0);

@@ -717,7 +717,7 @@ export async function mount(root, ctx) {
 
   document.addEventListener('keydown', (event) => {
     if (!state.shown || event.ctrlKey || event.altKey || event.metaKey || event.repeat) return;
-    if (event.target.closest?.('input, textarea, select, dialog')) return;
+    if (/** @type {Element} */ (event.target).closest?.('input, textarea, select, dialog')) return;
     audio.poke();
     const key = event.key.toLowerCase();
     if (key === 'b') parts?.bell.ring(1);
@@ -735,7 +735,10 @@ export async function mount(root, ctx) {
       state.clock = 0;
       tickClock(false);
     }
-    if (hintsFor > 0 && (hintsFor -= dt) <= 0) el.hints.classList.remove('is-on');
+    if (hintsFor > 0) {
+      hintsFor -= dt;
+      if (hintsFor <= 0) el.hints.classList.remove('is-on');
+    }
     const fade = Math.exp(-dt * 7);
     pointer.vx *= fade;
     pointer.vy *= fade;

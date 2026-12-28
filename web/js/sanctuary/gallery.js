@@ -168,7 +168,7 @@ export function createGallery(gl, quad, ctx, blank, onShow, painting) {
   async function prepare(meta) {
     const response = await fetch(ctx.asset(meta.file));
     if (!response.ok) throw new Error(`${meta.file}: ${response.status}`);
-    const image = await decode(await response.blob());
+    const image = /** @type {any} */ (await decode(await response.blob()));
     // as wide as it will be drawn (portrait screens crop the sides), within 1280..2560
     const aspect = (image.naturalWidth || image.width) / (image.naturalHeight || image.height);
     const drawn = Math.max(view.width, view.waterY * aspect) * Math.min(devicePixelRatio || 1, 1.5) * 1.12;
@@ -223,7 +223,7 @@ export function createGallery(gl, quad, ctx, blank, onShow, painting) {
     let pool = scored.filter((s) => s.fit >= 0.45);
     if (pool.length < 3) pool = scored.filter((s) => s.fit >= 0.45 || s.photo.times?.includes('day'));
     if (!pool.length) pool = scored;
-    pool.sort((a, b) => (b.fit >= 0.7) - (a.fit >= 0.7) || a.order - b.order);
+    pool.sort((a, b) => Number(b.fit >= 0.7) - Number(a.fit >= 0.7) || a.order - b.order);
     queue = pool.map((s) => s.photo);
     cursor = 0;
   }

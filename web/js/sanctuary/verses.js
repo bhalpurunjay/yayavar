@@ -14,7 +14,12 @@ function lines(text) {
   return parts;
 }
 
-/** beforeShow() lets the scene place the verse before it appears; afterRender() lets it fit the text. */
+/**
+ * beforeShow() lets the scene place the verse before it appears; afterRender() lets it fit the text.
+ * @param {any} box
+ * @param {any} ctx
+ * @param {{ beforeShow?: () => void, afterRender?: () => void }} [hooks]
+ */
 export function createVerses(box, ctx, { beforeShow, afterRender } = {}) {
   const deva = box.querySelector('.sx-deva');
   const roman = box.querySelector('.sx-roman');
