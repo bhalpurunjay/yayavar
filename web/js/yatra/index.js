@@ -1165,23 +1165,40 @@ export async function mount(root, ctx) {
 
   async function load() {
     loadingText.textContent = tr('loading');
+    // Heavy steps take turns with the page: the view may be building while another one is on screen.
+    const pause = () => new Promise((r) => setTimeout(r, 16));
     try {
       terrain = await createTerrain(mapUrl, meta, { signal: abort.signal, lite });
       const riversLoad = terrain.loadRivers().catch(() => ({ lines: [], lakes: [] }));
       await terrain.loadOverview((p) => { loadingBar.style.width = `${Math.round(p * 80)}%`; });
+      await pause();
       terrain.buildOverviewBounds();
       const { lines, lakes } = await riversLoad;
       // Phones draw only the larger streams.
       rivers = lite ? lines.filter((l) => l.max > 120) : lines;
       await content;
-      engine.setTerrain(terrain, { lake: terrain.lakeMask(lakes), climate: terrain.climate() });
+      try {
+        await engine.ready();
+      } catch (error) {
+        console.error(error);
+        fail('errWebgl');
+        return;
+      }
+      await pause();
+      const lake = terrain.lakeMask(lakes);
+      await pause();
+      if (destroyed) return;
+      engine.setTerrain(terrain, { lake, climate: terrain.climate() });
       data.terrain = terrain;
       camera.setTerrain(terrain);
       views = viewPresets();
       camera.flyTo(presetView(views.overview), { instant: true });
       // A theme may hide rivers; journey paths still follow them.
       const drawRivers = () => engine.setRivers(effects.river === false ? [] : rivers);
+      await pause();
       drawRivers();
+      await pause();
+      if (destroyed) return;
       ready = true;
       loadingBar.style.width = '92%';
       attribution.textContent = terrain.attribution?.short || '';
@@ -1197,7 +1214,6 @@ export async function mount(root, ctx) {
 
       await terrain.loadDetail((p) => { if (p < 1) loadingBar.style.width = `${92 + p * 8}%`; });
       if (destroyed) return;
-      const pause = () => new Promise((r) => setTimeout(r, 16));
       await pause();
       await engine.setDetail(terrain.buildAtlas(), pause);
       detailReady = true;

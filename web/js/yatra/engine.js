@@ -27,24 +27,22 @@ export function createEngine(canvas, { onRestored, look = {} } = {}) {
 
   /* ---------- GL helpers ---------- */
 
+  // Status is only queried once compiling has finished (see ready()), so building never blocks the page.
+  let pending = [];
+
   function shader(type, source) {
     const s = gl.createShader(type);
     gl.shaderSource(s, source);
     gl.compileShader(s);
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS) && !gl.isContextLost()) {
-      throw new Error('shader: ' + gl.getShaderInfoLog(s));
-    }
     return s;
   }
 
   function program(vs, fs) {
     const id = gl.createProgram();
-    gl.attachShader(id, shader(gl.VERTEX_SHADER, vs));
-    gl.attachShader(id, shader(gl.FRAGMENT_SHADER, fs));
+    const shaders = [shader(gl.VERTEX_SHADER, vs), shader(gl.FRAGMENT_SHADER, fs)];
+    for (const s of shaders) gl.attachShader(id, s);
     gl.linkProgram(id);
-    if (!gl.getProgramParameter(id, gl.LINK_STATUS) && !gl.isContextLost()) {
-      throw new Error('link: ' + gl.getProgramInfoLog(id));
-    }
+    pending.push({ id, shaders });
     const cache = new Map();
     return {
       id,
@@ -53,6 +51,12 @@ export function createEngine(canvas, { onRestored, look = {} } = {}) {
         return cache.get(name);
       },
     };
+  }
+
+  function linkError({ id, shaders }) {
+    if (gl.isContextLost() || gl.getProgramParameter(id, gl.LINK_STATUS)) return null;
+    const bad = shaders.find((s) => !gl.getShaderParameter(s, gl.COMPILE_STATUS));
+    return new Error(bad ? 'shader: ' + gl.getShaderInfoLog(bad) : 'link: ' + gl.getProgramInfoLog(id));
   }
 
   function texture(unit, { internal, format, type, width, height, data = null, levels = 1, min = gl.LINEAR, mag = gl.LINEAR }) {
@@ -120,15 +124,34 @@ export function createEngine(canvas, { onRestored, look = {} } = {}) {
     return { verts: new Float32Array(verts), index: new Uint16Array(index) };
   }
 
-  // A broken theme shader must not take the view down: fall back to the plain ground.
-  function terrainProgram() {
-    try {
-      return program(GLSL.terrainVS, GLSL.terrainFS(look));
-    } catch (error) {
-      console.warn('theme ground shader failed', error);
-      look = {};
-      return program(GLSL.terrainVS, GLSL.terrainFS(look));
-    }
+  const programs = () => ({
+    terrain: program(GLSL.terrainVS, GLSL.terrainFS(look)),
+    sky: program(GLSL.skyVS, GLSL.skyFS),
+    bake: program(GLSL.bakeVS, GLSL.bakeFS),
+    river: program(GLSL.ribbonVS(look), GLSL.riverFS),
+    path: program(GLSL.ribbonVS(look), GLSL.pathFS),
+    glow: program(GLSL.glowVS, GLSL.glowFS(look)),
+    snow: program(GLSL.snowVS, GLSL.snowFS),
+  });
+
+  // A broken theme shader must not take the view down: fall back once to the plain ground.
+  function check(retried = false) {
+    const error = pending.splice(0).map(linkError).find(Boolean);
+    if (!error) return;
+    if (retried) throw error;
+    console.warn('theme shader failed', error);
+    look = {};
+    Object.assign(R, programs());
+    check(true);
+  }
+
+  /** Resolves when the programs are built; with KHR_parallel_shader_compile the page stays responsive. */
+  async function ready() {
+    const parallel = gl.getExtension('KHR_parallel_shader_compile');
+    const building = () => !gl.isContextLost()
+      && pending.some(({ id }) => !gl.getProgramParameter(id, parallel.COMPLETION_STATUS_KHR));
+    while (parallel && building()) await new Promise((resolve) => setTimeout(resolve, 30));
+    check();
   }
 
   function init() {
@@ -136,13 +159,7 @@ export function createEngine(canvas, { onRestored, look = {} } = {}) {
     const aniso = gl.getExtension('EXT_texture_filter_anisotropic');
     R = {
       aniso,
-      terrain: terrainProgram(),
-      sky: program(GLSL.skyVS, GLSL.skyFS),
-      bake: program(GLSL.bakeVS, GLSL.bakeFS),
-      river: program(GLSL.ribbonVS(look), GLSL.riverFS),
-      path: program(GLSL.ribbonVS(look), GLSL.pathFS),
-      glow: program(GLSL.glowVS, GLSL.glowFS(look)),
-      snow: program(GLSL.snowVS, GLSL.snowFS),
+      ...programs(),
       tex: {},
       fbo: {},
       ribbons: {},
@@ -756,6 +773,7 @@ export function createEngine(canvas, { onRestored, look = {} } = {}) {
 
   function restore() {
     init();
+    check();
     if (cpu.terrain) {
       uploadOverview();
       uploadMasks();
@@ -784,6 +802,7 @@ export function createEngine(canvas, { onRestored, look = {} } = {}) {
 
   return {
     gl,
+    ready,
     get lost() { return lost; },
     setTerrain(terrain, { lake, climate }) {
       cpu.terrain = terrain;
