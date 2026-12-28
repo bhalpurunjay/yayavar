@@ -1,0 +1,1824 @@
+[
+ {
+  "replies": [
+   {
+    "id": 1,
+    "jsonrpc": "2.0",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "instructions": "Yayavar keeps this laptop awake on request and answers from its Himalaya guide (places, routes, customs, verses). keep_awake holds the system only, never the screen, and ends when it expires, on allow_sleep, or when this connection closes. Beliefs are tagged scripture, legend, local belief or history: keep the tag when you repeat them.",
+     "protocolVersion": "2025-11-25",
+     "serverInfo": {
+      "name": "yayavar",
+      "title": "Yayavar",
+      "version": "<version>"
+     }
+    }
+   }
+  ],
+  "sent": "initialize {\"protocolVersion\":\"2025-11-25\",\"capabilities\":{},\"clientInfo\":{\"name\":\"parity\",\"version\"…"
+ },
+ {
+  "replies": [
+   {
+    "id": 2,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": {
+        "places": [
+         {
+          "altitudeMetres": 4200,
+          "id": "alpha",
+          "kind": "lake",
+          "name": {
+           "en": "Alpha Tal",
+           "hi": "अल्फ़ा ताल"
+          },
+          "region": "North valley",
+          "tagline": "A still lake"
+         },
+         {
+          "id": "beta",
+          "kind": "temple",
+          "name": {
+           "en": "Beta Mandir",
+           "hi": "बीटा मंदिर"
+          },
+          "region": "दक्षिण",
+          "tagline": "Above the valley"
+         },
+         {
+          "altitudeMetres": 6001,
+          "id": "gamma",
+          "kind": "peak",
+          "name": {
+           "en": "Gamma",
+           "hi": "क़"
+          },
+          "region": "East"
+         },
+         {
+          "id": "delta",
+          "kind": "village",
+          "name": {
+           "en": "Valley Delta"
+          },
+          "tagline": "Home"
+         }
+        ],
+        "total": 4
+       },
+       "type": "text"
+      }
+     ],
+     "isError": false,
+     "structuredContent": "<as text>"
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"search_places\"}"
+ },
+ {
+  "replies": [
+   {
+    "id": 3,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": {
+        "places": [
+         {
+          "altitudeMetres": 4200,
+          "id": "alpha",
+          "kind": "lake",
+          "name": {
+           "en": "Alpha Tal",
+           "hi": "अल्फ़ा ताल"
+          },
+          "region": "North valley",
+          "tagline": "A still lake"
+         }
+        ],
+        "total": 1
+       },
+       "type": "text"
+      }
+     ],
+     "isError": false,
+     "structuredContent": "<as text>"
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"search_places\",\"arguments\":{\"query\":\"ALPHA tal\"}}"
+ },
+ {
+  "replies": [
+   {
+    "id": 4,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": {
+        "places": [
+         {
+          "id": "delta",
+          "kind": "village",
+          "name": {
+           "en": "Valley Delta"
+          },
+          "tagline": "Home"
+         },
+         {
+          "altitudeMetres": 4200,
+          "id": "alpha",
+          "kind": "lake",
+          "name": {
+           "en": "Alpha Tal",
+           "hi": "अल्फ़ा ताल"
+          },
+          "region": "North valley",
+          "tagline": "A still lake"
+         },
+         {
+          "id": "beta",
+          "kind": "temple",
+          "name": {
+           "en": "Beta Mandir",
+           "hi": "बीटा मंदिर"
+          },
+          "region": "दक्षिण",
+          "tagline": "Above the valley"
+         },
+         {
+          "altitudeMetres": 6001,
+          "id": "gamma",
+          "kind": "peak",
+          "name": {
+           "en": "Gamma",
+           "hi": "क़"
+          },
+          "region": "East"
+         }
+        ],
+        "total": 4
+       },
+       "type": "text"
+      }
+     ],
+     "isError": false,
+     "structuredContent": "<as text>"
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"search_places\",\"arguments\":{\"query\":\"valley\"}}"
+ },
+ {
+  "replies": [
+   {
+    "id": 5,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": {
+        "places": [
+         {
+          "id": "delta",
+          "kind": "village",
+          "name": {
+           "en": "Valley Delta"
+          },
+          "tagline": "Home"
+         },
+         {
+          "altitudeMetres": 4200,
+          "id": "alpha",
+          "kind": "lake",
+          "name": {
+           "en": "Alpha Tal",
+           "hi": "अल्फ़ा ताल"
+          },
+          "region": "North valley",
+          "tagline": "A still lake"
+         }
+        ],
+        "total": 4
+       },
+       "type": "text"
+      }
+     ],
+     "isError": false,
+     "structuredContent": "<as text>"
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"search_places\",\"arguments\":{\"query\":\"valley\",\"limit\":2}}"
+ },
+ {
+  "replies": [
+   {
+    "id": 6,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": {
+        "places": [
+         {
+          "altitudeMetres": 4200,
+          "id": "alpha",
+          "kind": "lake",
+          "name": {
+           "en": "Alpha Tal",
+           "hi": "अल्फ़ा ताल"
+          },
+          "region": "उत्तर घाटी",
+          "tagline": "शांत ताल"
+         }
+        ],
+        "total": 1
+       },
+       "type": "text"
+      }
+     ],
+     "isError": false,
+     "structuredContent": "<as text>"
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"search_places\",\"arguments\":{\"query\":\"पात्र\",\"lang\":\"hi\"}}"
+ },
+ {
+  "replies": [
+   {
+    "id": 7,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": {
+        "places": [
+         {
+          "altitudeMetres": 6001,
+          "id": "gamma",
+          "kind": "peak",
+          "name": {
+           "en": "Gamma",
+           "hi": "क़"
+          },
+          "region": "East"
+         }
+        ],
+        "total": 1
+       },
+       "type": "text"
+      }
+     ],
+     "isError": false,
+     "structuredContent": "<as text>"
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"search_places\",\"arguments\":{\"query\":\"क़\"}}"
+ },
+ {
+  "replies": [
+   {
+    "id": 8,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": {
+        "places": [
+         {
+          "id": "beta",
+          "kind": "temple",
+          "name": {
+           "en": "Beta Mandir",
+           "hi": "बीटा मंदिर"
+          },
+          "region": "दक्षिण",
+          "tagline": "Ghaati ke upar"
+         }
+        ],
+        "total": 1
+       },
+       "type": "text"
+      }
+     ],
+     "isError": false,
+     "structuredContent": "<as text>"
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"search_places\",\"arguments\":{\"kind\":\"temple\",\"lang\":\"hl\"}}"
+ },
+ {
+  "replies": [
+   {
+    "id": 9,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": {
+        "places": [],
+        "total": 0
+       },
+       "type": "text"
+      }
+     ],
+     "isError": false,
+     "structuredContent": "<as text>"
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"search_places\",\"arguments\":{\"kind\":null,\"query\":\"zzz\"}}"
+ },
+ {
+  "replies": [
+   {
+    "id": 10,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": {
+        "altitudeMetres": 4200,
+        "customs": [
+         {
+          "id": "custom-1",
+          "name": {
+           "en": "Custom 1",
+           "hi": "रीति 1"
+          }
+         }
+        ],
+        "id": "alpha",
+        "kind": "lake",
+        "links": [
+         {
+          "altitudeMetres": "Mirror",
+          "name": "Guide",
+          "url": "https://example.org/a?b=1&c=<d>"
+         }
+        ],
+        "name": {
+         "en": "Alpha Tal",
+         "hi": "अल्फ़ा ताल"
+        },
+        "practice": [
+         "step 1",
+         "step 2",
+         "step 3",
+         "step 4",
+         "step 5",
+         "step 6",
+         "step 7",
+         "step 8",
+         "step 9",
+         "step 10",
+         "step 11",
+         "step 12",
+         "step 13",
+         "step 14",
+         "step 15",
+         "step 16",
+         "step 17",
+         "step 18",
+         "step 19",
+         "step 20",
+         "step 21",
+         "step 22",
+         "step 23",
+         "step 24",
+         "step 25",
+         "step 26",
+         "step 27",
+         "step 28",
+         "step 29",
+         "step 30",
+         "step 31",
+         "step 32",
+         "step 33",
+         "step 34",
+         "step 35",
+         "step 36",
+         "step 37",
+         "step 38",
+         "step 39",
+         "step 40",
+         "step 41",
+         "step 42",
+         "step 43",
+         "step 44",
+         "step 45",
+         "step 46",
+         "step 47",
+         "step 48",
+         "step 49",
+         "step 50",
+         "step 51",
+         "step 52",
+         "step 53",
+         "step 54",
+         "step 55",
+         "step 56",
+         "step 57",
+         "step 58",
+         "step 59",
+         "step 60"
+        ],
+        "region": "North valley",
+        "routes": [
+         {
+          "id": "loop",
+          "name": {
+           "en": "Loop",
+           "hi": "परिक्रमा"
+          }
+         }
+        ],
+        "story": [
+         {
+          "tag": "katha",
+          "tagLabel": "Legend",
+          "text": "A sage's bowl"
+         },
+         {
+          "tag": "itihas",
+          "tagLabel": "History",
+          "text": "Surveyed in 1840."
+         },
+         {
+          "tag": "rumour",
+          "text": "Unlabelled."
+         },
+         "a bare line"
+        ],
+        "tagline": "A still lake"
+       },
+       "type": "text"
+      }
+     ],
+     "isError": false,
+     "structuredContent": "<as text>"
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"get_place\",\"arguments\":{\"id\":\"alpha\"}}"
+ },
+ {
+  "replies": [
+   {
+    "id": 11,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": {
+        "altitudeMetres": 4200,
+        "customs": [
+         {
+          "id": "custom-1",
+          "name": {
+           "en": "Custom 1",
+           "hi": "रीति 1"
+          }
+         }
+        ],
+        "id": "alpha",
+        "kind": "lake",
+        "links": [
+         {
+          "altitudeMetres": "Mirror",
+          "name": "Guide",
+          "url": "https://example.org/a?b=1&c=<d>"
+         }
+        ],
+        "name": {
+         "en": "Alpha Tal",
+         "hi": "अल्फ़ा ताल"
+        },
+        "practice": [
+         "धीरे चलें"
+        ],
+        "region": "उत्तर घाटी",
+        "routes": [
+         {
+          "id": "loop",
+          "name": {
+           "en": "Loop",
+           "hi": "परिक्रमा"
+          }
+         }
+        ],
+        "story": [
+         {
+          "tag": "katha",
+          "tagLabel": "कथा",
+          "text": "ऋषि का पात्र"
+         },
+         {
+          "tag": "itihas",
+          "tagLabel": "इतिहास",
+          "text": "Surveyed in 1840."
+         },
+         {
+          "tag": "rumour",
+          "text": "Unlabelled."
+         },
+         "a bare line"
+        ],
+        "tagline": "शांत ताल"
+       },
+       "type": "text"
+      }
+     ],
+     "isError": false,
+     "structuredContent": "<as text>"
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"get_place\",\"arguments\":{\"id\":\"alpha\",\"lang\":\"hi\"}}"
+ },
+ {
+  "replies": [
+   {
+    "id": 12,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": {
+        "customs": [],
+        "etiquette": "long: 2001 units ending स…",
+        "id": "beta",
+        "kind": "temple",
+        "name": {
+         "en": "Beta Mandir",
+         "hi": "बीटा मंदिर"
+        },
+        "region": "दक्षिण",
+        "routes": [
+         {
+          "id": "loop",
+          "name": {
+           "en": "Loop",
+           "hi": "परिक्रमा"
+          }
+         }
+        ],
+        "season": "May to October",
+        "story": [
+         {
+          "tag": "shastra",
+          "tagLabel": "Shastra",
+          "text": "Named in an old text."
+         },
+         {
+          "tag": "lok",
+          "tagLabel": "Lok-manyata",
+          "text": "लोक कथा"
+         }
+        ],
+        "tagline": "Ghaati ke upar"
+       },
+       "type": "text"
+      }
+     ],
+     "isError": false,
+     "structuredContent": "<as text>"
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"get_place\",\"arguments\":{\"id\":\"beta\",\"lang\":\"hl\"}}"
+ },
+ {
+  "replies": [
+   {
+    "id": 13,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "No place with id 'nowhere'. Use search_places to find ids.",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"get_place\",\"arguments\":{\"id\":\"nowhere\"}}"
+ },
+ {
+  "replies": [
+   {
+    "id": 14,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": {
+        "routes": [
+         {
+          "id": "loop",
+          "intro": "Around the valley",
+          "name": {
+           "en": "Loop",
+           "hi": "परिक्रमा"
+          },
+          "stops": [
+           {
+            "id": "alpha",
+            "name": {
+             "en": "Alpha Tal",
+             "hi": "अल्फ़ा ताल"
+            }
+           },
+           {
+            "id": "ghost",
+            "name": null
+           },
+           {
+            "id": "beta",
+            "name": {
+             "en": "Beta Mandir",
+             "hi": "बीटा मंदिर"
+            }
+           }
+          ]
+         },
+         {
+          "id": "climb",
+          "name": {
+           "en": "Climb"
+          },
+          "stops": [
+           {
+            "id": "gamma",
+            "name": {
+             "en": "Gamma",
+             "hi": "क़"
+            }
+           }
+          ]
+         }
+        ]
+       },
+       "type": "text"
+      }
+     ],
+     "isError": false,
+     "structuredContent": "<as text>"
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"list_routes\"}"
+ },
+ {
+  "replies": [
+   {
+    "id": 15,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": {
+        "routes": [
+         {
+          "id": "loop",
+          "intro": "Ghaati ke chaaron or",
+          "name": {
+           "en": "Loop",
+           "hi": "परिक्रमा"
+          },
+          "stops": [
+           {
+            "id": "alpha",
+            "name": {
+             "en": "Alpha Tal",
+             "hi": "अल्फ़ा ताल"
+            }
+           },
+           {
+            "id": "ghost",
+            "name": null
+           },
+           {
+            "id": "beta",
+            "name": {
+             "en": "Beta Mandir",
+             "hi": "बीटा मंदिर"
+            }
+           }
+          ]
+         },
+         {
+          "id": "climb",
+          "name": {
+           "en": "Climb"
+          },
+          "stops": [
+           {
+            "id": "gamma",
+            "name": {
+             "en": "Gamma",
+             "hi": "क़"
+            }
+           }
+          ]
+         }
+        ]
+       },
+       "type": "text"
+      }
+     ],
+     "isError": false,
+     "structuredContent": "<as text>"
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"list_routes\",\"arguments\":{\"lang\":\"hl\"}}"
+ },
+ {
+  "replies": [
+   {
+    "id": 16,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": {
+        "customs": [
+         {
+          "belief": "Old ways",
+          "food": "Barley by the lake",
+          "group": "parv",
+          "id": "custom-1",
+          "name": {
+           "en": "Custom 1",
+           "hi": "रीति 1"
+          },
+          "place": "alpha",
+          "tag": "shastra",
+          "tagLabel": "Scripture"
+         },
+         {
+          "belief": "Old ways",
+          "group": "jeevan",
+          "id": "custom-2",
+          "months": [
+           2
+          ],
+          "name": {
+           "en": "Custom 2",
+           "hi": "रीति 2"
+          },
+          "tag": "katha",
+          "tagLabel": "Legend"
+         },
+         {
+          "belief": "Old ways",
+          "group": "parv",
+          "id": "custom-3",
+          "months": [
+           3
+          ],
+          "name": {
+           "en": "Custom 3",
+           "hi": "रीति 3"
+          },
+          "tag": "lok",
+          "tagLabel": "Local belief"
+         },
+         {
+          "belief": "Old ways",
+          "group": "jeevan",
+          "id": "custom-4",
+          "name": {
+           "en": "Custom 4",
+           "hi": "रीति 4"
+          },
+          "tag": "itihas",
+          "tagLabel": "History"
+         },
+         {
+          "belief": "Lamps by the lake",
+          "group": "parv",
+          "id": "custom-5",
+          "months": [
+           5
+          ],
+          "name": {
+           "en": "Custom 5",
+           "hi": "रीति 5"
+          },
+          "tag": "shastra",
+          "tagLabel": "Scripture"
+         },
+         {
+          "belief": "Old ways",
+          "group": "jeevan",
+          "id": "custom-6",
+          "months": [
+           6
+          ],
+          "name": {
+           "en": "Custom 6",
+           "hi": "रीति 6"
+          },
+          "tag": "katha",
+          "tagLabel": "Legend"
+         },
+         {
+          "belief": "Old ways",
+          "group": "parv",
+          "id": "custom-7",
+          "months": [],
+          "name": {
+           "en": "Custom 7",
+           "hi": "रीति 7"
+          },
+          "practice": [
+           "Share bread",
+           "Sing by the lake"
+          ],
+          "tag": "lok",
+          "tagLabel": "Local belief"
+         },
+         {
+          "belief": "Old ways",
+          "group": "jeevan",
+          "id": "custom-8",
+          "months": [
+           8
+          ],
+          "name": {
+           "en": "Custom 8",
+           "hi": "रीति 8"
+          },
+          "tag": "itihas",
+          "tagLabel": "History"
+         },
+         {
+          "belief": "Old ways",
+          "group": "parv",
+          "id": "custom-9",
+          "months": [
+           9
+          ],
+          "name": {
+           "en": "Custom 9",
+           "hi": "रीति 9"
+          },
+          "tag": "shastra",
+          "tagLabel": "Scripture"
+         },
+         {
+          "belief": "Old ways",
+          "group": "jeevan",
+          "id": "custom-10",
+          "name": {
+           "en": "Lake fair"
+          },
+          "tag": "katha",
+          "tagLabel": "Legend",
+          "when": "Autumn"
+         },
+         {
+          "belief": "Old ways",
+          "group": "parv",
+          "id": "custom-11",
+          "months": [
+           11
+          ],
+          "name": {
+           "en": "Custom 11",
+           "hi": "रीति 11"
+          },
+          "tag": "lok",
+          "tagLabel": "Local belief"
+         },
+         {
+          "belief": "Old ways",
+          "group": "jeevan",
+          "id": "custom-12",
+          "months": [
+           12
+          ],
+          "name": {
+           "en": "Custom 12",
+           "hi": "रीति 12"
+          },
+          "tag": "itihas",
+          "tagLabel": "History"
+         },
+         {
+          "belief": "Old ways",
+          "group": "parv",
+          "id": "custom-13",
+          "name": {
+           "en": "Custom 13",
+           "hi": "रीति 13"
+          },
+          "tag": "shastra",
+          "tagLabel": "Scripture"
+         },
+         {
+          "belief": "Old ways",
+          "group": "jeevan",
+          "id": "custom-14",
+          "months": [
+           2
+          ],
+          "name": {
+           "en": "Custom 14",
+           "hi": "रीति 14"
+          },
+          "tag": "katha",
+          "tagLabel": "Legend"
+         },
+         {
+          "belief": "Old ways",
+          "group": "parv",
+          "id": "custom-15",
+          "months": [
+           3
+          ],
+          "name": {
+           "en": "Custom 15",
+           "hi": "रीति 15"
+          },
+          "tag": "lok",
+          "tagLabel": "Local belief"
+         }
+        ],
+        "shown": 15,
+        "total": 17
+       },
+       "type": "text"
+      }
+     ],
+     "isError": false,
+     "structuredContent": "<as text>"
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"search_customs\"}"
+ },
+ {
+  "replies": [
+   {
+    "id": 17,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": {
+        "customs": [
+         {
+          "belief": "पुरानी रीति",
+          "food": "Barley by the lake",
+          "group": "parv",
+          "id": "custom-1",
+          "name": {
+           "en": "Custom 1",
+           "hi": "रीति 1"
+          },
+          "place": "alpha",
+          "tag": "shastra",
+          "tagLabel": "शास्त्र"
+         },
+         {
+          "belief": "पुरानी रीति",
+          "group": "jeevan",
+          "id": "custom-2",
+          "months": [
+           2
+          ],
+          "name": {
+           "en": "Custom 2",
+           "hi": "रीति 2"
+          },
+          "tag": "katha",
+          "tagLabel": "कथा"
+         },
+         {
+          "belief": "पुरानी रीति",
+          "group": "jeevan",
+          "id": "custom-4",
+          "name": {
+           "en": "Custom 4",
+           "hi": "रीति 4"
+          },
+          "tag": "itihas",
+          "tagLabel": "इतिहास"
+         },
+         {
+          "belief": "पुरानी रीति",
+          "group": "parv",
+          "id": "custom-7",
+          "months": [],
+          "name": {
+           "en": "Custom 7",
+           "hi": "रीति 7"
+          },
+          "practice": [
+           "Share bread",
+           "Sing by the lake"
+          ],
+          "tag": "lok",
+          "tagLabel": "लोक-मान्यता"
+         },
+         {
+          "belief": "पुरानी रीति",
+          "group": "jeevan",
+          "id": "custom-10",
+          "name": {
+           "en": "Lake fair"
+          },
+          "tag": "katha",
+          "tagLabel": "कथा",
+          "when": "Autumn"
+         },
+         {
+          "belief": "पुरानी रीति",
+          "group": "parv",
+          "id": "custom-13",
+          "name": {
+           "en": "Custom 13",
+           "hi": "रीति 13"
+          },
+          "tag": "shastra",
+          "tagLabel": "शास्त्र"
+         },
+         {
+          "belief": "पुरानी रीति",
+          "group": "jeevan",
+          "id": "custom-14",
+          "months": [
+           2
+          ],
+          "name": {
+           "en": "Custom 14",
+           "hi": "रीति 14"
+          },
+          "tag": "katha",
+          "tagLabel": "कथा"
+         },
+         {
+          "belief": "पुरानी रीति",
+          "group": "jeevan",
+          "id": "custom-16",
+          "name": {
+           "en": "Custom 16",
+           "hi": "रीति 16"
+          },
+          "tag": "itihas",
+          "tagLabel": "इतिहास"
+         }
+        ],
+        "shown": 8,
+        "total": 8
+       },
+       "type": "text"
+      }
+     ],
+     "isError": false,
+     "structuredContent": "<as text>"
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"search_customs\",\"arguments\":{\"month\":2,\"lang\":\"hi\"}}"
+ },
+ {
+  "replies": [
+   {
+    "id": 18,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": {
+        "customs": [
+         {
+          "belief": "Old ways",
+          "food": "Barley by the lake",
+          "group": "parv",
+          "id": "custom-1",
+          "name": {
+           "en": "Custom 1",
+           "hi": "रीति 1"
+          },
+          "place": "alpha",
+          "tag": "shastra",
+          "tagLabel": "Shastra"
+         },
+         {
+          "belief": "Old ways",
+          "group": "parv",
+          "id": "custom-3",
+          "months": [
+           3
+          ],
+          "name": {
+           "en": "Custom 3",
+           "hi": "रीति 3"
+          },
+          "tag": "lok",
+          "tagLabel": "Lok-manyata"
+         },
+         {
+          "belief": "Lamps by the lake",
+          "group": "parv",
+          "id": "custom-5",
+          "months": [
+           5
+          ],
+          "name": {
+           "en": "Custom 5",
+           "hi": "रीति 5"
+          },
+          "tag": "shastra",
+          "tagLabel": "Shastra"
+         },
+         {
+          "belief": "Old ways",
+          "group": "parv",
+          "id": "custom-7",
+          "months": [],
+          "name": {
+           "en": "Custom 7",
+           "hi": "रीति 7"
+          },
+          "practice": [
+           "Share bread",
+           "Sing by the lake"
+          ],
+          "tag": "lok",
+          "tagLabel": "Lok-manyata"
+         },
+         {
+          "belief": "Old ways",
+          "group": "parv",
+          "id": "custom-9",
+          "months": [
+           9
+          ],
+          "name": {
+           "en": "Custom 9",
+           "hi": "रीति 9"
+          },
+          "tag": "shastra",
+          "tagLabel": "Shastra"
+         },
+         {
+          "belief": "Old ways",
+          "group": "parv",
+          "id": "custom-11",
+          "months": [
+           11
+          ],
+          "name": {
+           "en": "Custom 11",
+           "hi": "रीति 11"
+          },
+          "tag": "lok",
+          "tagLabel": "Lok-manyata"
+         },
+         {
+          "belief": "Old ways",
+          "group": "parv",
+          "id": "custom-13",
+          "name": {
+           "en": "Custom 13",
+           "hi": "रीति 13"
+          },
+          "tag": "shastra",
+          "tagLabel": "Shastra"
+         },
+         {
+          "belief": "Old ways",
+          "group": "parv",
+          "id": "custom-15",
+          "months": [
+           3
+          ],
+          "name": {
+           "en": "Custom 15",
+           "hi": "रीति 15"
+          },
+          "tag": "lok",
+          "tagLabel": "Lok-manyata"
+         },
+         {
+          "belief": "Old ways",
+          "group": "parv",
+          "id": "custom-17",
+          "months": [
+           5
+          ],
+          "name": {
+           "en": "Custom 17",
+           "hi": "रीति 17"
+          },
+          "tag": "shastra",
+          "tagLabel": "Shastra"
+         }
+        ],
+        "shown": 9,
+        "total": 9
+       },
+       "type": "text"
+      }
+     ],
+     "isError": false,
+     "structuredContent": "<as text>"
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"search_customs\",\"arguments\":{\"group\":\"parv\",\"lang\":\"hl\"}}"
+ },
+ {
+  "replies": [
+   {
+    "id": 19,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": {
+        "customs": [
+         {
+          "belief": "Old ways",
+          "group": "jeevan",
+          "id": "custom-10",
+          "name": {
+           "en": "Lake fair"
+          },
+          "tag": "katha",
+          "tagLabel": "Legend",
+          "when": "Autumn"
+         },
+         {
+          "belief": "Lamps by the lake",
+          "group": "parv",
+          "id": "custom-5",
+          "months": [
+           5
+          ],
+          "name": {
+           "en": "Custom 5",
+           "hi": "रीति 5"
+          },
+          "tag": "shastra",
+          "tagLabel": "Scripture"
+         },
+         {
+          "belief": "Old ways",
+          "food": "Barley by the lake",
+          "group": "parv",
+          "id": "custom-1",
+          "name": {
+           "en": "Custom 1",
+           "hi": "रीति 1"
+          },
+          "place": "alpha",
+          "tag": "shastra",
+          "tagLabel": "Scripture"
+         },
+         {
+          "belief": "Old ways",
+          "group": "parv",
+          "id": "custom-7",
+          "months": [],
+          "name": {
+           "en": "Custom 7",
+           "hi": "रीति 7"
+          },
+          "practice": [
+           "Share bread",
+           "Sing by the lake"
+          ],
+          "tag": "lok",
+          "tagLabel": "Local belief"
+         }
+        ],
+        "shown": 4,
+        "total": 4
+       },
+       "type": "text"
+      }
+     ],
+     "isError": false,
+     "structuredContent": "<as text>"
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"search_customs\",\"arguments\":{\"query\":\"lake\"}}"
+ },
+ {
+  "replies": [
+   {
+    "id": 20,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": {
+        "deva": "श्लोक still",
+        "id": "still",
+        "meaning": "Meaning of still",
+        "mood": "silence",
+        "moods": [
+         "silence",
+         "brahma",
+         "night"
+        ],
+        "roman": "shloka still",
+        "source": "Source",
+        "url": "https://example.org/verse"
+       },
+       "type": "text"
+      }
+     ],
+     "isError": false,
+     "structuredContent": "<as text>"
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"get_verse\",\"arguments\":{\"mood\":\"silence\"}}"
+ },
+ {
+  "replies": [
+   {
+    "id": 21,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": {
+        "deva": "श्लोक still",
+        "id": "still",
+        "meaning": "still का अर्थ",
+        "mood": "silence",
+        "moods": [
+         "silence",
+         "brahma",
+         "night"
+        ],
+        "roman": "shloka still",
+        "source": "स्रोत",
+        "url": "https://example.org/verse"
+       },
+       "type": "text"
+      }
+     ],
+     "isError": false,
+     "structuredContent": "<as text>"
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"get_verse\",\"arguments\":{\"mood\":\"silence\",\"lang\":\"hi\"}}"
+ },
+ {
+  "replies": [
+   {
+    "id": 22,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": {
+        "deva": "श्लोक still",
+        "id": "still",
+        "meaning": "still ka arth",
+        "mood": "silence",
+        "moods": [
+         "silence",
+         "brahma",
+         "night"
+        ],
+        "roman": "shloka still",
+        "source": "Source",
+        "url": "https://example.org/verse"
+       },
+       "type": "text"
+      }
+     ],
+     "isError": false,
+     "structuredContent": "<as text>"
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"get_verse\",\"arguments\":{\"mood\":\"silence\",\"lang\":\"hl\"}}"
+ },
+ {
+  "replies": [
+   {
+    "id": "*",
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": {
+        "deva": "श्लोक peak",
+        "id": "peak",
+        "meaning": "Meaning of peak",
+        "mood": "mountain",
+        "moods": [
+         "mountain",
+         "dawn",
+         "day"
+        ],
+        "roman": "shloka peak",
+        "source": "Source",
+        "url": "https://example.org/verse"
+       },
+       "type": "text"
+      }
+     ],
+     "isError": false,
+     "structuredContent": "<as text>"
+    }
+   },
+   {
+    "id": "*",
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": {
+        "deva": "श्लोक ridge",
+        "id": "ridge",
+        "meaning": "Meaning of ridge",
+        "mood": "mountain",
+        "moods": [
+         "mountain",
+         "dusk"
+        ],
+        "roman": "shloka ridge",
+        "source": "Source",
+        "url": "https://example.org/verse"
+       },
+       "type": "text"
+      }
+     ],
+     "isError": false,
+     "structuredContent": "<as text>"
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"get_verse\",\"arguments\":{\"mood\":\"mountain\"}}"
+ },
+ {
+  "replies": [
+   {
+    "id": 63,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "No verse for the mood 'walk' yet. Leave mood out for any verse.",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"get_verse\",\"arguments\":{\"mood\":\"walk\"}}"
+ },
+ {
+  "replies": [
+   {
+    "id": 64,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": {
+        "fields": [
+         "deva",
+         "id",
+         "meaning",
+         "mood",
+         "moods",
+         "roman",
+         "source",
+         "url"
+        ],
+        "timeOfDay": true
+       },
+       "type": "text"
+      }
+     ],
+     "isError": false,
+     "structuredContent": "<as text>"
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"get_verse\"}"
+ },
+ {
+  "replies": [
+   {
+    "id": 65,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "Unknown argument 'hours'. Allowed: minutes, reason.",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"keep_awake\",\"arguments\":{\"hours\":1}}"
+ },
+ {
+  "replies": [
+   {
+    "id": 66,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "'minutes' must be from 1 to 1440.",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"keep_awake\",\"arguments\":{\"minutes\":0}}"
+ },
+ {
+  "replies": [
+   {
+    "id": 67,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "'minutes' must be from 1 to 1440.",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"keep_awake\",\"arguments\":{\"minutes\":1441}}"
+ },
+ {
+  "replies": [
+   {
+    "id": 68,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "'minutes' must be an integer.",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"keep_awake\",\"arguments\":{\"minutes\":1.5}}"
+ },
+ {
+  "replies": [
+   {
+    "id": 69,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "'minutes' must be an integer.",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"keep_awake\",\"arguments\":{\"minutes\":\"5\"}}"
+ },
+ {
+  "replies": [
+   {
+    "id": 70,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "'reason' must be at most 200 characters.",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"keep_awake\",\"arguments\":{\"reason\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…"
+ },
+ {
+  "replies": [
+   {
+    "id": 71,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "Missing required argument 'id'.",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"get_place\"}"
+ },
+ {
+  "replies": [
+   {
+    "id": 72,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "Missing required argument 'id'.",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"get_place\",\"arguments\":{\"id\":null}}"
+ },
+ {
+  "replies": [
+   {
+    "id": 73,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "'id' must be a string.",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"get_place\",\"arguments\":{\"id\":7}}"
+ },
+ {
+  "replies": [
+   {
+    "id": 74,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "'query' must be a string.",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"search_places\",\"arguments\":{\"query\":5}}"
+ },
+ {
+  "replies": [
+   {
+    "id": 75,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "'lang' must be one of: en, hi, hl.",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"search_places\",\"arguments\":{\"lang\":\"fr\"}}"
+ },
+ {
+  "replies": [
+   {
+    "id": 76,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "'kind' must be one of: dham, kedar, prayag, temple, peak, lake, village, math, cave, tapasthali, devta, glacier, shared.",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"search_places\",\"arguments\":{\"kind\":\"castle\"}}"
+ },
+ {
+  "replies": [
+   {
+    "id": 77,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "'limit' must be from 1 to 50.",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"search_places\",\"arguments\":{\"limit\":51}}"
+ },
+ {
+  "replies": [
+   {
+    "id": 78,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "Unknown argument 'an argument with a very long name that i'. Allowed: query, kind, limit, lang.",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"search_places\",\"arguments\":{\"an argument with a very long name that is clipped\":…"
+ },
+ {
+  "replies": [
+   {
+    "id": 79,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "Unknown argument 'extra'. Allowed: lang.",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"list_routes\",\"arguments\":{\"lang\":\"en\",\"extra\":true}}"
+ },
+ {
+  "replies": [
+   {
+    "id": 80,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "'month' must be from 1 to 12.",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"search_customs\",\"arguments\":{\"month\":13}}"
+ },
+ {
+  "replies": [],
+  "sent": "end of input"
+ }
+]

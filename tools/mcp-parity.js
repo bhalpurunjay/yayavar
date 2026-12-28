@@ -1,8 +1,9 @@
 // Checks that `Yayavar --mcp` answers like the C# server: runs the sessions in tests/mcp one request at
 // a time, with fixture themes beside a copy of each program.
-// node tools/mcp-parity.js <Yayavar program> [--reference=<C# Yayavar.exe>]
-// With --reference both servers run each session and their replies must match. Without it (the C#
-// server is Windows only) each session only has to complete.
+// node tools/mcp-parity.js <Yayavar program> [--reference=<C# Yayavar.exe>] [--update]
+// The replies must match the golden ones in tests/mcp/golden and, with --reference (the C# server is
+// Windows only), the C# server's. --update writes the golden replies instead. A session with
+// "golden": false reads content that changes, so it has none.
 'use strict';
 const assert = require('assert');
 const fs = require('fs');
@@ -12,6 +13,7 @@ const { spawn } = require('child_process');
 const themes = require('../tests/mcp/themes.js');
 
 const CASES = path.resolve(__dirname, '..', 'tests', 'mcp');
+const GOLDEN = path.join(CASES, 'golden');
 const SERVER_INFO = 'io.modelcontextprotocol/serverInfo';
 const SUBSCRIPTION = 'io.modelcontextprotocol/subscriptionId';
 const STATELESS_META = {
@@ -101,10 +103,10 @@ function request(step, stateless) {
   return { method, params };
 }
 
-function canonical(value) {
-  return JSON.stringify(value, (key, v) => (v && typeof v === 'object' && !Array.isArray(v)
+function canonical(value, indent) {
+  return JSON.stringify(value, (_, v) => (v && typeof v === 'object' && !Array.isArray(v)
     ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => (a < b ? -1 : 1)))
-    : v));
+    : v), indent);
 }
 
 // The fixture's long texts start with "long:"; only their length and end matter.
@@ -181,7 +183,8 @@ async function converse(program, session) {
       const times = step.times || 1;
       let replies = [];
       for (let i = 0; i < times; i += 1) {
-        const message = { jsonrpc: '2.0', id: step.id || (id += 1), ...request(step, session.stateless) };
+        if (!step.id) id += 1;
+        const message = { jsonrpc: '2.0', id: step.id || id, ...request(step, session.stateless) };
         server.send(message);
         for (let done = false; !done;) {
           const reply = await server.receive();
@@ -208,17 +211,26 @@ async function converse(program, session) {
   }
 }
 
-function matches(name, reference, actual) {
-  for (let i = 0; i < Math.max(reference.length, actual.length); i += 1) {
+function matches(name, source, expected, actual) {
+  for (let i = 0; i < Math.max(expected.length, actual.length); i += 1) {
     try {
-      assert.deepStrictEqual(actual[i], reference[i]);
+      assert.deepStrictEqual(actual[i], expected[i]);
     } catch (error) {
-      console.error(`FAIL ${name}: ${(actual[i] || reference[i]).sent}\n${error.message}`);
+      console.error(`FAIL ${name} (${source}): ${(actual[i] || expected[i]).sent}\n${error.message}`);
       return false;
     }
   }
-  console.log(`same ${name}`);
+  console.log(`same ${name} (${source})`);
   return true;
+}
+
+function matchesGolden(name, actual) {
+  const file = path.join(GOLDEN, `${name}.json`);
+  if (!fs.existsSync(file)) {
+    console.error(`FAIL ${name}: no golden replies; this program's are:\n${canonical(actual, 1)}`);
+    return false;
+  }
+  return matches(name, 'golden', JSON.parse(fs.readFileSync(file, 'utf8')), JSON.parse(canonical(actual)));
 }
 
 // The program reads web/themes beside itself, so a copy gets the fixture.
@@ -238,8 +250,9 @@ async function main() {
   const args = process.argv.slice(2);
   const program = args.find((arg) => !arg.startsWith('--'));
   const reference = args.find((arg) => arg.startsWith('--reference='))?.slice('--reference='.length);
+  const update = args.includes('--update');
   if (!program) {
-    console.error('usage: node tools/mcp-parity.js <Yayavar program> [--reference=<C# Yayavar.exe>]');
+    console.error('usage: node tools/mcp-parity.js <Yayavar program> [--reference=<C# Yayavar.exe>] [--update]');
     process.exit(2);
   }
 
@@ -259,8 +272,16 @@ async function main() {
         ? path.resolve(binary)
         : withTheme(path.join(temp, side, theme), binary, theme), session);
       const actual = await run(program, 'server');
-      if (!reference) console.log(`ran  ${name}`);
-      else if (!matches(name, await run(reference, 'reference'), actual)) failed = true;
+      if (session.golden === false) {
+        console.log(`ran  ${name}`);
+      } else if (update) {
+        fs.mkdirSync(GOLDEN, { recursive: true });
+        fs.writeFileSync(path.join(GOLDEN, file), `${canonical(actual, 1)}\n`);
+        console.log(`wrote ${name}`);
+      } else if (!matchesGolden(name, actual)) {
+        failed = true;
+      }
+      if (reference && !matches(name, 'C# server', await run(reference, 'reference'), actual)) failed = true;
     }
   } finally {
     fs.rmSync(temp, { recursive: true, force: true, maxRetries: 5 });

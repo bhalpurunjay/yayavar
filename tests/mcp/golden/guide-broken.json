@@ -1,0 +1,135 @@
+[
+ {
+  "replies": [
+   {
+    "id": 1,
+    "jsonrpc": "2.0",
+    "result": {
+     "capabilities": {
+      "tools": {}
+     },
+     "instructions": "Yayavar keeps this laptop awake on request and answers from its Himalaya guide (places, routes, customs, verses). keep_awake holds the system only, never the screen, and ends when it expires, on allow_sleep, or when this connection closes. Beliefs are tagged scripture, legend, local belief or history: keep the tag when you repeat them.",
+     "protocolVersion": "2025-11-25",
+     "serverInfo": {
+      "name": "yayavar",
+      "title": "Yayavar",
+      "version": "<version>"
+     }
+    }
+   }
+  ],
+  "sent": "initialize {\"protocolVersion\":\"2025-11-25\",\"capabilities\":{},\"clientInfo\":{\"name\":\"parity\",\"version\"…"
+ },
+ {
+  "replies": [
+   {
+    "id": 2,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "The places content is not installed (missing web/themes/broken/content/places.json).",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"search_places\"}"
+ },
+ {
+  "replies": [
+   {
+    "id": 3,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "The places content is not installed (missing web/themes/broken/content/places.json).",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"get_place\",\"arguments\":{\"id\":\"alpha\"}}"
+ },
+ {
+  "replies": [
+   {
+    "id": 4,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "Could not read routes.json (it may be incomplete or being edited).",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"list_routes\"}"
+ },
+ {
+  "replies": [
+   {
+    "id": 5,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "web/themes/broken/content/customs.json has no \"customs\" list.",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"search_customs\"}"
+ },
+ {
+  "replies": [
+   {
+    "id": 6,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "The verses file is empty.",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"get_verse\"}"
+ },
+ {
+  "replies": [
+   {
+    "id": 7,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "No verse for the mood 'day' yet. Leave mood out for any verse.",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   }
+  ],
+  "sent": "tools/call {\"name\":\"get_verse\",\"arguments\":{\"mood\":\"day\"}}"
+ },
+ {
+  "replies": [],
+  "sent": "end of input"
+ }
+]
