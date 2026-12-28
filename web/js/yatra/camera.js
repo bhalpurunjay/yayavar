@@ -69,6 +69,7 @@ export function createCamera(canvas, { surfaces = [], minDist = LIMITS.minDist, 
   let shift = [0, 0], shiftGoal = [0, 0];
   let frame = null;
   let spin = 0;
+  let walk = null;
 
   const size = () => [canvas.clientWidth || 1, canvas.clientHeight || 1];
   const ground = (x, z) => (terrain ? (terrain.heightAt(x, z) * EXAG) / 1000 : 0);
@@ -180,8 +181,10 @@ export function createCamera(canvas, { surfaces = [], minDist = LIMITS.minDist, 
       start: performance.now(),
       ms,
       onDone,
+      walking: true,
       at(t) {
         const s = sine(t) * 0.35 + ease(t) * 0.65;
+        walk = s;
         const [px, pz] = smoothPoint(s);
         const [sx, sz] = [points[0][0], points[0][1]];
         const blendIn = smoothstep(0, 0.18, s);
@@ -529,6 +532,9 @@ export function createCamera(canvas, { surfaces = [], minDist = LIMITS.minDist, 
     view,
     grab: onDown,
     get animating() { return !!anim; },
+    get spinning() { return spin !== 0 && !anim; },
+    /** Progress (0..1) along the polyline being followed, or null. */
+    get walk() { return anim?.walking ? walk : null; },
     get frame() { return frame; },
     setTerrain(t) {
       terrain = t;

@@ -27,5 +27,11 @@
   "kind.math": { "en": "Math · monastery", "hi": "मठ", "hl": "Math" },
   "kind.tapasthali": { "en": "Tapasthali · place of penance", "hi": "तपस्थली", "hl": "Tapasthali" },
   "kind.devta": { "en": "Village devta", "hi": "ग्राम देवता", "hl": "Gram devta" },
-  "kind.shared": { "en": "Shared sacred place", "hi": "साझा तीर्थ", "hl": "Saanjha teerth" }
+  "kind.shared": { "en": "Shared sacred place", "hi": "साझा तीर्थ", "hl": "Saanjha teerth" },
+  "darshan": { "en": "Darshan", "hi": "दर्शन करें", "hl": "Darshan karein" },
+  "kapat": { "en": "Kapat closed", "hi": "कपाट बंद", "hl": "Kapat band" },
+  "descent": { "en": "Watch the doli descend", "hi": "डोली उतरती देखें", "hl": "Doli ko utarte dekhein" },
+  "ascent": { "en": "Watch the doli climb back", "hi": "डोली लौटती देखें", "hl": "Doli ko lautte dekhein" },
+  "seatNow": { "en": "Kapat closed for winter · worship continues at the gaddi below", "hi": "कपाट बंद · पूजा नीचे शीतकालीन गद्दी पर", "hl": "Kapat band · pooja neeche sardiyon ki gaddi par" },
+  "seatOpen": { "en": "Kapat open · the doli has climbed back", "hi": "कपाट खुले · डोली धाम लौट आई", "hl": "Kapat khule · doli dhaam laut aayi" }
 }

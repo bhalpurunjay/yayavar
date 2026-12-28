@@ -2,6 +2,7 @@
 export { ground } from './yatra-ground.js';
 
 export const overviewGlyph = '⛰';
+export const darshanGlyph = '🪔';
 
 const svg = (tag, attrs) => {
   const node = document.createElementNS('http://www.w3.org/2000/svg', tag);

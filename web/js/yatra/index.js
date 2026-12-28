@@ -9,6 +9,8 @@ import { createCard, el } from './card.js';
 import { createPaths } from './paths.js';
 import { findPath } from './pathfind.js';
 import { translator } from './strings.js';
+import { journeyProfile, measure, pointAt } from './profile.js';
+import { createDoliNote, winterSeats } from './seats.js';
 
 const PLAY_DWELL = 8000;
 
@@ -61,7 +63,12 @@ export async function mount(root, ctx) {
   const canvas = el('canvas', { class: 'yt-canvas', tabindex: '0' });
   const labelLayer = el('div', { class: 'yt-labels' });
   const caption = el('p', { class: 'yt-caption' });
-  const attribution = el('a', { class: 'yt-attribution' });
+  const attribution = el('a', { class: 'yt-attribution', id: 'yt-attribution' });
+  // Phones keep the map credits behind an info button.
+  const creditsButton = el('button', {
+    type: 'button', class: 'yt-info', 'aria-expanded': 'false', 'aria-controls': 'yt-attribution',
+    onclick: () => creditsButton.setAttribute('aria-expanded', String(creditsButton.getAttribute('aria-expanded') !== 'true')),
+  }, 'i');
   const hint = el('p', { class: 'yt-hint', 'aria-hidden': 'true' });
   const needle = el('span', { class: 'yt-needle', 'aria-hidden': 'true' }, el('b', { text: 'उ' }));
   const northButton = el('button', { type: 'button', class: 'yt-compass', onclick: () => faceNorth() }, needle);
@@ -77,14 +84,15 @@ export async function mount(root, ctx) {
   // Probes resolve the shell's --bar and --dock (they may include safe-area insets).
   const barProbe = el('div', { class: 'yt-probe yt-probe-bar', 'aria-hidden': 'true' });
   const dockProbe = el('div', { class: 'yt-probe yt-probe-dock', 'aria-hidden': 'true' });
-  root.append(canvas, el('div', { class: 'yt-vignette', 'aria-hidden': 'true' }), labelLayer, caption, attribution, hint, controls,
+  root.append(canvas, el('div', { class: 'yt-vignette', 'aria-hidden': 'true' }), labelLayer, caption, creditsButton, attribution, hint, controls,
     barProbe, dockProbe, loading);
 
   const data = { places: [], routes: null, media: null, seasons: null, customs: [], terrain: null, art, climate: meta.climate };
   const byId = new Map();
   let terrain = null, rivers = [], views = null, ready = false, detailReady = false, destroyed = false;
-  let pending = null, active = false, selected = null, hovered = null;
+  let pending = null, active = false, selected = null, hovered = null, introDue = false;
   let journey = null, playTimer = 0, legsToken = 0;
+  let walking = null;
   let reveal = 1e9, revealAnim = null, pathLength = 0;
   let atmo = null, atmoAt = 0, bakedSun = null, bakeDirty = true;
   let raf = 0, lastTick = 0, lastRender = 0, lastInput = performance.now(), dirty = true, layoutDirty = true;
@@ -117,7 +125,7 @@ export async function mount(root, ctx) {
   const camera = createCamera(canvas, {
     surfaces: [labelLayer],
     minDist: lite ? 13 : LIMITS.minDist,
-    onUserInput: () => { lastInput = performance.now(); stopSpin(); pausePlay(); hint.classList.add('gone'); },
+    onUserInput: () => { lastInput = performance.now(); stopSpin(); interrupt(); hint.classList.add('gone'); },
     onPick: () => canvas.focus({ preventScroll: true }),
   });
 
@@ -128,7 +136,9 @@ export async function mount(root, ctx) {
     onGoto: (place) => openPlace(place),
     onFly: (place) => flyToPlace(place),
     onResize: () => { layoutDirty = true; },
+    onDoli: (shrine) => walkDoli(shrine),
   });
+  const doliNote = createDoliNote(root, { ctx, tr, onStop: () => endDoli() });
 
   const paths = createPaths(root, {
     ctx, tr,
@@ -138,7 +148,32 @@ export async function mount(root, ctx) {
     onToggle: () => { layoutDirty = true; },
     onStep: (d) => { pausePlay(); step(d); },
     onPlay: () => togglePlay(),
+    onPreview: (id) => previewRoute(id),
   });
+
+  // Phones: swipe the place sheet sideways to move along the journey.
+  let swipe = null;
+  card.element.addEventListener('pointerdown', (e) => {
+    swipe = e.pointerType !== 'mouse' && journey && !e.target.closest('a, button, .yt-tools') ? { x: e.clientX, y: e.clientY } : null;
+  });
+  card.element.addEventListener('pointerup', (e) => {
+    if (!swipe || !journey) return;
+    const dx = e.clientX - swipe.x, dy = e.clientY - swipe.y;
+    swipe = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 2) {
+      pausePlay();
+      step(dx < 0 ? 1 : -1);
+    }
+  });
+  card.element.addEventListener('pointercancel', () => { swipe = null; });
+
+  // Autoplay waits while the card is being read: hovered, scrolled, touched or focused.
+  card.element.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hold('hover', true); });
+  card.element.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hold('hover', false); });
+  for (const type of ['wheel', 'touchmove']) card.element.addEventListener(type, () => holdFor('scroll', 5000), { passive: true });
+  card.element.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') holdFor('touch', 8000); });
+  card.element.addEventListener('focusin', (e) => hold('focus', e.target.matches(':focus-visible')));
+  card.element.addEventListener('focusout', () => hold('focus', false));
 
   const labels = createLabels(labelLayer, {
     styles,
@@ -169,6 +204,11 @@ export async function mount(root, ctx) {
       .filter((r) => r && r.height && r.top < height / 3).map((r) => r.bottom));
     root.style.setProperty('--yt-top', `${Math.round(header)}px`);
     const dock = compact ? dockProbe.offsetHeight : 0;
+    // On phones the camera tools move into the open sheet, leaving the map clear.
+    const inSheet = compact && card.open;
+    if (inSheet !== (controls.parentElement === card.element)) (inSheet ? card.element : root).append(controls);
+    const walkingDoli = !doliNote.element.hidden;
+    root.classList.toggle('yt-walking', walkingDoli);
     // The phone sheet leaves this much room under the header, so the journey bar always fits there.
     const barSpace = compact && journey ? paths.bar.offsetHeight + 16 : 0;
     root.style.setProperty('--yt-bar-space', `${barSpace}px`);
@@ -179,13 +219,14 @@ export async function mount(root, ctx) {
       // A full sheet may still be growing: aim the controls at its final height so they rise with it.
       const full = card.element.dataset.sheet === 'full' && !card.element.classList.contains('dragging');
       const sheet = !card.open ? 0 : full ? height - Math.round(header) - barSpace : card.element.offsetHeight;
-      const raised = Math.max(dock, sheet);
-      root.style.setProperty('--yt-sheet', `${raised - dock}px`);
+      const note = walkingDoli ? dock + doliNote.element.offsetHeight + 16 : 0;
+      const raised = Math.max(dock, sheet, note);
+      root.style.setProperty('--yt-sheet', `${Math.max(dock, sheet) - dock}px`);
       bottom = raised + barSpace;
     } else {
       left = panel.classList.contains('collapsed') ? 0 : panel.offsetLeft + panel.offsetWidth;
       right = card.open ? width - card.element.offsetLeft : 0;
-      bottom = journey ? 92 : 0;
+      bottom = journey ? paths.bar.offsetHeight + 26 : doliNote.element.hidden ? 0 : doliNote.element.offsetHeight + 30;
       root.style.setProperty('--yt-sheet', '0px');
     }
     root.classList.toggle('yt-sheet-full', compact && card.open && card.element.dataset.sheet === 'full');
@@ -202,8 +243,8 @@ export async function mount(root, ctx) {
     obstacles = [
       { left: 0, top: 0, right: width, bottom: header - 8 },
       dock ? { left: 0, top: height - dock, right: width, bottom: height } : null,
-      box(panel), card.open ? box(card.element) : null, box(controls), rectOf(caption),
-      journey ? rectOf(paths.bar) : null,
+      box(panel), card.open ? box(card.element) : null, inSheet ? null : box(controls), rectOf(caption),
+      journey ? rectOf(paths.bar) : null, rectOf(doliNote.element), compact ? rectOf(creditsButton) : null,
     ].filter(Boolean);
     labelKey = '';
     dirty = true;
@@ -227,6 +268,65 @@ export async function mount(root, ctx) {
   const worldOf = (place) => terrain.proj.world(place.lat, place.lon);
   const groundY = (x, z) => (terrain.heightAt(x, z) * EXAG) / 1000;
 
+  /** The theme may author how a place is framed (e.g. looking toward its summit). */
+  function framedView(place) {
+    const f = meta.framing?.[place.id];
+    if (!f) return null;
+    const [x, z] = f.aim ? terrain.proj.world(...f.aim) : worldOf(place);
+    let yaw = (f.yaw || 0) * DEG;
+    if (f.toward) {
+      const [tx, tz] = terrain.proj.world(...f.toward);
+      yaw = Math.atan2(tx - x, -(tz - z));
+    }
+    return { x, z, yaw, pitch: f.pitch * DEG, dist: f.dist * (portrait() ? 1.3 : 1), framed: true };
+  }
+
+  /* ---------- close-up patches ---------- */
+
+  let wantedPatch = null, patchCheck = 0;
+
+  async function wantPatch(x, z, id) {
+    if (!detailReady) return;
+    const patch = terrain.patchFor(x, z, id);
+    if (!patch || patch.id === wantedPatch) return;
+    wantedPatch = patch.id;
+    if (patch.id === terrain.closeUp?.id) return;
+    try {
+      const data = await terrain.loadPatch(patch);
+      if (abort.signal.aborted || wantedPatch !== data.id) return;
+      terrain.setCloseUp(data);
+      engine.setPatch(data);
+      reseat();
+    } catch (error) {
+      console.warn('close-up unavailable', error);
+      wantedPatch = null;
+    }
+  }
+
+  const wantPatchFor = (place) => wantPatch(...worldOf(place), place.id);
+
+  /** Free roaming: load the close-up under the camera once it comes near a featured site. */
+  function roamPatch(now) {
+    if (now - patchCheck < 700 || selected || camera.view.dist > 40) return;
+    patchCheck = now;
+    const c = terrain.closeUp;
+    const { x, z } = camera.view;
+    if (c && x > c.x0 + 2 && z > c.z0 + 2 && x < c.x0 + c.width - 2 && z < c.z0 + c.depth - 2) return;
+    wantPatch(x, z);
+  }
+
+  /** Labels, lamps, paths and rivers follow the finer ground. */
+  function reseat() {
+    labels.reseat(terrain);
+    updateMarkers();
+    engine.setRivers(effects.river === false ? [] : rivers);
+    if (journey?.legs.length) showLegs(journey.legs.map(liftLeg));
+    showThreads();
+    placeSeats();
+    labelKey = '';
+    dirty = true;
+  }
+
   /** A summit the theme marks as a landmark, near enough to frame behind a place (e.g. a peak behind a lake). */
   function landmarkYaw(place, x, z) {
     let best = null, near = 70;
@@ -240,6 +340,8 @@ export async function mount(root, ctx) {
   }
 
   function placeViewParams(place) {
+    const framed = framedView(place);
+    if (framed) return framed;
     const [x, z] = worldOf(place);
     let [dist, pitch] = styles.style(place).view;
     if (!terrain.hasDetail(x, z)) dist = Math.max(dist, 38);
@@ -276,7 +378,8 @@ export async function mount(root, ctx) {
   function flyToPlace(place, { instant } = {}) {
     if (!ready) return;
     stopSpin();
-    pausePlay();
+    interrupt();
+    wantPatchFor(place);
     camera.flyTo(placeViewParams(place), { instant: instant || ctx.reducedMotion(), onDone: () => startSpin() });
     dirty = true;
   }
@@ -306,7 +409,7 @@ export async function mount(root, ctx) {
     if (!terrain) return;
     const stops = new Set(journey?.stops.map((p) => p.id));
     const color = journey ? hexColor(journey.route.color) : null;
-    engine.setMarkers(data.places.map((p) => {
+    engine.setSprites('lamps', data.places.map((p) => {
       const [x, z] = worldOf(p);
       const rank = styles.rank(p);
       const inRoute = stops.has(p.id);
@@ -321,6 +424,118 @@ export async function mount(root, ctx) {
       };
     }));
     dirty = true;
+  }
+
+  /* ---------- winter: veiled shrines, warm threads and resting palanquins ---------- */
+
+  let seats = [], threadLines = [], noteTimer = 0, seatMonth = 0;
+  const seatLines = new Map();
+
+  /** The walking line between a shrine and its winter seat (kept for reuse). */
+  function seatLine(seat) {
+    const key = `${seat.shrine}|${detailReady}`;
+    if (!seatLines.has(key)) seatLines.set(key, legLine(worldOf(seat.from), worldOf(seat.to), ''));
+    return seatLines.get(key);
+  }
+
+  function showThreads(lines = threadLines) {
+    if (!lines.length) { engine.setThreads(null); return; }
+    engine.setThreads({ lines: ribbons(lines.map(liftLeg)).lines, color: [1, 0.66, 0.3], soft: true });
+    dirty = true;
+  }
+
+  function placeSeats() {
+    const closed = seats.filter((s) => s.closed);
+    engine.setSprites('veils', closed.map((s, i) => {
+      const [x, z] = worldOf(s.from);
+      return { pos: [x, groundY(x, z) + 0.35, z], phase: 0, color: [i * 0.37 % 1, i * 0.61 % 1, 0], size: 2.6 };
+    }));
+    const resting = [...new Map(closed.filter((s) => s.to).map((s) => [s.to.id, s.to])).values()];
+    engine.setSprites('dolis', resting.map((p, i) => {
+      const [x, z] = worldOf(p);
+      return { pos: [x, groundY(x, z) + 0.1, z], phase: i * 1.7, color: [1, 1, 1], size: 22 };
+    }));
+    dirty = true;
+  }
+
+  async function setupSeats() {
+    seatMonth = ctx.now().getMonth() + 1;
+    seats = winterSeats(data.seasons, byId, seatMonth);
+    labels.setClosed(seats.filter((s) => s.closed).map((s) => s.shrine), tr('kapat'));
+    placeSeats();
+    threadLines = [];
+    for (const seat of seats.filter((s) => s.closed && s.to)) {
+      await new Promise((r) => setTimeout(r, 0));
+      if (abort.signal.aborted) return;
+      threadLines.push(seatLine(seat));
+    }
+    showThreads();
+  }
+
+  /** Walk the palanquin down to the winter seat, or in the open season back up to the shrine. */
+  function walkDoli(shrine) {
+    if (!ready) return;
+    if (!seats.length) seats = winterSeats(data.seasons, byId, ctx.now().getMonth() + 1);
+    const seat = seats.find((s) => s.shrine === shrine && s.to);
+    if (!seat) return;
+    if (journey) exitJourney({ keepView: true });
+    closeCard();
+    const [from, to] = seat.closed ? [seat.from, seat.to] : [seat.to, seat.from];
+    const down = seatLine(seat);
+    const line = seat.closed ? down.line : [...down.line].reverse();
+    if (!seat.closed) showThreads([down]);
+    doliNote.show(seat);
+    clearTimeout(noteTimer);
+    wantPatchFor(seat.from);
+    const [ax, az] = worldOf(from), [bx, bz] = worldOf(to);
+    const run = { line, acc: measure(line), doli: true, from: [ax, az] };
+    walking = run;
+    const end = placeViewParams(to);
+    end.dist = Math.max(end.dist, 16);
+    const arrived = () => {
+      if (walking !== run) return;
+      walking = null;
+      // Stay where the palanquin came to rest and open that place's card.
+      selected = to;
+      labels.setSelected(to.id);
+      card.show(to);
+      wantPatchFor(to);
+      updateMarkers();
+      layoutDirty = true;
+      noteTimer = setTimeout(() => doliNote.hide(), 8000);
+      showThreads();
+      startSpin();
+    };
+    const start = { x: ax, z: az, dist: 15, pitch: 30 * DEG, yaw: Math.atan2(bx - ax, -(bz - az)) };
+    if (ctx.reducedMotion()) {
+      camera.flyTo(end, { instant: true, onDone: arrived });
+    } else {
+      const length = run.acc[run.acc.length - 1];
+      camera.flyTo(start, {
+        duration: 2400,
+        onDone: () => { if (walking === run) camera.followPath(line, end, { duration: clamp(length * 320, 6000, 14000), onDone: arrived }); },
+      });
+    }
+    layoutDirty = true;
+    dirty = true;
+  }
+
+  function endDoli() {
+    clearTimeout(noteTimer);
+    if (walking?.doli) {
+      walking = null;
+      camera.stop();
+      showThreads();
+    }
+    if (!doliNote.element.hidden) layoutDirty = true;
+    doliNote.hide();
+    dirty = true;
+  }
+
+  /** Anything that takes over the camera stops autoplay and the palanquin walk. */
+  function interrupt() {
+    pausePlay();
+    if (walking?.doli) endDoli();
   }
 
   const hexColor = (hex) => {
@@ -353,8 +568,11 @@ export async function mount(root, ctx) {
     if (!route) return;
     const stops = route.stops.map((id) => byId.get(id)).filter(Boolean);
     if (!stops.length) return;
-    pausePlay();
+    interrupt();
     stopSpin();
+    previewToken++;
+    previewing = null;
+    walking = null;
     journey = { route, stops, index: -1, playing: false, legs: [] };
     root.classList.add('yt-journeying');
     root.style.setProperty('--route', route.color || '#f6c15b');
@@ -375,6 +593,7 @@ export async function mount(root, ctx) {
     if (!journey) return;
     pausePlay();
     legsToken++;
+    walking = null;
     journey = null;
     root.classList.remove('yt-journeying');
     engine.setPath(null);
@@ -414,9 +633,9 @@ export async function mount(root, ctx) {
     dirty = true;
   }
 
-  function legPoints(a, b, index, total) {
+  function legLine(a, b, routeId) {
     const d = Math.hypot(b[0] - a[0], b[1] - a[1]);
-    const arc = d > 130 || skyRoutes.has(journey.route.id);
+    const arc = d > 130 || skyRoutes.has(routeId);
     let line = arc ? null : findPath(terrain, rivers, a, b);
     if (!line) {
       line = [];
@@ -436,6 +655,12 @@ export async function mount(root, ctx) {
         dense[i] = [(dense[i - 1][0] + 2 * dense[i][0] + dense[i + 1][0]) / 4, (dense[i - 1][1] + 2 * dense[i][1] + dense[i + 1][1]) / 4];
       }
     }
+    return { line: dense, arc, a, b, length: d };
+  }
+
+  /** Lays a leg on the ground (or arcs it through the sky). */
+  function liftLeg(leg) {
+    const { line: dense, arc, a, b, length: d } = leg;
     const rise = arc ? clamp(d * 0.16, 6, 60) : 0;
     const ya = groundY(a[0], a[1]), yb = groundY(b[0], b[1]);
     const grounds = dense.map(([x, z]) => groundY(x, z));
@@ -448,33 +673,83 @@ export async function mount(root, ctx) {
       const soft = near.reduce((s, g) => s + g, 0) / near.length;
       return [x, clamp(soft + 0.07, ground + 0.06, ground + 0.3), z];
     });
-    return { points, line: dense, arc, index, total };
+    return { ...leg, points };
+  }
+
+  /** One ribbon per leg, with distance and leg index for the flowing light. */
+  function ribbons(legs) {
+    let dist = 0;
+    const lines = legs.map((leg, index) => {
+      const out = [];
+      leg.points.forEach(([x, y, z], i) => {
+        if (i) dist += Math.hypot(x - leg.points[i - 1][0], z - leg.points[i - 1][2]);
+        out.push(x, y, z, 0, dist, index);
+      });
+      return new Float32Array(out);
+    });
+    return { lines, length: dist };
+  }
+
+  function showLegs(legs) {
+    journey.legs = legs;
+    const { lines, length } = ribbons(legs);
+    pathLength = length;
+    engine.setPath({ lines, color: hexColor(journey.route.color) });
+    dirty = true;
+  }
+
+  const legCache = new Map();
+  /** Walking lines for a route, found once (with yields so frames stay smooth). */
+  async function routeLines(route, stops, stale) {
+    const key = `${route.id}|${detailReady}`;
+    if (legCache.has(key)) return legCache.get(key);
+    const spots = stops.map(worldOf);
+    const lines = [];
+    for (let i = 0; i < spots.length - 1; i++) {
+      await new Promise((r) => setTimeout(r, 0));
+      if (stale()) return null;
+      lines.push(legLine(spots[i], spots[i + 1], route.id));
+    }
+    legCache.set(key, lines);
+    return lines;
   }
 
   async function buildLegs() {
     const mine = ++legsToken;
-    const stops = journey.stops.map(worldOf);
-    const legs = [];
-    for (let i = 0; i < stops.length - 1; i++) {
-      await new Promise((r) => setTimeout(r, 0));
-      if (mine !== legsToken || !journey) return;
-      legs.push(legPoints(stops[i], stops[i + 1], i, stops.length - 1));
-    }
-    journey.legs = legs;
-    let dist = 0;
-    const lines = legs.map((leg) => {
-      const out = [];
-      leg.points.forEach(([x, y, z], i) => {
-        if (i) dist += Math.hypot(x - leg.points[i - 1][0], z - leg.points[i - 1][2]);
-        out.push(x, y, z, 0, dist, leg.index);
-      });
-      return new Float32Array(out);
-    });
+    const lines = await routeLines(journey.route, journey.stops, () => mine !== legsToken || !journey);
+    if (!lines || mine !== legsToken || !journey) return;
+    const legs = lines.map(liftLeg);
     const wasNew = !pathLength || journey.revealFor !== journey.route.id;
-    pathLength = dist;
+    showLegs(legs);
     journey.revealFor = journey.route.id;
-    engine.setPath({ lines, color: hexColor(journey.route.color) });
     if (wasNew && !ctx.reducedMotion()) revealAnim = { start: performance.now(), ms: 2600 };
+    else reveal = 1e9;
+    journey.profile = journeyProfile(legs, journey.stops, terrain.heightAt);
+    paths.setProfile(journey.profile);
+    layoutDirty = true;
+    dirty = true;
+  }
+
+  /* ---------- a ghost of a route while it is pointed at in the list ---------- */
+
+  let previewToken = 0, previewing = null;
+  async function previewRoute(id) {
+    const mine = ++previewToken;
+    if (!ready || journey) return;
+    if (!id) {
+      if (previewing) { engine.setPath(null); revealAnim = null; previewing = null; dirty = true; }
+      return;
+    }
+    const route = data.routes?.find((r) => r.id === id);
+    const stops = route?.stops.map((s) => byId.get(s)).filter(Boolean);
+    if (!stops?.length) return;
+    const lines = await routeLines(route, stops, () => mine !== previewToken || !!journey);
+    if (!lines || mine !== previewToken || journey) return;
+    const shape = ribbons(lines.map(liftLeg));
+    pathLength = shape.length;
+    engine.setPath({ lines: shape.lines, color: hexColor(route.color), ghost: true });
+    previewing = id;
+    if (!ctx.reducedMotion()) revealAnim = { start: performance.now(), ms: 1500 };
     else reveal = 1e9;
     dirty = true;
   }
@@ -482,6 +757,7 @@ export async function mount(root, ctx) {
   function stopView(i) {
     const place = journey.stops[i];
     const params = placeViewParams(place);
+    if (params.framed) return params;
     const leg = i > 0 ? journey.legs[i - 1] : journey.legs[0];
     if (leg && !leg.arc) {
       const near = i > 0 ? leg.line[Math.max(0, leg.line.length - 18)] : leg.line[Math.min(leg.line.length - 1, 18)];
@@ -500,6 +776,9 @@ export async function mount(root, ctx) {
     i = clamp(i, -1, journey.stops.length - 1);
     journey.index = i;
     clearTimeout(playTimer);
+    dwelling = false;
+    paths.dwell(null);
+    walking = null;
     stopSpin();
     paths.update(journey);
     if (i < 0) {
@@ -515,17 +794,21 @@ export async function mount(root, ctx) {
     selected = place;
     labels.setSelected(place.id);
     card.show(place, journeyInfo(place));
+    wantPatchFor(place);
     layoutDirty = true;
     updateMarkers();
     const view = stopView(i);
     const arrived = () => {
       if (!journey) return;
+      walking = null;
       startSpin();
       if (journey.playing) schedule();
     };
-    const leg = journey.legs[Math.min(from, i)];
+    const k = Math.min(from, i);
+    const leg = journey.legs[k];
     if (!direct && leg && !leg.arc && Math.abs(i - from) === 1 && from >= 0 && !ctx.reducedMotion()) {
       const line = i > from ? leg.line : [...leg.line].reverse();
+      walking = { leg, k, reverse: i < from, acc: measure(leg.line) };
       camera.followPath(line, view, { onDone: arrived });
     } else {
       camera.flyTo(view, { instant: ctx.reducedMotion(), onDone: arrived });
@@ -538,17 +821,58 @@ export async function mount(root, ctx) {
     goStop(journey.index + d);
   }
 
+  /* ---------- autoplay: dwell at each stop, held while the card is read ---------- */
+
+  let dwelling = false, dwellLeft = PLAY_DWELL, dwellFrom = 0;
+  const holds = new Map();
+
   function schedule() {
+    dwellLeft = PLAY_DWELL;
+    dwelling = true;
+    runDwell();
+  }
+
+  function runDwell() {
     clearTimeout(playTimer);
+    if (!journey?.playing) return;
+    const held = holds.size > 0 && card.open;
+    paths.dwell({ ms: PLAY_DWELL, elapsed: PLAY_DWELL - dwellLeft, held });
+    if (held) return;
+    dwellFrom = performance.now();
     playTimer = setTimeout(() => {
+      dwelling = false;
       if (!journey?.playing) return;
       if (journey.index >= journey.stops.length - 1) {
         journey.playing = false;
+        paths.dwell(null);
         paths.update(journey);
         return;
       }
       goStop(journey.index + 1);
-    }, PLAY_DWELL);
+    }, dwellLeft);
+  }
+
+  function hold(reason, on) {
+    const was = holds.size > 0;
+    if (on) {
+      if (!holds.has(reason)) holds.set(reason, 0);
+    } else {
+      clearTimeout(holds.get(reason));
+      holds.delete(reason);
+    }
+    if (was === holds.size > 0 || !dwelling || !journey?.playing) return;
+    if (!was) {
+      clearTimeout(playTimer);
+      // Leave a little time to move on after letting go.
+      dwellLeft = Math.max(2500, dwellLeft - (performance.now() - dwellFrom));
+    }
+    runDwell();
+  }
+
+  function holdFor(reason, ms) {
+    hold(reason, true);
+    clearTimeout(holds.get(reason));
+    holds.set(reason, setTimeout(() => hold(reason, false), ms));
   }
 
   function togglePlay() {
@@ -559,6 +883,8 @@ export async function mount(root, ctx) {
       else goStop(journey.index + 1);
     } else {
       clearTimeout(playTimer);
+      dwelling = false;
+      paths.dwell(null);
       paths.update(journey);
     }
   }
@@ -567,6 +893,8 @@ export async function mount(root, ctx) {
     if (!journey?.playing) return;
     journey.playing = false;
     clearTimeout(playTimer);
+    dwelling = false;
+    paths.dwell(null);
     paths.update(journey);
   }
 
@@ -575,7 +903,7 @@ export async function mount(root, ctx) {
   function overview() {
     if (!views) return;
     stopSpin();
-    pausePlay();
+    interrupt();
     camera.flyTo(presetView(views.overview), { instant: ctx.reducedMotion() });
     dirty = true;
   }
@@ -583,13 +911,13 @@ export async function mount(root, ctx) {
   // Any camera shortcut replaces a journey flight (and its arrival step), so playback pauses.
   function zoom(factor) {
     stopSpin();
-    pausePlay();
+    interrupt();
     camera.zoomBy(factor);
   }
 
   function faceNorth() {
     stopSpin();
-    pausePlay();
+    interrupt();
     camera.flyTo({ yaw: 0 }, { duration: 900, instant: ctx.reducedMotion() });
   }
 
@@ -608,7 +936,7 @@ export async function mount(root, ctx) {
     } else if (key === ' ' && journey && (!onControl || onControl.closest('.yt-journey, .yt-stoplist'))) {
       togglePlay();
     } else if (key.startsWith('Arrow')) {
-      pausePlay();
+      interrupt();
       const dx = key === 'ArrowLeft' ? -1 : key === 'ArrowRight' ? 1 : 0;
       const dy = key === 'ArrowUp' ? -1 : key === 'ArrowDown' ? 1 : 0;
       if (event.shiftKey) camera.nudge({ panX: -dx * 90, panY: -dy * 90 });
@@ -618,7 +946,8 @@ export async function mount(root, ctx) {
     else if (key === 'Home' || key === '0') overview();
     else if (key === 'n' || key === 'N') faceNorth();
     else if (key === 'Escape' && !document.body.classList.contains('mauna')) {
-      if (card.open) closeCard();
+      if (!doliNote.element.hidden) endDoli();
+      else if (card.open) closeCard();
       else if (journey) exitJourney();
       else handled = false;
     } else handled = false;
@@ -638,6 +967,8 @@ export async function mount(root, ctx) {
       bakeDirty = true;
     }
     updateCaption();
+    // The winter seats change with the month.
+    if (seats.length && ctx.now().getMonth() + 1 !== seatMonth) setupSeats();
     dirty = true;
   }
 
@@ -660,14 +991,32 @@ export async function mount(root, ctx) {
     caption.replaceChildren(el('b', { text: `${glyph} ${tr(band)}` }), rest ? ` · ${rest}` : '');
   }
 
-  function markerBeam() {
+  /** The soft jyoti around the selected (or pointed-at) place. */
+  function markerHalo() {
     const p = selected || (hovered && byId.get(hovered));
     if (!p || !terrain) return null;
     const [x, z] = worldOf(p);
     const c = journey ? hexColor(journey.route.color) : lampColor(p);
-    const night = atmo?.night ?? 0;
-    const k = selected ? 0.45 + night * 0.5 : 0.3;
-    return new Float32Array([x, groundY(x, z), z, 0.3, c[0] * k, c[1] * k, c[2] * k, 1]);
+    // Gentler by day, so it glows around a summit without washing it out.
+    const k = (selected ? 1 : 0.6) * (0.4 + 0.6 * (atmo?.night ?? 0));
+    return new Float32Array([x, groundY(x, z) + 0.1, z, 0.3, c[0] * k, c[1] * k, c[2] * k, selected ? 66 : 40]);
+  }
+
+  /** The traveller's lamp while the camera walks a leg. */
+  function walkerLamp() {
+    if (!walking || walking.doli || !journey || camera.walk == null) return null;
+    const u = walking.reverse ? 1 - camera.walk : camera.walk;
+    const [x, z] = pointAt(walking.leg.line, walking.acc, u);
+    const marks = journey.profile?.marks;
+    if (marks) paths.walkTo(marks[walking.k].d + (marks[walking.k + 1].d - marks[walking.k].d) * u);
+    return new Float32Array([x, groundY(x, z) + 0.14, z, 0.6, 1.0, 0.7, 0.32, 26]);
+  }
+
+  /** The palanquin on its way: it waits at the start while the camera flies there. */
+  function walkerDoli() {
+    if (!walking?.doli) return null;
+    const [x, z] = camera.walk == null ? walking.from : pointAt(walking.line, walking.acc, camera.walk);
+    return new Float32Array([x, groundY(x, z) + 0.1, z, 0.4, 1, 1, 1, 42]);
   }
 
   function snowTarget(frame) {
@@ -680,6 +1029,20 @@ export async function mount(root, ctx) {
     return winter && alt > (atmo?.snowline ?? 3000) - 450 ? 0.5 * smoothstep(70, 35, frame.viewDist) : 0;
   }
 
+  function playIntro() {
+    introDue = false;
+    if (selected || journey) return;
+    if (ctx.reducedMotion()) {
+      camera.flyTo(presetView(views.home), { instant: true });
+      return;
+    }
+    camera.flyTo(presetView(views.overview), { instant: true });
+    lastInput = performance.now() - 2000;
+    setTimeout(() => {
+      if (!selected && !journey && performance.now() - lastInput > 1200) camera.flyTo(presetView(views.home), { duration: 6500 });
+    }, 900);
+  }
+
   function tick(now) {
     raf = requestAnimationFrame(tick);
     const dt = clamp((now - lastTick) / 1000, 0.001, 0.1);
@@ -688,7 +1051,9 @@ export async function mount(root, ctx) {
     if (now - atmoAt > 15000 || !atmo) refreshAtmosphere(now);
     if (layoutDirty) layout();
     if (!canvas.width || !ready) return;
+    if (introDue) playIntro();
     if (bakeDirty && engine.baking === 0) rebake();
+    if (detailReady) roamPatch(now);
     const aspect = canvas.width / canvas.height;
     const { frame, moving } = camera.update(now, dt, aspect);
     if (revealAnim) {
@@ -701,7 +1066,7 @@ export async function mount(root, ctx) {
     const still = ctx.reducedMotion();
     const idle = now - lastInput;
     if (idle > 90000) stopSpin();
-    const interval = busy ? 0 : still ? Infinity : idle < 45000 ? 31 : 64;
+    const interval = busy ? 0 : still ? Infinity : idle < 45000 || camera.spinning ? 31 : 64;
     if (!dirty && !busy && now - lastRender < interval) return;
 
     if (baking) engine.stepBake(detailReady ? 6 : 12);
@@ -712,7 +1077,9 @@ export async function mount(root, ctx) {
       time: still ? 120 : (now / 1000) % 7200,
       reveal,
       stage: journey ? journey.index : -1,
-      beam: markerBeam(),
+      beam: markerHalo(),
+      walker: walkerLamp(),
+      doli: walkerDoli(),
       snow,
       snowCenter: frame.target,
     });
@@ -824,15 +1191,8 @@ export async function mount(root, ctx) {
       refreshAtmosphere(performance.now());
       layout();
       camera.snapShift();
-      if (!applyPending() && !ctx.reducedMotion()) {
-        setTimeout(() => {
-          if (!selected && !journey && performance.now() - lastInput > 1200) {
-            camera.flyTo(presetView(views.home), { duration: 6500 });
-          }
-        }, 900);
-      } else if (ctx.reducedMotion() && !selected && !journey) {
-        camera.flyTo(presetView(views.home), { instant: true });
-      }
+      // The opening flight waits for the first visible frame (the view may be warmed up while hidden).
+      introDue = !applyPending();
       lastInput = performance.now() - 2000;
 
       await terrain.loadDetail((p) => { if (p < 1) loadingBar.style.width = `${92 + p * 8}%`; });
@@ -849,12 +1209,19 @@ export async function mount(root, ctx) {
       labels.setStops(journey?.stops.map((p) => p.id));
       updateMarkers();
       if (journey) buildLegs();
+      setupSeats();
       rebake();
       if (selected && !camera.animating) {
         const view = journey ? stopView(journey.index) : placeViewParams(selected);
         camera.flyTo(view, { duration: 900, instant: ctx.reducedMotion(), onDone: startSpin });
       }
+      if (selected) wantPatchFor(selected);
       dirty = true;
+      // Warmed up while hidden: finish the light maps now, so the first visit opens at once.
+      while (!active && !destroyed && !engine.lost && engine.baking) {
+        engine.stepBake(8);
+        await pause();
+      }
     } catch (error) {
       if (abort.signal.aborted) return;
       console.error(error);
@@ -864,6 +1231,8 @@ export async function mount(root, ctx) {
 
   function setLang() {
     labels.setLang(ctx.lang());
+    labels.setClosed(seats.filter((s) => s.closed).map((s) => s.shrine), tr('kapat'));
+    doliNote.refresh();
     paths.setLang();
     card.refresh();
     if (journey) paths.setJourney(journey);
@@ -875,7 +1244,7 @@ export async function mount(root, ctx) {
   function applyStaticText() {
     canvas.setAttribute('aria-label', tr(touchQuery.matches ? 'helpTouch' : 'help'));
     hint.textContent = tr(touchQuery.matches ? 'helpTouch' : 'help');
-    for (const [button, key] of [[northButton, 'north'], [zoomIn, 'zoomIn'], [zoomOut, 'zoomOut'], [home, 'overview']]) {
+    for (const [button, key] of [[northButton, 'north'], [zoomIn, 'zoomIn'], [zoomOut, 'zoomOut'], [home, 'overview'], [creditsButton, 'credits']]) {
       button.title = tr(key);
       button.setAttribute('aria-label', tr(key));
     }
@@ -885,12 +1254,13 @@ export async function mount(root, ctx) {
   labels.setLang(ctx.lang());
   applyStaticText();
   document.fonts?.ready.then(() => { labels.remeasure(); labelKey = ''; dirty = true; });
-  setTimeout(() => hint.classList.add('gone'), 12000);
   load();
+  let hintTimer = 0;
 
   return {
     show(params = {}) {
       active = true;
+      hintTimer ||= setTimeout(() => hint.classList.add('gone'), 12000);
       if (params.place || params.route) pending = { place: params.place, route: params.route };
       resize();
       start();
