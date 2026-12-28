@@ -14,7 +14,7 @@ export function createBackdrop({ ctx, art, A, onView }) {
   const terrain = createTerrain(ctx);
   const sky = h('canvas', { class: 'aaj-sky', 'aria-hidden': 'true' });
   const dots = DOTS.map((dot) => h('i', { vars: { '--x': `${dot.x}%`, '--y': `${dot.y}%`, '--d': `${dot.d}s`, '--s': `${dot.s}px` } }));
-  const twinkle = h('div', { class: 'aaj-twinkle', 'aria-hidden': 'true' }, dots);
+  const twinkle = h('div', { class: 'aaj-twinkle', 'aria-hidden': 'true', hidden: true }, dots);
   const land = h('canvas', { class: 'aaj-land', 'aria-hidden': 'true' });
   const mist = h('div', { class: 'aaj-mist', 'aria-hidden': 'true', hidden: !(ctx.theme?.effects?.mist > 0) });
   const snowCanvas = h('canvas', { class: 'aaj-snow', 'aria-hidden': 'true', hidden: true });
@@ -37,6 +37,12 @@ export function createBackdrop({ ctx, art, A, onView }) {
   }
 
   const reveal = () => (sweep.start ? Math.min(1, (performance.now() - sweep.start) / SWEEP) : 1);
+
+  /** Fades the twinkling dots with the night, and takes them out by day so nothing animates unseen. */
+  function setStars(hero, amount) {
+    hero.style.setProperty('--stars', amount.toFixed(2));
+    twinkle.hidden = amount < 0.005;
+  }
 
   /** Paints the ground if the light has moved enough since the last time. */
   function draw() {
@@ -87,7 +93,7 @@ export function createBackdrop({ ctx, art, A, onView }) {
         paintKey = key;
         art.paintSky(sky, width, height, band);
       }
-      hero.style.setProperty('--stars', band === 'night' || band === 'brahma' ? 1 : band === 'dawn' || band === 'dusk' ? 0.35 : 0);
+      setStars(hero, band === 'night' || band === 'brahma' ? 1 : band === 'dawn' || band === 'dusk' ? 0.35 : 0);
       hero.style.setProperty('--day', band === 'day' ? 1 : band === 'dawn' || band === 'dusk' ? 0.5 : 0);
       return;
     }
@@ -115,8 +121,7 @@ export function createBackdrop({ ctx, art, A, onView }) {
       scene = { frame: { y0: horizon * scale, k: k * scale, from, to }, light: { sun: positions.sun, moon: positions.moon, moonLit, month } };
       draw();
     }
-    const starry = clamp((-4 - positions.sun.alt) / 8, 0, 1);
-    hero.style.setProperty('--stars', starry.toFixed(2));
+    setStars(hero, clamp((-4 - positions.sun.alt) / 8, 0, 1));
     hero.style.setProperty('--day', clamp((positions.sun.alt + 4) / 14, 0, 1).toFixed(2));
     dots.forEach((node, i) => {
       const x = (DOTS[i].x / 100) * width;

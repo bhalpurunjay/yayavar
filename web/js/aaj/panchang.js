@@ -174,7 +174,7 @@ export function computeDay(A, civil, site) {
     purnimanta,
     vikram,
     shaka: vikram - 135,
-    ritu: Math.floor(lunar.amanta / 2),
+    ritu: Math.floor(purnimanta / 2), // the season follows the month shown
     solar: solarMonth(A, civil, observer),
     observer,
   };
