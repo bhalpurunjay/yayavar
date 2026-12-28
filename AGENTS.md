@@ -79,5 +79,6 @@ Use `ctx.now()` instead of `new Date()`, and handle missing content gracefully.
 
 ## Git
 
-Work on `himalaya-v1`. Small, focused [Conventional Commits](https://www.conventionalcommits.org/). Never commit
-build output or secrets.
+Branch from `main` and merge through a pull request; don't push to `main` directly. Delete the branch once it's
+merged. Small, focused [Conventional Commits](https://www.conventionalcommits.org/). Never commit build output or
+secrets.
