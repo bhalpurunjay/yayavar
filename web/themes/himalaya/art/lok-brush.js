@@ -111,10 +111,14 @@ export function jagged(random, controls, depth, roughness) {
 
 export const polyline = (points) => points.map(([x, y], i) => `${i ? 'L' : 'M'}${f(x)} ${f(y)}`).join('');
 
-/** A snow range: lit body, shadow faces turned away from the sun, and gullies below the peaks. */
+/** A snow range: lit body, shadow faces turned away from the sun, and gullies below the peaks. Its
+ * ends slope away beyond the frame, so a picture shown wider than its frame has no cliff at the sides. */
 export function snowRange(random, controls, { base = 900, fill, shade, sunX = 600 }) {
   const { points, marks } = jagged(random, controls, 4, 0.2);
-  const g = group({}, path(`${polyline(points)}L${controls.at(-1)[0]} ${base}L${controls[0][0]} ${base}Z`, { fill }));
+  const [[x0, y0], [x1, y1]] = [controls[0], controls.at(-1)];
+  const body = `M${x0 - 600} ${y0 + 80}L${x0 - 90} ${y0 + 40}L${polyline(points).slice(1)}`
+    + `L${x1 + 90} ${y1 + 40}L${x1 + 600} ${y1 + 80}L${x1 + 600} ${Math.max(base, y1 + 80)}L${x0 - 600} ${Math.max(base, y0 + 80)}Z`;
+  const g = group({}, path(body, { fill }));
   for (let i = 1; i < controls.length - 1; i++) {
     const [x, y] = controls[i];
     if (!(y < controls[i - 1][1] && y < controls[i + 1][1])) continue;
