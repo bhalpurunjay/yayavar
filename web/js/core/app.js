@@ -294,7 +294,7 @@ async function openAbout() {
     el('ul', {}, ...(state.web ? ['about.screen1', 'about.screen2'] : ['about.awake1', 'about.awake2', 'about.awake3'])
       .map((k) => el('li', { textContent: ui(k) }))),
     el('div', { className: 'row' }, screenToggle, onlineToggle),
-    el('p', { textContent: ui('about.respect'), style: 'margin-top:14px' }),
+    el('p', { textContent: ui('about.respect'), className: 'respect' }),
     media?.photos?.length ? el('h3', { textContent: ui('about.photos') }) : null,
     media?.photos?.length ? el('ul', {}, ...media.photos.map(creditItem)) : null,
     media?.art?.length ? el('h3', { textContent: ui('about.art') }) : null,
