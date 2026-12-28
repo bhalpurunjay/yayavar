@@ -1,11 +1,12 @@
 // Live model weather for the theme's places from Open-Meteo (CC BY 4.0): one batched request, cached
-// for half an hour, only while online, with animated glyphs and honest labels.
-import { h, s, hash, rng } from '../lok/dom.js';
-import { weatherKind } from './strings.js';
+// for half an hour, only while online. Shown as a station board, highest first, with a snow gauge.
+import { h, s } from '../lok/dom.js';
+import { weatherKind, devaLang } from './strings.js';
 import { metres } from './shrines.js';
 
 const TTL = 30 * 60e3;
 const CACHE = 'aaj.weather';
+const DEEP = 250; // cm of lying snow that fills the gauge
 
 /* ---------- glyphs ---------- */
 
@@ -42,11 +43,11 @@ export function weatherGlyph(kind, isDay) {
 
 /* ---------- data ---------- */
 
-async function request(shrines) {
-  const join = (key) => shrines.map((p) => p[key]).join(',');
+async function request(places) {
+  const join = (key) => places.map((p) => p[key]).join(',');
   const url = 'https://api.open-meteo.com/v1/forecast'
     + `?latitude=${join('lat')}&longitude=${join('lon')}`
-    + (shrines.every((p) => Number.isFinite(p.alt)) ? `&elevation=${join('alt')}` : '')
+    + (places.every((p) => Number.isFinite(p.alt)) ? `&elevation=${join('alt')}` : '')
     + '&current=temperature_2m,apparent_temperature,weather_code,snowfall,is_day&hourly=snow_depth&timezone=Asia%2FKolkata&forecast_days=1';
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 12000);
@@ -56,13 +57,13 @@ async function request(shrines) {
     const body = await response.json();
     const list = Array.isArray(body) ? body : [body];
     const entries = {};
-    shrines.forEach((shrine, i) => {
+    places.forEach((place, i) => {
       const data = list[i];
       const current = data?.current;
       if (!current || typeof current.temperature_2m !== 'number') return;
       const hour = String(current.time).slice(0, 13);
       const at = data.hourly?.time?.findIndex((time) => time.startsWith(hour)) ?? -1;
-      entries[shrine.id] = {
+      entries[place.id] = {
         time: current.time,
         temp: current.temperature_2m,
         feels: current.apparent_temperature,
@@ -82,10 +83,12 @@ async function request(shrines) {
 
 /* ---------- section ---------- */
 
-export function createWeather({ ctx, shrines, onPick, onUpdate, formatTime, UI }) {
+export function createWeather({ ctx, shrines, onPick, onShowSky, onUpdate, formatTime, UI }) {
   const t = (v) => ctx.t(v);
   // Readings are only reused for the same places.
   const sig = shrines.map((p) => `${p.id}@${p.lat},${p.lon},${p.alt}`).join(';');
+  const ordered = [...shrines].sort((a, b) => (b.alt ?? -1) - (a.alt ?? -1));
+  const highest = Math.max(1, ...ordered.map((p) => p.alt || 0));
   let cache = ctx.prefs.get(CACHE, null);
   let selected = null;
   let timer = 0;
@@ -95,66 +98,55 @@ export function createWeather({ ctx, shrines, onPick, onUpdate, formatTime, UI }
 
   const title = h('h2', { class: 'aaj-h2' });
   const lead = h('p', { class: 'aaj-lead' });
-  const grid = h('div', { class: 'aaj-wx-grid' });
+  const columns = h('div', { class: 'aaj-wx-cols', 'aria-hidden': 'true' });
+  const list = h('ul', { class: 'aaj-wx-list' });
   const status = h('p', { class: 'aaj-wx-status', 'aria-live': 'polite' });
   const refreshButton = h('button', { type: 'button', class: 'chip aaj-wx-refresh', on: { click: () => refresh(true) } });
   const credit = h('a', { href: 'https://open-meteo.com/' });
   const note = h('p', { class: 'aaj-fine' });
   const element = h('section', { class: 'aaj-section aaj-weather', 'aria-labelledby': 'aaj-wx-title' },
-    h('header', { class: 'aaj-section-head' }, h('div', {}, title, lead), refreshButton),
-    grid, h('div', { class: 'aaj-wx-foot' }, status, credit), note);
+    h('header', { class: 'aaj-section-head' }, h('div', {}, title, lead, status), refreshButton),
+    h('div', { class: 'aaj-wx-board' }, columns, list),
+    h('div', { class: 'aaj-wx-foot' }, credit), note);
   title.id = 'aaj-wx-title';
 
   const age = () => (cache ? ctx.now().getTime() - cache.at : Infinity);
   const fresh = () => cache?.sig === sig && age() >= 0 && age() < TTL;
+  const tone = (temp) => (temp <= -10 ? 'bitter' : temp <= 0 ? 'freezing' : temp <= 10 ? 'cold' : temp <= 20 ? 'mild' : 'warm');
 
-  function temperatureTone(temp) {
-    if (temp <= -10) return 'bitter';
-    if (temp <= 0) return 'freezing';
-    if (temp <= 10) return 'cold';
-    if (temp <= 20) return 'mild';
-    return 'warm';
+  /** Lying snow as a gauge, and fresh snowfall only when it is measurable. */
+  function gauge(entry) {
+    if (!entry || entry.depth == null) return h('span', { class: 'aaj-wx-snow' });
+    const cm = Math.round(entry.depth * 100);
+    const lying = entry.depth >= 0.005 ? t(UI.snowDepth).replace('{v}', `${cm} cm`) : t(UI.noSnow);
+    const falling = entry.snowfall >= 0.05 ? t(UI.freshSnow).replace('{v}', `${entry.snowfall.toFixed(1)} cm`).replace('{m}', entry.minutes || 15) : '';
+    return h('span', { class: `aaj-wx-snow${cm > 0 ? '' : ' none'}` },
+      h('span', { class: 'aaj-wx-gauge', 'aria-hidden': 'true' }, h('i', { vars: { '--depth': `${Math.min(100, (cm / DEEP) * 100)}%` } })),
+      h('span', {}, lying),
+      falling ? h('span', { class: 'aaj-wx-fresh' }, falling) : null);
   }
 
-  /** Snow lying on the ground, and what has fallen in the last quarter hour. */
-  function snowText(entry) {
-    const lines = [];
-    if (entry.depth != null) {
-      lines.push(entry.depth >= 0.005 ? t(UI.snowDepth).replace('{v}', `${Math.round(entry.depth * 100)} cm`) : t(UI.noSnow));
-    }
-    if (entry.snowfall > 0) lines.push(t(UI.freshSnow).replace('{v}', `${entry.snowfall.toFixed(1)} cm`).replace('{m}', entry.minutes || 15));
-    return lines.map((line) => h('span', {}, line));
-  }
-
-  function snowFlakes(seed) {
-    const random = rng(hash(seed));
-    return h('span', { class: 'aaj-wx-flakes', 'aria-hidden': 'true' }, Array.from({ length: 16 }, () => h('i', {
-      vars: { '--x': `${(random() * 100).toFixed(1)}%`, '--d': `-${(random() * 7).toFixed(2)}s`, '--t': `${(4 + random() * 4).toFixed(2)}s`, '--s': `${(1.4 + random() * 2.4).toFixed(1)}px` },
-    })));
-  }
-
-  function card(shrine) {
-    const entry = cache?.entries?.[shrine.id];
+  function row(place) {
+    const entry = cache?.entries?.[place.id];
     const lang = ctx.lang();
-    const [primary, secondary] = lang === 'hi' ? [shrine.name.hi, shrine.name.en] : [shrine.name.en, shrine.name.hi];
-    const altitude = metres(shrine.alt);
+    const [primary, secondary] = lang === 'hi' ? [place.name.hi, place.name.en] : [place.name.en, place.name.hi];
     const [kind, label] = entry ? weatherKind(entry.code) : [null, null];
     const round = (v) => `${Math.round(v) || 0}°`;
-    return h('button', {
-      type: 'button',
-      class: `aaj-wx ${entry ? `tone-${temperatureTone(entry.temp)}` : 'is-empty'}`,
-      'aria-pressed': String(selected === shrine.id),
-      'data-id': shrine.id,
-      on: { click: () => onPick(shrine.id) },
-    },
-    kind === 'snow' ? snowFlakes(shrine.id) : null,
-    h('span', { class: 'aaj-wx-top' },
-      entry ? weatherGlyph(kind, entry.isDay) : weatherGlyph('cloudy', true),
-      h('span', { class: 'aaj-wx-temp' }, entry ? round(entry.temp) : '—')),
-    h('span', { class: 'aaj-wx-name' }, primary, h('small', {}, secondary)),
-    entry ? h('span', { class: 'aaj-wx-cond' }, `${t(label)} · ${t(UI.feels).replace('{t}', round(entry.feels))}`) : null,
-    h('span', { class: 'aaj-wx-meta' }, h('span', {}, altitude), entry ? snowText(entry) : null),
-    );
+    const chosen = selected === place.id;
+    return h('li', { class: `aaj-wx-item${chosen ? ' chosen' : ''}`, 'data-id': place.id },
+      h('button', {
+        type: 'button', class: `aaj-wx ${entry ? `tone-${tone(entry.temp)}` : 'is-empty'}`, 'aria-pressed': String(chosen), 'data-id': place.id,
+        on: { click: () => onPick(place.id) },
+      },
+      h('span', { class: 'aaj-wx-alt' }, h('span', {}, metres(place.alt)),
+        h('i', { 'aria-hidden': 'true', vars: { '--h': `${((place.alt || 0) / highest) * 100}%` } })),
+      h('span', { class: 'aaj-wx-name' }, primary, secondary && secondary !== primary ? h('small', { lang: devaLang(secondary) }, secondary) : null),
+      h('span', { class: 'aaj-wx-sky' }, entry ? weatherGlyph(kind, entry.isDay) : weatherGlyph('cloudy', true),
+        h('span', {}, entry ? t(label) : '—')),
+      gauge(entry),
+      h('span', { class: 'aaj-wx-temp' }, h('b', {}, entry ? round(entry.temp) : '—'),
+        entry ? h('small', {}, t(UI.feels).replace('{t}', round(entry.feels))) : null)),
+      chosen ? h('button', { type: 'button', class: 'aaj-wx-up', on: { click: () => onShowSky() } }, `↑ ${t(UI.seeSky)}`) : null);
   }
 
   function statusText() {
@@ -169,6 +161,13 @@ export function createWeather({ ctx, shrines, onPick, onUpdate, formatTime, UI }
     return t(UI.updated).replace('{t}', modelTime).replace('{f}', fetched);
   }
 
+  function renderRows() {
+    const focused = list.contains(document.activeElement) ? document.activeElement.closest('li')?.dataset.id : null;
+    const onUp = document.activeElement?.classList.contains('aaj-wx-up');
+    list.replaceChildren(...ordered.map(row));
+    if (focused) list.querySelector(`li[data-id="${focused}"] ${onUp ? '.aaj-wx-up' : '.aaj-wx'}`)?.focus({ preventScroll: true });
+  }
+
   function render() {
     title.textContent = t(UI.weatherTitle);
     lead.textContent = t(UI.weatherLead);
@@ -176,9 +175,8 @@ export function createWeather({ ctx, shrines, onPick, onUpdate, formatTime, UI }
     refreshButton.disabled = busy || !ctx.online();
     credit.textContent = `${t(UI.attribution)} (CC BY 4.0) ↗`;
     note.textContent = t(UI.estimates);
-    const focused = grid.contains(document.activeElement) ? document.activeElement.dataset.id : null;
-    grid.replaceChildren(...shrines.map(card));
-    if (focused) grid.querySelector(`[data-id="${focused}"]`)?.focus({ preventScroll: true });
+    columns.replaceChildren(...[UI.colAltitude, UI.colPlace, UI.colSky, UI.colSnow, UI.colTemp].map((label) => h('span', {}, t(label))));
+    renderRows();
     status.textContent = statusText();
   }
 
@@ -216,8 +214,9 @@ export function createWeather({ ctx, shrines, onPick, onUpdate, formatTime, UI }
     render,
     entry: (id) => cache?.entries?.[id] || null,
     select(id) {
+      if (selected === id) return;
       selected = id;
-      for (const node of grid.children) node.setAttribute('aria-pressed', String(node.dataset.id === id));
+      if (list.children.length) renderRows();
     },
     start() {
       running = true;

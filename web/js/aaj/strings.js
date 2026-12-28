@@ -16,8 +16,10 @@ export const PURNIMA = L('Purnima', 'पूर्णिमा', 'Poornima');
 export const AMAVASYA = L('Amavasya', 'अमावस्या', 'Amavas');
 export const tithiName = (n) => (n === 15 ? PURNIMA : n === 30 ? AMAVASYA : TITHI[(n - 1) % 15]);
 
+/** The lang attribute for a name that may be in Devanagari, so spacing and fonts treat it right. */
+export const devaLang = (text) => (/[\u0900-\u097F]/.test(text || '') ? 'hi' : null);
+
 export const PAKSHA = [L('Shukla Paksha', 'शुक्ल पक्ष', 'Shukla Paksh'), L('Krishna Paksha', 'कृष्ण पक्ष', 'Krishna Paksh')];
-export const PAKSHA_HINT = [L('waxing moon', 'बढ़ता चाँद', 'badhta chaand'), L('waning moon', 'घटता चाँद', 'ghatta chaand')];
 
 export const NAKSHATRA = zip(
   ['Ashwini', 'Bharani', 'Krittika', 'Rohini', 'Mrigashira', 'Ardra', 'Punarvasu', 'Pushya', 'Ashlesha', 'Magha',
@@ -68,18 +70,31 @@ export const RITU = zip(
 
 export const UI = {
   today: L('Today', 'आज का दिन', 'Aaj ka din'),
-  panchang: L('Panchang', 'पंचांग', 'Panchang'),
   fiveLimbs: L('The five limbs of the day', 'दिन के पाँच अंग', 'Din ke paanch ang'),
+  otherLimbs: L('Nakshatra, yoga and karana', 'नक्षत्र, योग और करण', 'Nakshatra, yog aur karan'),
+  lunarMonth: L('Lunar month', 'चांद्र मास', 'Chandra maas'),
+  udaya: L('The day’s tithi, at sunrise: {x}', 'उदया तिथि (सूर्योदय पर): {x}', 'Udaya tithi (sooryoday par): {x}'),
+  ridgeSun: L('Sun over the skyline', 'क्षितिज के ऊपर धूप', 'Skyline ke upar dhoop'),
+  ridgeShort: L('skyline', 'क्षितिज', 'skyline'),
+  brahmaShort: L('brahma', 'ब्रह्म', 'brahma'),
+  viewFrom: L('The view from {p}, looking south', '{p} से दक्षिण की ओर का दृश्य', '{p} se dakshin ki taraf ka nazaara'),
+  east: L('East', 'पूर्व', 'Poorab'),
+  west: L('West', 'पश्चिम', 'Pashchim'),
+  scrubHint: L('drag to move the light', 'रोशनी बदलने के लिए उँगली खिसकाएँ', 'roshni badalne ke liye khiskaao'),
+  wintersAt: L('winters at {p}', 'सर्दियों में: {p}', 'sardiyon mein: {p}'),
+  colAltitude: L('Altitude', 'ऊँचाई', 'Oonchai'),
+  colPlace: L('Place', 'स्थान', 'Jagah'),
+  colSky: L('Sky', 'आसमान', 'Aasmaan'),
+  colSnow: L('Snow', 'बर्फ़', 'Barf'),
+  colTemp: L('Now', 'अभी', 'Abhi'),
+  seeSky: L('See its sky above', 'ऊपर इसका आकाश देखें', 'Upar iska aasmaan dekho'),
   tithi: L('Tithi', 'तिथि', 'Tithi'),
-  vara: L('Vara', 'वार', 'Vaar'),
   nakshatra: L('Nakshatra', 'नक्षत्र', 'Nakshatra'),
   yoga: L('Yoga', 'योग', 'Yog'),
   karana: L('Karana', 'करण', 'Karan'),
   till: L('till {t}', '{t} तक', '{t} tak'),
   then: L('then {x}', 'फिर {x}', 'phir {x}'),
-  allDay: L('all day', 'पूरे दिन', 'poore din'),
   tomorrow: L('tomorrow', 'कल', 'kal'),
-  month: L('Month', 'मास', 'Maas'),
   purnimanta: L('Purnimanta', 'पूर्णिमांत', 'Purnimanta'),
   vikram: L('Vikram Samvat', 'विक्रम संवत्', 'Vikram Samvat'),
   shaka: L('Shaka', 'शक', 'Shaka'),
@@ -103,6 +118,7 @@ export const UI = {
   illumination: L('{p}% lit', '{p}% प्रकाशित', '{p}% roshan'),
   nowLabel: L('now', 'अभी', 'abhi'),
   beforeSunrise: L('By panchang reckoning, it is still {v} until sunrise.', 'पंचांग के अनुसार सूर्योदय तक अभी {v} ही है।', 'Panchang ke hisaab se sooryoday tak abhi {v} hi hai.'),
+  beforeSunriseShort: L('Still {v} until sunrise', 'सूर्योदय तक अभी {v}', 'Sooryoday tak abhi {v}'),
   dayCycle: L('Sun and moon through the day', 'दिन भर सूर्य और चंद्र', 'Din bhar sooraj aur chaand'),
   sun: L('Sun', 'सूर्य', 'Sooraj'),
   moon: L('Moon', 'चंद्र', 'Chaand'),
@@ -110,7 +126,6 @@ export const UI = {
   amavasyaShort: L('Amavasya', 'अमावस्या', 'Amavas'),
   reflect: L('The tithi and the season', 'तिथि और ऋतु', 'Tithi aur ritu'),
   todayTithi: L('Today’s tithi · at sunrise', 'उदया तिथि · सूर्योदय के समय', 'Udaya tithi · sooryoday ke samay'),
-  atSunrise: L('at sunrise: {x}', 'सूर्योदय पर {x}', 'sooryoday par {x}'),
   nowTithi: L('Tithi now', 'अभी की तिथि', 'Abhi ki tithi'),
   thisMonth: L('This month', 'इस महीने', 'Is mahine'),
   verse: L('A verse for this hour', 'इस पहर का श्लोक', 'Is pehar ka shlok'),
@@ -120,7 +135,7 @@ export const UI = {
   summerLead: L('Dates change every year; check official sources before you go.', 'तिथियाँ हर साल बदलती हैं; चलने से पहले आधिकारिक सूचना देखें।', 'Tareekhein har saal badalti hain; chalne se pehle official soochna dekho.'),
   openInYatra: L('See on the yatra map', 'यात्रा-मानचित्र पर देखें', 'Yatra map par dekho'),
   weatherTitle: L('Weather', 'मौसम', 'Mausam'),
-  weatherLead: L('Tap a place to read its sky in the panchang above.', 'कोई स्थान चुनें, ऊपर का पंचांग उसी आकाश के अनुसार होगा।', 'Kisi jagah par tap karo, upar ka panchang usi aasmaan ke hisaab se hoga.'),
+  weatherLead: L('Highest first. Tap a place and the sky and panchang above follow it.', 'सबसे ऊँचे स्थान पहले। किसी को चुनें, ऊपर का आकाश और पंचांग उसी के अनुसार होंगे।', 'Sabse ooncha pehle. Kisi ko chuno, upar ka aasmaan aur panchang usi ke hisaab se hoga.'),
   feels: L('feels {t}', 'महसूस {t}', 'mehsoos {t}'),
   snowDepth: L('snow on ground {v}', 'ज़मीन पर बर्फ़ {v}', 'zameen par barf {v}'),
   noSnow: L('no snow lying', 'ज़मीन पर बर्फ़ नहीं', 'zameen par barf nahi'),
@@ -144,9 +159,8 @@ export const UI = {
     'Dates, registration and advisories change every season. Please rely on official sources.',
     'तिथियाँ, पंजीकरण और सूचनाएँ हर साल बदलती हैं। आधिकारिक सूचना पर ही भरोसा करें।',
     'Tareekhein, registration aur advisory har season badalti hain. Official soochna par hi bharosa karo.'),
-  computing: L('Reading the sky…', 'आकाश पढ़ रहे हैं…', 'Aasmaan padh rahe hain…'),
   astroError: L('The astronomy engine could not load, so the panchang is unavailable.', 'खगोल-गणना लोड नहीं हो सकी, इसलिए पंचांग उपलब्ध नहीं है।', 'Astronomy engine load nahi hua, isliye panchang abhi nahi dikh sakta.'),
-  exploreHint: L('Drag around the ring to travel through the month', 'वलय पर उँगली घुमाकर महीने की तिथियाँ देखें', 'Ring par ghumaakar mahine ki tithiyan dekho'),
+  exploreHint: L('Turn the ring to visit other nights', 'दूसरी रातें देखने के लिए वलय घुमाएँ', 'Doosri raatein dekhne ke liye ring ghumao'),
   backToNow: L('Back to now', 'अभी की तिथि पर लौटें', 'Abhi wali tithi par aao'),
   preview: L('a look at another night', 'किसी और रात की झलक', 'kisi aur raat ki jhalak'),
   freshSnow: L('fresh {v} in {m} min', '{m} मिनट में {v} नई बर्फ़', '{m} min mein {v} nayi barf'),

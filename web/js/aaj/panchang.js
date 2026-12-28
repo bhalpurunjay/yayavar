@@ -82,7 +82,7 @@ function segments(A, kind, from, until) {
   const indexAt = (t) => LIMBS[kind](A, t);
   const list = [];
   let start = from;
-  for (let i = 0; i < 4 && start < until; i++) {
+  for (let i = 0; i < 6 && start < until; i++) {
     const end = edge(indexAt, start, HOUR);
     list.push({ index: indexAt(start), end });
     if (!end) break;
@@ -143,14 +143,15 @@ export function computeDay(A, civil, site) {
   const muhurta = night / 15;
 
   const limbs = {
-    tithi: segments(A, 'tithi', sunrise, nextSunrise),
-    nakshatra: segments(A, 'nakshatra', sunrise, nextSunrise),
-    yoga: segments(A, 'yoga', sunrise, nextSunrise),
-    karana: segments(A, 'karana', sunrise, nextSunrise),
+    tithi: segments(A, 'tithi', midnight, nextSunrise),
+    nakshatra: segments(A, 'nakshatra', midnight, nextSunrise),
+    yoga: segments(A, 'yoga', midnight, nextSunrise),
+    karana: segments(A, 'karana', midnight, nextSunrise),
   };
 
   const lunar = lunarMonth(A, sunrise);
-  const tithi = limbs.tithi[0].index + 1; // 1..30
+  // The day takes the tithi in force at sunrise (udaya tithi).
+  const tithi = limbs.tithi.find((segment) => !segment.end || segment.end > sunrise).index + 1; // 1..30
   const shukla = tithi <= 15;
   const purnimanta = shukla || lunar.adhik ? lunar.amanta : (lunar.amanta + 1) % 12;
   const vikram = civil.y + (civil.m <= 4 && lunar.amanta >= 8 ? 56 : 57);
@@ -195,15 +196,43 @@ export function instant(A, t) {
   };
 }
 
-/** Sun and Moon altitude through the IST civil day, for the day-and-night chart. */
+/** Where the Sun and Moon stand at `t`: azimuth and apparent altitude, in degrees. */
+export function skyPositions(A, t, observer) {
+  const at = (body) => {
+    const eq = A.Equator(body, t, observer, true, true);
+    const horizontal = A.Horizon(t, observer, eq.ra, eq.dec, 'normal');
+    return { az: horizontal.azimuth, alt: horizontal.altitude };
+  };
+  return { sun: at(A.Body.Sun), moon: at(A.Body.Moon) };
+}
+
+/** Sun and Moon through the IST civil day, for the day-and-night chart and the sky's paths. */
 export function altitudes(A, civil, observer, steps = 96) {
   const start = istMidnight(civil).getTime();
-  const altitude = (body, t) => {
-    const eq = A.Equator(body, t, observer, true, true);
-    return A.Horizon(t, observer, eq.ra, eq.dec, 'normal').altitude;
-  };
   return Array.from({ length: steps + 1 }, (_, i) => {
     const t = new Date(start + (i / steps) * DAY);
-    return { t, sun: altitude(A.Body.Sun, t), moon: altitude(A.Body.Moon, t) };
+    const { sun, moon } = skyPositions(A, t, observer);
+    return { t, sun: sun.alt, moon: moon.alt, sunAz: sun.az, moonAz: moon.az };
   });
+}
+
+/** The first and last moments the Sun's upper limb shows over the skyline around the place. */
+export function ridgeSun(A, day, horizonAt) {
+  const above = (ms) => {
+    const { sun } = skyPositions(A, new Date(ms), day.observer);
+    return sun.alt + 0.27 > horizonAt(sun.az);
+  };
+  const search = (from, to, step) => {
+    for (let t = from; (to - t) * step > 0; t += step) {
+      if (!above(t)) continue;
+      let fine = t - step;
+      const tick = Math.sign(step) * 60e3;
+      while (!above(fine) && (t - fine) * step > 0) fine += tick;
+      return new Date(fine);
+    }
+    return null;
+  };
+  const rise = day.sunrise.getTime() - 20 * 60e3;
+  const set = day.sunset.getTime() + 20 * 60e3;
+  return { first: search(rise, set, 8 * 60e3), last: search(set, rise, -8 * 60e3) };
 }

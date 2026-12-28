@@ -158,14 +158,17 @@ function surface(size) {
   return { px, py, pz, nx, ny, nz, albedo, mare };
 }
 
-/** Lights the surface for an elongation of 0 (new) .. 180 (full) .. 360 degrees. */
-function paint(context, size, map, elongation) {
+/**
+ * Lights the surface for an elongation of 0 (new) .. 180 (full) .. 360 degrees. Moonlight only adds
+ * to the sky: dim parts are clear enough to let it through, and the earthshine fades by daylight.
+ */
+function paint(context, size, map, elongation, daylight) {
   const image = context.createImageData(size, size);
   const data = image.data;
   const e = elongation * RAD;
   const lx = Math.sin(e), lz = -Math.cos(e);
   const R = size / 2;
-  const earthshine = 0.022 + 0.085 * ((1 + Math.cos(e)) / 2);
+  const earthshine = (0.035 + 0.09 * ((1 + Math.cos(e)) / 2)) * (1 - 0.9 * daylight);
   for (let k = 0; k < size * size; k++) {
     const i = k % size, j = (k - i) / size;
     const r = Math.hypot(i + 0.5 - R, j + 0.5 - R);
@@ -177,15 +180,18 @@ function paint(context, size, map, elongation) {
     if (mu0 > 0) light = (0.62 * ((2 * mu0) / (mu0 + mu)) + 0.38 * mu0) * smoothstep(-0.015, 0.11, flat);
     const m = map.mare[k];
     const base = map.albedo[k] * (1 - m * 0.46);
-    const es = earthshine * (0.55 + 0.45 * map.pz[k]);
-    const red = base * (light * (1.1 - m * 0.1) + es * 0.72);
-    const green = base * (light * (1.065 - m * 0.075) + es * 0.86);
-    const blue = base * (light * (0.99 - m * 0.02) + es * 1.18);
+    const night = earthshine * (0.55 + 0.45 * map.pz[k]) * (0.45 + base) * (1 - m * 0.45);
+    const red = base * light * (1.1 - m * 0.1) + night * 0.8;
+    const green = base * light * (1.065 - m * 0.075) + night * 0.9;
+    const blue = base * light * (0.99 - m * 0.02) + night * 1.2;
+    const alpha = Math.min(1, (0.3 * red + 0.6 * green + 0.1 * blue) / 0.5);
     const o = k * 4;
-    data[o] = 255 * Math.min(1, red) ** 0.92;
-    data[o + 1] = 255 * Math.min(1, green) ** 0.92;
-    data[o + 2] = 255 * Math.min(1, blue) ** 0.92;
-    data[o + 3] = 255 * Math.min(1, Math.max(0, R + 0.5 - r));
+    if (alpha > 0.001) {
+      data[o] = 255 * Math.min(1, red / alpha) ** 0.92;
+      data[o + 1] = 255 * Math.min(1, green / alpha) ** 0.92;
+      data[o + 2] = 255 * Math.min(1, blue / alpha) ** 0.92;
+    }
+    data[o + 3] = 255 * alpha * Math.min(1, Math.max(0, R + 0.5 - r));
   }
   context.putImageData(image, 0, 0);
 }
@@ -197,7 +203,7 @@ export function createMoon(canvas) {
   let last = null;
   return {
     /** Draws the phase; surface maps are rebuilt only when the canvas size changes noticeably. */
-    draw(elongation) {
+    draw(elongation, daylight = 0) {
       const css = canvas.clientWidth || 320;
       const wanted = Math.round(Math.min(720, css * Math.min(1.5, window.devicePixelRatio || 1)));
       if (!map || Math.abs(wanted - size) > 24) {
@@ -206,9 +212,9 @@ export function createMoon(canvas) {
         map = surface(size);
         last = null;
       }
-      if (last !== null && Math.abs(last - elongation) < 0.4) return;
-      last = elongation;
-      paint(context, size, map, elongation);
+      if (last !== null && Math.abs(last[0] - elongation) < 0.4 && Math.abs(last[1] - daylight) < 0.05) return;
+      last = [elongation, daylight];
+      paint(context, size, map, elongation, daylight);
     },
   };
 }
