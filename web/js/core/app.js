@@ -11,6 +11,7 @@ const VIEWS = {
 const LANGS = ['en', 'hi', 'hl'];
 const HTML_LANG = { en: 'en', hi: 'hi', hl: 'hi-Latn' };
 const $ = (selector) => document.querySelector(selector);
+const $$ = (selector) => /** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll(selector));
 
 const prefs = {
   get(key, fallback) {
@@ -43,17 +44,20 @@ const bus = {
 const requestedTime = params.has('now') ? Date.parse(params.get('now')) : NaN;
 const clockOffset = Number.isNaN(requestedTime) ? 0 : requestedTime - Date.now();
 let lang = LANGS.includes(params.get('lang')) ? params.get('lang') : prefs.get('lang', 'en');
-const bridge = createBridge(bus);
+const bridge = createBridge(bus, prefs);
 let theme = null;
 // A theme may name the keep-awake control in its own words (theme.awake), e.g. a sacred fire.
 const THEMED = {
   'dhuni.lit': 'lit', 'dhuni.banked': 'banked', 'dhuni.litToast': 'litToast', 'dhuni.bankedToast': 'bankedToast',
   'dhuni.screenToast': 'screenToast', 'dhuni.toggle': 'toggle', 'about.awake1': 'about', 'about.screen1': 'aboutScreen',
+  'about.awake1.macos': 'aboutMac',
 };
 const ui = (key) => {
   const themed = theme?.awake?.[THEMED[key]];
   return themed?.[lang] ?? themed?.en ?? UI[lang]?.[key] ?? UI.en[key] ?? key;
 };
+// Some things work differently on macOS: only the system is held, from the menu bar.
+const forPlatform = (key, platform) => (platform === 'macos' && UI.en[`${key}.macos`] ? `${key}.macos` : key);
 
 async function getJSON(url) {
   const response = await fetch(url, { cache: 'no-cache' });
@@ -153,14 +157,17 @@ async function route() {
 
   const apply = () => {
     document.body.dataset.view = id;
-    for (const section of document.querySelectorAll('.view')) section.hidden = section.dataset.view !== id;
-    for (const tab of document.querySelectorAll('#tabs a')) {
+    for (const section of $$('.view')) section.hidden = section.dataset.view !== id;
+    for (const tab of $$('#tabs a')) {
       if (tab.dataset.view === id) tab.setAttribute('aria-current', 'page');
       else tab.removeAttribute('aria-current');
     }
   };
   if (switched && document.startViewTransition && !ctx.reducedMotion()) {
-    await document.startViewTransition(apply).updateCallbackDone;
+    const transition = document.startViewTransition(apply);
+    // A newer navigation or a slow device skips the animation; the DOM is updated either way.
+    for (const promise of [transition.ready, transition.finished]) promise.catch(() => {});
+    await transition.updateCallbackDone;
   } else {
     apply();
   }
@@ -176,12 +183,12 @@ async function route() {
 
 function applyLanguage() {
   document.documentElement.lang = HTML_LANG[lang];
-  for (const el of document.querySelectorAll('[data-ui]')) el.textContent = ui(el.dataset.ui);
-  for (const el of document.querySelectorAll('[data-ui-title]')) {
+  for (const el of $$('[data-ui]')) el.textContent = ui(el.dataset.ui);
+  for (const el of $$('[data-ui-title]')) {
     el.title = ui(el.dataset.uiTitle);
     el.setAttribute('aria-label', ui(el.dataset.uiTitle));
   }
-  for (const button of document.querySelectorAll('#lang button')) {
+  for (const button of $$('#lang button')) {
     button.setAttribute('aria-checked', String(button.dataset.lang === lang));
   }
   renderDhuni(bridge.state());
@@ -196,25 +203,36 @@ function setLanguage(next) {
   bus.emit('lang', lang);
 }
 
+// Only the Tauri app reports whether the system granted the request.
+const refused = (state) => state.available && state.awake && state.systemHeld === false;
+
 function renderDhuni(state) {
   const button = $('#btn-dhuni');
-  const lit = state.available && state.awake;
+  const lit = state.available && state.awake && !refused(state);
   document.body.dataset.awake = String(lit);
-  button.setAttribute('aria-pressed', String(lit));
-  button.title = ui('dhuni.toggle');
-  button.querySelector('.label').textContent = state.available ? ui(lit ? 'dhuni.lit' : 'dhuni.banked') : ui('dhuni.preview');
+  button.setAttribute('aria-pressed', String(state.available && state.awake));
+  button.title = ui(refused(state) ? 'dhuni.refused' : 'dhuni.toggle');
+  let label = state.available ? (lit ? 'dhuni.lit' : 'dhuni.banked') : 'dhuni.preview';
+  if (refused(state)) label = 'dhuni.refusedLabel';
+  button.querySelector('.label').textContent = ui(label);
 }
 
 let lastAwake = null;
 let lastOnAc = true;
+let lastRefused = false;
 bus.on('awake', (state) => {
   renderDhuni(state);
   if (!state.available) return;
-  if (lastAwake !== null && state.awake !== lastAwake) {
-    const lit = state.web ? 'dhuni.screenToast' : 'dhuni.litToast';
-    toast(ui(state.awake ? lit : 'dhuni.bankedToast'));
+  if (refused(state)) {
+    if (!lastRefused) toast(ui('dhuni.refused'));
+  } else {
+    if (lastAwake !== null && state.awake !== lastAwake) {
+      const lit = state.web ? 'dhuni.screenToast' : 'dhuni.litToast';
+      toast(ui(state.awake ? lit : 'dhuni.bankedToast'));
+    }
+    if (state.awake && state.onAc === false && lastOnAc !== false) toast(ui(forPlatform('dhuni.battery', state.platform)));
   }
-  if (state.awake && state.onAc === false && lastOnAc !== false) toast(ui('dhuni.battery'));
+  lastRefused = refused(state);
   lastAwake = state.awake;
   lastOnAc = state.onAc;
 });
@@ -279,6 +297,14 @@ async function openAbout() {
     onlineToggle.setAttribute('aria-pressed', String(next));
   });
 
+  // The web app holds only the screen; on macOS the screen follows the system's settings.
+  let screenChoice = screenToggle;
+  if (state.web) screenChoice = null;
+  else if (state.screenControl === false) screenChoice = el('span', { textContent: ui('about.screenMac') });
+  const awakeNotes = state.web
+    ? ['about.screen1', 'about.screen2']
+    : ['about.awake1', 'about.awake2', 'about.awake3'].map((k) => forPlatform(k, state.platform));
+
   const data = [
     ['Weather data by Open-Meteo.com (CC BY 4.0)', 'https://open-meteo.com/'],
     ['Elevation: Terrain Tiles on AWS (Mapzen/Tilezen; SRTM, GMTED2010, ETOPO1 and others)', 'https://registry.opendata.aws/terrain-tiles/'],
@@ -291,9 +317,8 @@ async function openAbout() {
     el('h2', { id: 'about-title', textContent: 'यायावर · Yayavar' }),
     el('p', { textContent: theme?.about ? ctx.t(theme.about) : ui('about.intro') }),
     el('h3', { textContent: ui('about.awake') }),
-    el('ul', {}, ...(state.web ? ['about.screen1', 'about.screen2'] : ['about.awake1', 'about.awake2', 'about.awake3'])
-      .map((k) => el('li', { textContent: ui(k) }))),
-    el('div', { className: 'row' }, screenToggle, onlineToggle),
+    el('ul', {}, ...awakeNotes.map((k) => el('li', { textContent: ui(k) }))),
+    el('div', { className: 'row' }, screenChoice, onlineToggle),
     el('p', { textContent: ui('about.respect'), className: 'respect' }),
     media?.photos?.length ? el('h3', { textContent: ui('about.photos') }) : null,
     media?.photos?.length ? el('ul', {}, ...media.photos.map(creditItem)) : null,
@@ -307,7 +332,7 @@ async function openAbout() {
 
 /* ---------- wiring ---------- */
 
-for (const button of document.querySelectorAll('#lang button')) {
+for (const button of $$('#lang button')) {
   button.addEventListener('click', () => setLanguage(button.dataset.lang));
 }
 $('#btn-dhuni').addEventListener('click', () => {
@@ -322,14 +347,15 @@ $('#btn-about').addEventListener('click', openAbout);
 $('#about').addEventListener('click', (event) => { if (event.target === event.currentTarget) event.currentTarget.close(); });
 
 document.addEventListener('click', (event) => {
-  const anchor = event.target.closest?.('a[href^="https://"]');
+  const anchor = /** @type {Element} */ (event.target).closest?.('a[href^="https://"]');
   if (!anchor) return;
   event.preventDefault();
-  bridge.open(anchor.href);
+  bridge.open(/** @type {HTMLAnchorElement} */ (anchor).href);
 });
 
 document.addEventListener('keydown', (event) => {
-  if (event.ctrlKey || event.altKey || event.metaKey || event.target.closest('input, textarea, select, dialog')) return;
+  const target = /** @type {Element} */ (event.target);
+  if (event.ctrlKey || event.altKey || event.metaKey || target.closest('input, textarea, select, dialog')) return;
   const keys = Object.keys(VIEWS);
   const k = event.key.toLowerCase();
   if (k >= '1' && k <= String(keys.length)) ctx.navigate(keys[Number(k) - 1]);
