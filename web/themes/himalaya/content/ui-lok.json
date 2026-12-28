@@ -16,5 +16,75 @@
     "hl": "Gaon-gaon se reetiyan abhi ikattha ho rahi hain. Jaldi yahaan dikhengi."
   },
   "group.devta": { "en": "Devta", "hi": "देवता", "hl": "Devta" },
-  "group.jagar": { "en": "Jagar", "hi": "जागर", "hl": "Jagar" }
+  "group.jagar": { "en": "Jagar", "hi": "जागर", "hl": "Jagar" },
+  "barahmasaEyebrow": { "en": "Barahmasa · twelve months", "hi": "बारहमासा", "hl": "Barahmasa · baarah mahine" },
+  "barahmasa": { "en": "A year in the hills", "hi": "पहाड़ का साल", "hl": "Pahaad ka saal" },
+  "barahmasaLede": {
+    "en": "Snow, blossom, rain and harvest: what each month brings, beginning where you stand.",
+    "hi": "बर्फ़, फूल, बरखा और फ़सल: हर महीना क्या लाता है, इसी महीने से शुरू।",
+    "hl": "Barf, phool, barkha aur fasal: har mahina kya laata hai, isi mahine se shuru."
+  },
+  "toBarahmasa": { "en": "Walk the year", "hi": "साल भर की यात्रा", "hl": "Saal bhar ki yatra" },
+  "heading.food": { "hi": "प्रसाद" },
+  "calendar": [
+    { "lunar": { "en": "Paush – Magh", "hi": "पौष – माघ", "hl": "Paush – Magh" }, "season": { "en": "Shishir", "hi": "शिशिर", "hl": "Shishir" },
+      "line": { "en": "Snow on the slate roofs; the crows are called to eat.", "hi": "पठाल की छतों पर बर्फ़; कौवों को घुघुते का न्योता।", "hl": "Slate ki chhaton par barf; kauvon ko ghughute ka nyota." } },
+    { "lunar": { "en": "Magh – Phalgun", "hi": "माघ – फाल्गुन", "hl": "Magh – Phalgun" }, "season": { "en": "Shishir", "hi": "शिशिर", "hl": "Shishir" },
+      "line": { "en": "Shivratri lamps; the devtas set out for the fair.", "hi": "शिवरात्रि के दीये; देवता मेले की राह पर।", "hl": "Shivratri ke diye; devta mele ki raah par." } },
+    { "lunar": { "en": "Phalgun – Chaitra", "hi": "फाल्गुन – चैत्र", "hl": "Phalgun – Chaitra" }, "season": { "en": "Vasant", "hi": "वसंत", "hl": "Vasant" },
+      "line": { "en": "Buransh reddens the slopes; blossoms on every threshold.", "hi": "बुरांश से ढलान लाल; हर देहरी पर फूल।", "hl": "Buransh se dhalaan laal; har dehri par phool." } },
+    { "lunar": { "en": "Chaitra – Vaishakh", "hi": "चैत्र – वैशाख", "hl": "Chaitra – Vaishakh" }, "season": { "en": "Vasant", "hi": "वसंत", "hl": "Vasant" },
+      "line": { "en": "Wheat ripens, and the dhams begin to open their doors.", "hi": "गेहूँ पकता है, और धामों के कपाट खुलने लगते हैं।", "hl": "Gehun pakta hai, aur dhamon ke kapat khulne lagte hain." } },
+    { "lunar": { "en": "Vaishakh – Jyeshtha", "hi": "वैशाख – ज्येष्ठ", "hl": "Vaishakh – Jyeshtha" }, "season": { "en": "Grishma", "hi": "ग्रीष्म", "hl": "Grishma" },
+      "line": { "en": "The high paths open; pilgrims walk uphill.", "hi": "ऊँचे रास्ते खुलते हैं; यात्री पहाड़ चढ़ते हैं।", "hl": "Unche raaste khulte hain; yatri pahaad chadhte hain." } },
+    { "lunar": { "en": "Jyeshtha – Ashadh", "hi": "ज्येष्ठ – आषाढ़", "hl": "Jyeshtha – Ashadh" }, "season": { "en": "Grishma", "hi": "ग्रीष्म", "hl": "Grishma" },
+      "line": { "en": "Long days; the flocks climb to the high meadows.", "hi": "लंबे दिन; रेवड़ ऊँचे बुग्यालों की ओर।", "hl": "Lambe din; rewad unche bugyalon ki or." } },
+    { "lunar": { "en": "Ashadh – Shravan", "hi": "आषाढ़ – श्रावण", "hl": "Ashadh – Shravan" }, "season": { "en": "Varsha", "hi": "वर्षा", "hl": "Varsha" },
+      "line": { "en": "Rain arrives; Harela greens every home.", "hi": "बरखा आई; घर-घर हरेले के अंकुर।", "hl": "Barkha aayi; ghar-ghar Harele ke ankur." } },
+    { "lunar": { "en": "Shravan – Bhadrapad", "hi": "श्रावण – भाद्रपद", "hl": "Shravan – Bhadrapad" }, "season": { "en": "Varsha", "hi": "वर्षा", "hl": "Varsha" },
+      "line": { "en": "Green hills, swollen rivers and fairs in every valley.", "hi": "हरे पहाड़, उफनती नदियाँ और घाटी-घाटी मेले।", "hl": "Hare pahaad, ufanti nadiyan aur ghaati-ghaati mele." } },
+    { "lunar": { "en": "Bhadrapad – Ashwin", "hi": "भाद्रपद – आश्विन", "hl": "Bhadrapad – Ashwin" }, "season": { "en": "Sharad", "hi": "शरद", "hl": "Sharad" },
+      "line": { "en": "Fields turn gold; Nanda is bid farewell.", "hi": "खेत सुनहरे होते हैं; नंदा को विदाई।", "hl": "Khet sunehre hote hain; Nanda ko vidai." } },
+    { "lunar": { "en": "Ashwin – Kartik", "hi": "आश्विन – कार्तिक", "hl": "Ashwin – Kartik" }, "season": { "en": "Sharad", "hi": "शरद", "hl": "Sharad" },
+      "line": { "en": "Clear skies; Dussehra begins in Kullu as it ends elsewhere.", "hi": "निखरा आकाश; देश का दशहरा बीते, तो कुल्लू का शुरू।", "hl": "Nikhra aasmaan; desh ka Dussehra beete, to Kullu ka shuru." } },
+    { "lunar": { "en": "Kartik – Margashirsha", "hi": "कार्तिक – मार्गशीर्ष", "hl": "Kartik – Margashirsha" }, "season": { "en": "Hemant", "hi": "हेमंत", "hl": "Hemant" },
+      "line": { "en": "The harvest is home; lamps, and whirling bhailo torches.", "hi": "फ़सल घर आई; दीये और घूमते भैलो।", "hl": "Fasal ghar aayi; diye aur ghoomte bhailo." } },
+    { "lunar": { "en": "Margashirsha – Paush", "hi": "मार्गशीर्ष – पौष", "hl": "Margashirsha – Paush" }, "season": { "en": "Hemant", "hi": "हेमंत", "hl": "Hemant" },
+      "line": { "en": "First snow, a dhuni, and Holi sung softly after dusk.", "hi": "पहली बर्फ़, धूनी, और साँझ ढले होली के सुर।", "hl": "Pehli barf, dhuni, aur saanjh dhale Holi ke sur." } }
+  ],
+  "chapter.devta": {
+    "en": "Village gods of the hills who travel, judge, listen and are listened to.",
+    "hi": "पहाड़ के ग्राम-देवता: जो चलते हैं, न्याय करते हैं, सुनते हैं और सुने जाते हैं।",
+    "hl": "Pahaad ke gram devta: jo chalte hain, nyay karte hain, sunte hain aur sune jaate hain."
+  },
+  "chapter.parv": {
+    "en": "Festivals that keep time with the sun, the moon and the harvest.",
+    "hi": "सूरज, चाँद और फ़सल के साथ चलते पर्व।",
+    "hl": "Sooraj, chaand aur fasal ke saath chalte parv."
+  },
+  "chapter.jagar": {
+    "en": "Night vigils where drum and song call the deity near.",
+    "hi": "वे रातें, जब ढोल और गाथा देवता को पास बुलाते हैं।",
+    "hl": "Woh raatein, jab dhol aur gaatha devta ko paas bulaate hain."
+  },
+  "chapter.jeevan": {
+    "en": "Hearth, field, forest and spring: how life is kept in the mountains.",
+    "hi": "चूल्हा, खेत, जंगल और धारा: पहाड़ पर जीवन ऐसे सँभलता है।",
+    "hl": "Choolha, khet, jungle aur dhara: pahaad par zindagi aise sambhalti hai."
+  },
+  "chapter.tapas": {
+    "en": "Fire, silence and long walking: the ways of those who seek.",
+    "hi": "धूनी, मौन और लंबी पदयात्रा: खोजने वालों की रीत।",
+    "hl": "Dhuni, maun aur lambi padyatra: khojne walon ki reet."
+  },
+  "chapter.yatra": {
+    "en": "What a pilgrim carries, offers and leaves untouched.",
+    "hi": "यात्री क्या साथ लाए, क्या अर्पण करे और क्या न छुए।",
+    "hl": "Yatri kya saath laaye, kya arpan kare aur kya na chhue."
+  },
+  "chapter.katha": {
+    "en": "Stories told by the fire, each named for what it is.",
+    "hi": "धूनी के पास कही जाने वाली कथाएँ, हर एक अपने सही नाम के साथ।",
+    "hl": "Dhuni ke paas kahi jaane wali kathayein, har ek apne sahi naam ke saath."
+  }
 }

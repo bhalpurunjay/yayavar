@@ -93,6 +93,7 @@
     },
     {
       "id": "gaumukh",
+      "custom": "yatra-ways",
       "file": "media/photos/gaumukh.jpg",
       "title": "Gaumukh, snout of the Gangotri glacier, with the Bhagirathi peaks",
       "place": "gaumukh",
@@ -223,6 +224,7 @@
     },
     {
       "id": "nanda-devi-predawn",
+      "custom": "nanda-raj-jat",
       "file": "media/photos/nanda-devi-predawn.jpg",
       "title": "Nanda Devi before sunrise",
       "place": "nanda-devi",
@@ -249,6 +251,7 @@
     },
     {
       "id": "manali-hidimba",
+      "custom": "devta-parampara",
       "file": "media/photos/manali-hidimba.jpg",
       "title": "Hidimba Devi Temple, Dhungri Manali",
       "place": "manali-hidimba",
@@ -456,6 +459,7 @@
     },
     {
       "id": "kailash-barkha",
+      "custom": "parikrama",
       "file": "media/photos/kailash-barkha.jpg",
       "title": "Kailash from Barkha",
       "place": "kailash",
@@ -585,6 +589,7 @@
   "art": [
     {
       "id": "ganga-descent",
+      "custom": "sangam-snan",
       "file": "media/art/ganga-descent.jpg",
       "title": "Descent of the Ganges, Chamba, c. 1690 (Cleveland Museum of Art)",
       "place": "gangotri",
@@ -603,6 +608,7 @@
     },
     {
       "id": "shiva-parvati-gods-sing",
+      "custom": "dhol-damau",
       "file": "media/art/shiva-parvati-gods-sing.jpg",
       "title": "The Gods Sing and Dance for Shiva and Parvati, c. 1780-90 (Philadelphia Museum of Art)",
       "times": ["day", "dusk"],
@@ -620,6 +626,7 @@
     },
     {
       "id": "nara-narayana-tapas",
+      "custom": "sadhu-sang",
       "file": "media/art/nara-narayana-tapas.jpg",
       "title": "Nara and Narayana performing tapas in the mountains, Guler, c. 1740 (MFA Boston)",
       "place": "badrinath",
@@ -638,6 +645,7 @@
     },
     {
       "id": "devi-invocation",
+      "custom": "nandashtami",
       "file": "media/art/devi-invocation.jpg",
       "title": "Invocation to the Great Goddess, Devi Mahatmya, Guler, c. 1775 (Bhuri Singh Museum, Chamba)",
       "times": ["dawn", "day"],
@@ -655,6 +663,7 @@
     },
     {
       "id": "bharadvaja-ashram",
+      "custom": "padyatra",
       "file": "media/art/bharadvaja-ashram.jpg",
       "title": "Rama, Sita and Lakshmana at the hermitage of Bharadvaja, Kangra, c. 1780 (Metropolitan Museum of Art)",
       "times": ["day"],
@@ -689,6 +698,7 @@
     },
     {
       "id": "kailash-holy-family",
+      "custom": "darshan-maryada",
       "file": "media/art/kailash-holy-family.jpg",
       "title": "The holy family of Shiva on Mount Kailash (Victoria and Albert Museum)",
       "place": "kailash",
@@ -707,6 +717,7 @@
     },
     {
       "id": "shiva-family-kailash",
+      "custom": "dhuni",
       "file": "media/art/shiva-family-kailash.jpg",
       "title": "Shiva and his family on Mount Kailash, c. 1800-1810 (Government Museum, Chandigarh)",
       "place": "kailash",
@@ -725,6 +736,7 @@
     },
     {
       "id": "shiva-meditation",
+      "custom": "maun",
       "file": "media/art/shiva-meditation.jpg",
       "title": "Shiva enraged by Parvati's interruption of his meditation, c. 1800-1810 (Metropolitan Museum of Art)",
       "times": ["brahma", "dawn"],

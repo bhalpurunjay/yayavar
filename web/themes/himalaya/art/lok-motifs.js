@@ -13,7 +13,7 @@ const many = (n, fn) => group({}, range(n, fn));
 
 /* ---------- small shared pieces ---------- */
 
-function flower(x, y, r, petal, heart, turn = 0) {
+export function flower(x, y, r, petal, heart, turn = 0) {
   return group({ transform: `translate(${f(x)} ${f(y)}) rotate(${turn})` },
     range(5, (i) => {
       const a = (i * 2 * Math.PI) / 5;
@@ -22,7 +22,7 @@ function flower(x, y, r, petal, heart, turn = 0) {
     circle(0, 0, r * 0.32, { fill: heart }));
 }
 
-function diya(x, y, k = 1) {
+export function diya(x, y, k = 1) {
   return group({ transform: `translate(${f(x)} ${f(y)}) scale(${f(k)})` },
     circle(0.5, -10, 17, { fill: '#ffb13b', opacity: 0.16 }),
     path('M-16 0C-14 8-7 11 0 11S14 8 16 0C10 3-10 3-16 0Z', { fill: '#a9532b' }),
@@ -30,7 +30,7 @@ function diya(x, y, k = 1) {
     path('M0-2C-5-7-3-14 1-20C2-13 6-10 4-6C3-3 1-2 0-2Z', { fill: '#ffd36b' }));
 }
 
-function parasol(x, y, k, canopy = '#8d2432', trim = GOLD) {
+export function parasol(x, y, k, canopy = '#8d2432', trim = GOLD) {
   return group({ transform: `translate(${f(x)} ${f(y)}) scale(${f(k)})` },
     path('M0 0V64', stroke(trim, 3)),
     path('M-34 6C-30-18-14-28 0-28S30-18 34 6Z', { fill: canopy, stroke: trim, 'stroke-width': 2 }),
@@ -50,7 +50,7 @@ function pennants(g, x1, y1, x2, y2, sag, n = 14) {
   }
 }
 
-const flame = (x, y, k) => group({ transform: `translate(${f(x)} ${f(y)}) scale(${f(k)})` },
+export const flame = (x, y, k) => group({ transform: `translate(${f(x)} ${f(y)}) scale(${f(k)})` },
   path('M0 0C-38-10-32-48-12-66C-14-46-2-40-2-40C-8-70 14-92 18-112C24-84 46-64 40-36C47-42 48-52 48-52C62-24 36-4 0 0Z', { fill: '#d9481f' }),
   path('M2-2C-24-8-18-34-2-48C-3-32 7-30 7-30C5-50 17-62 20-74C24-52 38-42 32-22C38-24 40-30 40-30C44-12 26 0 2-2Z', { fill: SAFFRON }),
   path('M4-3C-10-8-6-22 4-30C4-21 12-21 12-21C10-32 18-37 20-45C24-31 32-24 28-12C25-6 16-1 4-3Z', { fill: '#ffd37a' }));
@@ -982,7 +982,7 @@ function painterFor(groupKey, id) {
 
 /** The painting for a custom as an SVG element; `fit` 'meet' shows it whole inside tall panels. */
 export function patternArt(groupKey, id = groupKey, fit = 'slice') {
-  const viewBox = fit === 'meet' ? '0 20 400 360' : '0 0 400 300'; // 'meet' leaves room below for the title
+  const viewBox = '0 0 400 300'; // backgrounds are painted far beyond it, so 'meet' shows it whole
   const svg = s('svg', { viewBox, preserveAspectRatio: `xMidYMid ${fit}`, 'aria-hidden': 'true', class: `lok-art lok-art-${groupKey}` });
   const layer = group({});
   painterFor(groupKey, id)(layer, rng(hash(id)));

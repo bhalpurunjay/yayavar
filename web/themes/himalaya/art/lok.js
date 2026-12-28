@@ -4,6 +4,7 @@ import {
   s, rng, range, f, circle, path, group, gradient, radial, nextId, cloud, deodar, jagged, polyline, snowRange,
 } from './lok-brush.js';
 import { patternArt } from './lok-motifs.js';
+import { barahmasa } from './lok-barahmasa.js';
 
 export function heroArt(portrait = false) {
   const random = rng(108);
@@ -81,4 +82,4 @@ export function cornerOrnament() {
   );
 }
 
-export default { heroArt, patternArt, cornerOrnament };
+export default { heroArt, patternArt, cornerOrnament, barahmasa };
