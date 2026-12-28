@@ -72,7 +72,11 @@ namespace Yayavar
             {
                 try
                 {
-                    if (!process.WaitForExit(2000)) process.Kill(); // our own window's browser only
+                    if (!process.WaitForExit(2000))
+                    {
+                        process.Kill(); // only the browser of our own display window
+                        Log.Write("a display window was slow to close; ended it");
+                    }
                 }
                 catch (InvalidOperationException) { }
                 catch (Win32Exception ex) { Log.Write("could not close a window: " + ex.Message); }
