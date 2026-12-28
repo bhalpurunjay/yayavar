@@ -1,0 +1,125 @@
+{
+  "routes": [
+    {
+      "id": "chardham",
+      "name": { "en": "Char Dham", "hi": "चार धाम", "hl": "Char Dham" },
+      "intro": {
+        "en": "Four Himalayan abodes, walked by custom from west to east: Yamuna, Ganga, Shiva at Kedar and Vishnu at Badri. The doors open in spring and close with the autumn festivals.",
+        "hi": "हिमालय के चार धाम, परंपरा से पश्चिम से पूर्व की ओर: यमुना, गंगा, केदार के शिव और बदरी के विष्णु। पट वसंत में खुलते हैं और शरद के पर्वों पर बंद होते हैं।",
+        "hl": "Himalaya ke chaar dhaam, parampara se west se east: Yamuna, Ganga, Kedar ke Shiv aur Badri ke Vishnu. Pat spring mein khulte hain aur sharad ke tyoharon par band hote hain."
+      },
+      "color": "#f28a1f",
+      "stops": ["yamunotri", "gangotri", "kedarnath", "badrinath"]
+    },
+    {
+      "id": "panchkedar",
+      "name": { "en": "Panch Kedar", "hi": "पंच केदार", "hl": "Panch Kedar" },
+      "intro": {
+        "en": "Five shrines where, the story goes, the bull form of Shiva surfaced: hump, navel, arms, face and matted locks. Walk them in the pilgrims' order, from Kedarnath to Kalpeshwar.",
+        "hi": "पाँच धाम जहाँ, कथा के अनुसार, बैल-रूप शिव के अंग प्रकट हुए: पीठ, नाभि, भुजाएँ, मुख और जटाएँ। यात्रियों के क्रम से, केदारनाथ से कल्पेश्वर तक।",
+        "hl": "Paanch dhaam jahan, katha ke mutabik, bail-roop Shiv ke ang prakat hue: peeth, naabhi, bhujayein, mukh aur jataayein. Yatriyon ke kram mein, Kedarnath se Kalpeshwar tak."
+      },
+      "color": "#f6c15b",
+      "stops": ["kedarnath", "madhyamaheshwar", "tungnath", "rudranath", "kalpeshwar"]
+    },
+    {
+      "id": "panchprayag",
+      "name": { "en": "Panch Prayag", "hi": "पंच प्रयाग", "hl": "Panch Prayag" },
+      "intro": {
+        "en": "Five confluences, followed downstream. At each the Alaknanda gathers another river, until at Devprayag she meets the Bhagirathi and is called Ganga.",
+        "hi": "बहाव के साथ पाँच संगम। हर प्रयाग पर अलकनंदा एक और धारा समेटती है, और देवप्रयाग में भागीरथी से मिलकर गंगा कहलाती है।",
+        "hl": "Bahaav ke saath paanch sangam. Har prayag par Alaknanda ek aur nadi ko apnaati hai, aur Devprayag mein Bhagirathi se milkar Ganga kehlaati hai."
+      },
+      "color": "#4fb3c8",
+      "stops": ["vishnuprayag", "nandaprayag", "karnaprayag", "rudraprayag", "devprayag"]
+    },
+    {
+      "id": "tapobhumi",
+      "name": { "en": "Tapobhumi", "hi": "तपोभूमि", "hl": "Tapobhoomi" },
+      "intro": {
+        "en": "Where rishis, yogis and tapasvis are remembered to have sat: Vasishtha's springs, Parashara's lake, Rishikesh's ashrams, the meadow under Shivling, Vyasa's cave and the quiet ashrams of Kumaon.",
+        "hi": "जहाँ ऋषियों, योगियों और तपस्वियों के बैठने की स्मृति है: वशिष्ठ के कुंड, पराशर की झील, ऋषिकेश के आश्रम, शिवलिंग तले का तपोवन, व्यास गुफ़ा और कुमाऊँ के शांत आश्रम।",
+        "hl": "Jahan rishiyon, yogiyon aur tapasviyon ke baithne ki yaad basi hai: Vashishth ke kund, Parashar ki jheel, Rishikesh ke aashram, Shivling ke neeche Tapovan, Vyas gufa aur Kumaon ke shaant aashram."
+      },
+      "color": "#ef7a45",
+      "stops": ["vashisht", "prashar-lake", "haridwar", "rishikesh", "gangotri", "tapovan", "mana", "jyotirmath", "babaji-cave", "kasar-devi", "jageshwar", "mayavati"]
+    },
+    {
+      "id": "devta",
+      "name": { "en": "Devta parampara", "hi": "देवता परंपरा", "hl": "Devta parampara" },
+      "intro": {
+        "en": "In these hills the gods walk: carried on palanquins, speaking through oracles, settling disputes and visiting one another. Follow them from Kullu and Mandi to Jaunsar and Kumaon.",
+        "hi": "इन पहाड़ों में देवता चलते हैं: पालकियों पर, गूरों के मुख से बोलते, झगड़े सुलझाते और एक-दूसरे से मिलने जाते। कुल्लू-मंडी से जौनसार और कुमाऊँ तक उनके साथ चलें।",
+        "hl": "In pahadon mein devta chalte hain: paalkiyon par, gur ke mukh se bolte, jhagde suljhate aur ek-doosre se milne jaate. Kullu-Mandi se Jaunsar aur Kumaon tak unke saath chalein."
+      },
+      "color": "#e2555c",
+      "stops": ["manali-hidimba", "malana", "kullu", "mandi", "hanol-mahasu", "nauti", "chitai-golu", "devidhura"]
+    },
+    {
+      "id": "kinnaur",
+      "name": { "en": "Kinnaur and Lahaul", "hi": "किन्नौर और लाहौल", "hl": "Kinnaur aur Lahaul" },
+      "intro": {
+        "en": "Timber temples and gompas of the upper Sutlej and Baspa, the Kailash of Kinnaur, then on into Lahaul-Spiti, where Hindu and Buddhist ways often share one courtyard.",
+        "hi": "सतलुज और बास्पा की ऊपरी घाटियों के काष्ठ-मंदिर और गोम्पा, किन्नर कैलाश, फिर लाहौल-स्पीति, जहाँ हिंदू और बौद्ध रीतियाँ अक्सर एक ही आँगन साझा करती हैं।",
+        "hl": "Sutlej aur Baspa ki upari ghaatiyon ke lakdi ke mandir aur gompa, Kinnaur Kailash, phir Lahaul-Spiti, jahan Hindu aur Bauddh reet aksar ek hi aangan baantti hain."
+      },
+      "color": "#5dbb8a",
+      "stops": ["sarahan-bhimakali", "kamru", "kalpa", "kinnaur-kailash", "chandratal", "triloknath"]
+    },
+    {
+      "id": "sanjhi",
+      "name": { "en": "Where paths meet", "hi": "साझी राहें", "hl": "Saajhi raahein" },
+      "intro": {
+        "en": "Places where more than one tradition bows. Each is named honestly: Hindu roots first, then the Buddhist and Sikh memories, told as their own.",
+        "hi": "वे स्थान जहाँ एक से अधिक परंपराएँ शीश नवाती हैं। हर परंपरा अपने नाम से: पहले हिंदू आस्था, फिर बौद्ध और सिख स्मृतियाँ।",
+        "hl": "Woh jagahein jahan ek se zyada paramparayein jhukti hain. Har parampara apne naam se: pehle Hindu aastha, phir Bauddh aur Sikh yaadein."
+      },
+      "color": "#b594f0",
+      "stops": ["triloknath", "manikaran", "rewalsar", "kinnaur-kailash", "hemkund", "muktinath", "gosaikunda"]
+    },
+    {
+      "id": "kashmir",
+      "name": { "en": "Kashmir and Jammu", "hi": "कश्मीर और जम्मू", "hl": "Kashmir aur Jammu" },
+      "intro": {
+        "en": "From the Mother of Trikuta to the spring of Ragnya Devi and the ice of Amarnath: three pilgrimages, each with its own silence.",
+        "hi": "त्रिकूट की माँ से राज्ञा देवी के जलकुंड और अमरनाथ के हिम तक: तीन यात्राएँ, हर एक का अपना मौन।",
+        "hl": "Trikuta ki Maa se Ragnya Devi ke kund aur Amarnath ki barf tak: teen yatrayein, har ek ka apna maun."
+      },
+      "color": "#7ea6f4",
+      "stops": ["vaishno-devi", "kheer-bhawani", "amarnath"]
+    },
+    {
+      "id": "kailash",
+      "name": { "en": "Kailash and Mansarovar", "hi": "कैलास-मानसरोवर", "hl": "Kailash-Mansarovar" },
+      "intro": {
+        "en": "Past Adi Kailash on the Indian side to the mind-born lake and the mountain no one climbs. Permits, health checks and slow acclimatisation are part of the path.",
+        "hi": "भारत के आदि कैलाश से होकर मानस सरोवर और उस पर्वत तक, जिस पर कोई नहीं चढ़ता। अनुमति, स्वास्थ्य-जाँच और धीरे ऊँचाई चढ़ना इसी पथ का हिस्सा हैं।",
+        "hl": "Bharat ke Adi Kailash se hokar maanas sarovar aur us parvat tak jis par koi nahin chadhta. Permit, health check aur dheere acclimatise karna raaste ka hissa hain."
+      },
+      "color": "#f5f1e8",
+      "stops": ["adi-kailash", "mansarovar", "kailash"]
+    },
+    {
+      "id": "nepal",
+      "name": { "en": "Nepal", "hi": "नेपाल", "hl": "Nepal" },
+      "intro": {
+        "en": "From Pashupatinath on the Bagmati to the high lake of Gosaikunda, the yogi's hill at Gorkha, the fishtail peak and the 108 spouts of Muktinath.",
+        "hi": "बागमती के पशुपतिनाथ से गोसाईंकुंड के ऊँचे सरोवर, गोरखा की योगी-पहाड़ी, माछापुच्छ्रे और मुक्तिनाथ की 108 धाराओं तक।",
+        "hl": "Bagmati ke Pashupatinath se Gosaikunda ki oonchi jheel, Gorkha ki yogi wali pahadi, Machapuchare aur Muktinath ki 108 dhaaraon tak."
+      },
+      "color": "#ee8fb0",
+      "stops": ["pashupatinath", "gosaikunda", "gorkha", "machapuchare", "muktinath"]
+    },
+    {
+      "id": "unclimbed",
+      "name": { "en": "Unclimbed peaks", "hi": "अनछुए शिखर", "hl": "Anchhue shikhar" },
+      "intro": {
+        "en": "Summits left to the gods. Kailash has never been climbed and climbing is not allowed; Manimahesh Kailash has no recorded summit; no permits have been issued for Machapuchare since a 1957 party stopped short; Nanda Devi has been climbed, but closed since 1983.",
+        "hi": "देवताओं के लिए छोड़े गए शिखर। कैलास पर कोई नहीं चढ़ा और आरोहण की अनुमति नहीं; मणिमहेश कैलाश पर पहुँचने का कोई अभिलेख नहीं; 1957 में एक दल के शिखर से पहले लौटने के बाद माछापुच्छ्रे की अनुमति नहीं दी गई; नंदा देवी पर चढ़ाई हो चुकी है, पर 1983 से बंद है।",
+        "hl": "Devtaon ke liye chhode gaye shikhar. Kailash par koi nahin chadha aur chadhai allowed nahin; Manimahesh Kailash par summit ka koi record nahin; 1957 mein ek team ke chhoti se pehle lautne ke baad Machapuchare ka permit nahin diya gaya; Nanda Devi par chadhai ho chuki hai, par 1983 se band hai."
+      },
+      "color": "#a7b6cc",
+      "stops": ["kailash", "manimahesh-kailash", "nanda-devi", "machapuchare"]
+    }
+  ]
+}

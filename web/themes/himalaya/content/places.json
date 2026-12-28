@@ -1,0 +1,1914 @@
+{
+  "places": [
+    {
+      "id": "kedarnath",
+      "name": { "en": "Kedarnath", "hi": "केदारनाथ" },
+      "region": { "en": "Rudraprayag, Uttarakhand", "hi": "रुद्रप्रयाग, उत्तराखंड", "hl": "Rudraprayag, Uttarakhand" },
+      "lat": 30.7352,
+      "lon": 79.0669,
+      "alt": 3583,
+      "kind": "kedar",
+      "tagline": { "en": "Where stone keeps Shiva's silence", "hi": "जहाँ पत्थर शिव का मौन सँभालते हैं", "hl": "Jahan patthar Shiv ka maun sambhalte hain" },
+      "story": [
+        { "tag": "katha", "text": { "en": "After the war the Pandavas are said to have sought Shiva's forgiveness; he fled from them as a bull, and at Kedar its hump remained.", "hi": "कहा जाता है कि युद्ध के बाद पांडव शिव से क्षमा माँगने आए; शिव बैल बनकर उनसे बचते रहे, और केदार में उनकी पीठ (कूबड़) रह गई।", "hl": "Kaha jaata hai ki yuddh ke baad Pandav Shiv se kshama maangne aaye; Shiv bail bankar unse bachte rahe, aur Kedar mein unki peeth (koobad) reh gayi." } },
+        { "tag": "shastra", "text": { "en": "Kedarnath is counted among the twelve jyotirlingas of Shiva.", "hi": "केदारनाथ शिव के बारह ज्योतिर्लिंगों में गिना जाता है।", "hl": "Kedarnath Shiv ke barah jyotirlingon mein gina jaata hai." } }
+      ],
+      "practice": [
+        { "en": "Walk the path slowly from Gaurikund, letting each breath become a quiet 'Om Namah Shivaya'.", "hi": "गौरीकुंड से धीरे-धीरे चलें, हर साँस को मन ही मन 'ॐ नमः शिवाय' होने दें।", "hl": "Gaurikund se dheere-dheere chalein, har saans ko man hi man 'Om Namah Shivaya' hone dein." },
+        { "en": "Offer prayers at the temple, then sit a while facing the snow and keep silence.", "hi": "मंदिर में दर्शन के बाद हिमशिखरों की ओर कुछ देर मौन बैठें।", "hl": "Darshan ke baad himshikharon ki taraf kuch der maun baithein." }
+      ],
+      "etiquette": [
+        { "en": "No photography inside the sanctum; carry your waste back down.", "hi": "गर्भगृह में फ़ोटो न लें; अपना कचरा नीचे वापस ले जाएँ।", "hl": "Garbhagriha mein photo na lein; apna kachra neeche wapas le jaayein." }
+      ],
+      "season": { "en": "Late April or May to Diwali (Bhai Dooj); closed in winter.", "hi": "अप्रैल के अंत या मई से दीवाली (भाई दूज) तक; सर्दियों में बंद।", "hl": "April end ya May se Diwali (Bhai Dooj) tak; sardiyon mein band." },
+      "calendar": { "en": "Opening date is fixed on Maha Shivaratri at Ukhimath; the doors close on Bhai Dooj.", "hi": "कपाट खुलने की तिथि महाशिवरात्रि को ऊखीमठ में तय होती है; कपाट भाई दूज पर बंद होते हैं।", "hl": "Kapat khulne ki tithi Maha Shivratri ko Ukhimath mein tay hoti hai; kapat Bhai Dooj par band hote hain." },
+      "links": [
+        { "label": "Badrinath-Kedarnath Temple Committee", "url": "https://badrinath-kedarnath.gov.in/" },
+        { "label": "Wikipedia: Kedarnath Temple", "url": "https://en.wikipedia.org/wiki/Kedarnath_Temple" }
+      ]
+    },
+    {
+      "id": "badrinath",
+      "name": { "en": "Badrinath", "hi": "बद्रीनाथ" },
+      "region": { "en": "Chamoli, Uttarakhand", "hi": "चमोली, उत्तराखंड", "hl": "Chamoli, Uttarakhand" },
+      "lat": 30.7448,
+      "lon": 79.4911,
+      "alt": 3100,
+      "altNote": { "en": "Figures from about 3,100 to 3,300 m are quoted.", "hi": "ऊँचाई लगभग 3,100 से 3,300 मीटर तक बताई जाती है।", "hl": "Height lagbhag 3,100 se 3,300 m tak batayi jaati hai." },
+      "kind": "dham",
+      "tagline": { "en": "Vishnu in meditation beneath Neelkanth", "hi": "नीलकंठ की छाया में ध्यानमग्न विष्णु", "hl": "Neelkanth ki chhaaya mein dhyanmagn Vishnu" },
+      "story": [
+        { "tag": "katha", "text": { "en": "Legend says Lakshmi became a badari (jujube) tree to shelter Vishnu as he meditated here, and so he is Badrinath, lord of the badari.", "hi": "कथा है कि ध्यान में बैठे विष्णु को धूप-हिम से बचाने लक्ष्मी बदरी (बेर) का वृक्ष बन गईं, इसलिए वे बदरीनाथ कहलाए।", "hl": "Katha hai ki dhyan mein baithe Vishnu ko bachane ke liye Lakshmi badari (ber) ka ped ban gayin, isliye woh Badrinath kahlaaye." } },
+        { "tag": "shastra", "text": { "en": "Badarikashrama, the hermitage of Nara and Narayana, appears in the Mahabharata and the Puranas.", "hi": "नर-नारायण का बदरिकाश्रम महाभारत और पुराणों में वर्णित है।", "hl": "Nar-Narayan ka Badrikashram Mahabharata aur Puranon mein varnit hai." } }
+      ],
+      "practice": [
+        { "en": "Bathe at Tapt Kund, the hot spring, before darshan.", "hi": "दर्शन से पहले तप्त कुंड में स्नान करें।", "hl": "Darshan se pehle Tapt Kund mein snaan karein." },
+        { "en": "Offer tulsi; many also perform shraddha for ancestors at Brahma Kapal.", "hi": "तुलसी अर्पित करें; बहुत से यात्री ब्रह्मकपाल पर पितरों का तर्पण करते हैं।", "hl": "Tulsi arpit karein; bahut se yatri Brahma Kapal par pitron ka tarpan karte hain." }
+      ],
+      "etiquette": [
+        { "en": "Dress modestly and keep the sanctum free of cameras.", "hi": "सादा, शालीन वस्त्र पहनें; गर्भगृह में कैमरा न ले जाएँ।", "hl": "Saade, shaaleen kapde pehnein; garbhagriha mein camera na le jaayein." }
+      ],
+      "season": { "en": "Late April or May to November; closed in winter.", "hi": "अप्रैल के अंत या मई से नवंबर तक; सर्दियों में बंद।", "hl": "April end ya May se November tak; sardiyon mein band." },
+      "calendar": { "en": "Opening date is announced on Vasant Panchami; the closing date is fixed on Vijayadashami.", "hi": "कपाट खुलने की तिथि वसंत पंचमी को घोषित होती है; बंद होने की तिथि विजयादशमी पर तय होती है।", "hl": "Kapat khulne ki tithi Vasant Panchami ko ghoshit hoti hai; band hone ki tithi Vijayadashami par tay hoti hai." },
+      "links": [
+        { "label": "Badrinath-Kedarnath Temple Committee", "url": "https://badrinath-kedarnath.gov.in/" },
+        { "label": "Wikipedia: Badrinath Temple", "url": "https://en.wikipedia.org/wiki/Badrinath_Temple" }
+      ]
+    },
+    {
+      "id": "gangotri",
+      "name": { "en": "Gangotri", "hi": "गंगोत्री" },
+      "region": { "en": "Uttarkashi, Uttarakhand", "hi": "उत्तरकाशी, उत्तराखंड", "hl": "Uttarkashi, Uttarakhand" },
+      "lat": 30.9944,
+      "lon": 78.9412,
+      "alt": 3100,
+      "altNote": { "en": "3,415 m is also quoted.", "hi": "कुछ स्रोत 3,415 मीटर भी लिखते हैं।", "hl": "Kuch sources 3,415 m bhi likhte hain." },
+      "kind": "dham",
+      "tagline": { "en": "The river comes down from heaven", "hi": "जहाँ नदी स्वर्ग से उतरती है", "hl": "Jahan nadi swarg se utarti hai" },
+      "story": [
+        { "tag": "shastra", "text": { "en": "The Ramayana tells how King Bhagiratha's long tapasya brought Ganga to earth, and Shiva received her in his matted locks.", "hi": "रामायण में कथा है कि राजा भगीरथ के कठोर तप से गंगा धरती पर आईं और शिव ने उन्हें अपनी जटाओं में धारण किया।", "hl": "Ramayan mein katha hai ki Raja Bhagirath ke kathin tap se Ganga dharti par aayin aur Shiv ne unhe apni jataon mein dhaaran kiya." } },
+        { "tag": "lok", "text": { "en": "Near the temple, the Bhagirath Shila is pointed out as the rock where the king sat in penance.", "hi": "मंदिर के पास भागीरथ शिला को राजा के तप का आसन माना जाता है।", "hl": "Mandir ke paas Bhagirath Shila ko raja ke tap ka aasan maana jaata hai." } }
+      ],
+      "practice": [
+        { "en": "Take achaman of Ganga water and offer a small prayer for your ancestors.", "hi": "गंगाजल से आचमन करें और पितरों के लिए प्रार्थना करें।", "hl": "Ganga jal se aachman karein aur pitron ke liye prarthana karein." },
+        { "en": "Sit by the Bhagirathi and listen; let the roar become your mantra.", "hi": "भागीरथी के किनारे बैठकर सुनें; उसकी गर्जना को ही मंत्र बनने दें।", "hl": "Bhagirathi ke kinare baith kar sunein; uski garjana ko hi mantra banne dein." }
+      ],
+      "etiquette": [
+        { "en": "Use no soap or plastic in the river.", "hi": "नदी में साबुन या प्लास्टिक न डालें।", "hl": "Nadi mein sabun ya plastic na daalein." }
+      ],
+      "season": { "en": "Akshaya Tritiya to Diwali; closed in winter.", "hi": "अक्षय तृतीया से दीवाली तक; सर्दियों में बंद।", "hl": "Akshaya Tritiya se Diwali tak; sardiyon mein band." },
+      "calendar": { "en": "Doors open on Akshaya Tritiya and close on Annakut, the day after Diwali; the utsav doli then goes to Mukhba.", "hi": "कपाट अक्षय तृतीया को खुलते हैं और दीवाली के अगले दिन अन्नकूट पर बंद होते हैं; फिर उत्सव डोली मुखबा जाती है।", "hl": "Kapat Akshaya Tritiya ko khulte hain aur Diwali ke agle din Annakut par band hote hain; phir utsav doli Mukhba jaati hai." },
+      "links": [
+        { "label": "Wikipedia: Gangotri", "url": "https://en.wikipedia.org/wiki/Gangotri" }
+      ]
+    },
+    {
+      "id": "yamunotri",
+      "name": { "en": "Yamunotri", "hi": "यमुनोत्री" },
+      "region": { "en": "Uttarkashi, Uttarakhand", "hi": "उत्तरकाशी, उत्तराखंड", "hl": "Uttarkashi, Uttarakhand" },
+      "lat": 30.9999,
+      "lon": 78.4628,
+      "alt": 3293,
+      "kind": "dham",
+      "tagline": { "en": "Warm springs beside a cold young river", "hi": "ठंडी बाल-यमुना, गर्म कुंड", "hl": "Thandi bal-Yamuna, garm kund" },
+      "story": [
+        { "tag": "shastra", "text": { "en": "Yamuna is praised as the daughter of Surya and the sister of Yama.", "hi": "यमुना सूर्य की पुत्री और यम की बहन मानी गई हैं।", "hl": "Yamuna Surya ki putri aur Yam ki behen maani gayi hain." } },
+        { "tag": "lok", "text": { "en": "It is believed that bathing in the Yamuna frees one from the fear of untimely death.", "hi": "लोक-विश्वास है कि यमुना स्नान से अकाल मृत्यु का भय दूर होता है।", "hl": "Lok-vishwas hai ki Yamuna snaan se akaal mrityu ka bhay door hota hai." } }
+      ],
+      "practice": [
+        { "en": "Pray at the Divya Shila first, then take darshan.", "hi": "पहले दिव्य शिला की पूजा करें, फिर दर्शन करें।", "hl": "Pehle Divya Shila ki puja karein, phir darshan karein." },
+        { "en": "Cook a little rice tied in cloth in the Surya Kund hot spring and take it home as prasad.", "hi": "कपड़े में बँधे चावल सूर्य कुंड के गर्म जल में पकाकर प्रसाद के रूप में ले जाएँ।", "hl": "Kapde mein bandhe chawal Surya Kund ke garam paani mein pakakar prasad le jaayein." }
+      ],
+      "etiquette": [
+        { "en": "Give way on the narrow trail and treat porters and ponies kindly.", "hi": "सँकरे रास्ते पर रास्ता दें; कुलियों और घोड़ों से दया का व्यवहार करें।", "hl": "Sankre raaste par raasta dein; porters aur ghodon se daya se pesh aayein." }
+      ],
+      "season": { "en": "Akshaya Tritiya to Bhai Dooj; closed in winter.", "hi": "अक्षय तृतीया से भाई दूज तक; सर्दियों में बंद।", "hl": "Akshaya Tritiya se Bhai Dooj tak; sardiyon mein band." },
+      "calendar": { "en": "Doors open on Akshaya Tritiya and close on Bhai Dooj; Yamuna's winter seat is Kharsali.", "hi": "कपाट अक्षय तृतीया को खुलते और भाई दूज को बंद होते हैं; शीतकालीन गद्दी खरसाली है।", "hl": "Kapat Akshaya Tritiya ko khulte aur Bhai Dooj ko band hote hain; sardiyon ki gaddi Kharsali hai." },
+      "links": [
+        { "label": "Wikipedia: Yamunotri", "url": "https://en.wikipedia.org/wiki/Yamunotri" }
+      ]
+    },
+    {
+      "id": "devprayag",
+      "name": { "en": "Devprayag", "hi": "देवप्रयाग" },
+      "region": { "en": "Tehri Garhwal, Uttarakhand", "hi": "टिहरी गढ़वाल, उत्तराखंड", "hl": "Tehri Garhwal, Uttarakhand" },
+      "lat": 30.1459,
+      "lon": 78.5986,
+      "alt": 480,
+      "altNote": { "en": "Often quoted as 830 m; the river confluence itself is about 470–480 m.", "hi": "प्रायः 830 मीटर लिखा जाता है; संगम स्वयं लगभग 470–480 मीटर पर है।", "hl": "Aksar 830 m likha jaata hai; sangam khud lagbhag 470–480 m par hai." },
+      "kind": "prayag",
+      "tagline": { "en": "Two rivers meet and become Ganga", "hi": "दो धाराएँ मिलकर गंगा बनती हैं", "hl": "Do dhaarayein milkar Ganga banti hain" },
+      "story": [
+        { "tag": "lok", "text": { "en": "Here the Alaknanda and Bhagirathi join, and from this point the river is called Ganga.", "hi": "यहाँ अलकनंदा और भागीरथी मिलती हैं और यहीं से नदी गंगा कहलाती है।", "hl": "Yahan Alaknanda aur Bhagirathi milti hain aur yahin se nadi Ganga kehlaati hai." } },
+        { "tag": "katha", "text": { "en": "Rama is said to have done penance at the Raghunath temple here after the war with Ravana.", "hi": "कथा है कि रावण-वध के बाद श्रीराम ने यहाँ रघुनाथ मंदिर के स्थान पर तप किया।", "hl": "Katha hai ki Ravan-vadh ke baad Shri Ram ne yahan Raghunath mandir wali jagah par tap kiya." } }
+      ],
+      "practice": [
+        { "en": "Watch the two colours of water braid together before you bathe.", "hi": "स्नान से पहले दो रंगों के जल को मिलते देखें।", "hl": "Snaan se pehle do rang ke paani ko milte dekhein." },
+        { "en": "Visit the Raghunath temple above the confluence.", "hi": "संगम के ऊपर रघुनाथ मंदिर के दर्शन करें।", "hl": "Sangam ke upar Raghunath mandir ke darshan karein." }
+      ],
+      "etiquette": [
+        { "en": "The current is strong; hold the chains at the ghat.", "hi": "धारा तेज़ है; घाट की ज़ंजीर पकड़े रहें।", "hl": "Dhaara tez hai; ghat ki zanjeer pakde rahein." }
+      ],
+      "season": { "en": "All year; monsoon water runs high.", "hi": "वर्षभर; बरसात में जलस्तर ऊँचा रहता है।", "hl": "Saal bhar; barsaat mein paani ooncha rehta hai." },
+      "links": [
+        { "label": "Wikipedia: Devprayag", "url": "https://en.wikipedia.org/wiki/Devprayag" }
+      ]
+    },
+    {
+      "id": "kailash",
+      "name": { "en": "Kailash", "hi": "कैलास" },
+      "region": { "en": "Ngari, Tibet", "hi": "ङारी, तिब्बत", "hl": "Ngari, Tibet" },
+      "lat": 31.0667,
+      "lon": 81.3125,
+      "alt": 6638,
+      "kind": "shared",
+      "tagline": { "en": "The mountain no one climbs", "hi": "वह शिखर जिस पर कोई नहीं चढ़ता", "hl": "Woh shikhar jis par koi nahi chadhta" },
+      "story": [
+        { "tag": "shastra", "text": { "en": "The Puranas describe Kailasa as the abode of Shiva and Parvati.", "hi": "पुराणों में कैलास को शिव-पार्वती का धाम कहा गया है।", "hl": "Puranon mein Kailash ko Shiv-Parvati ka dhaam kaha gaya hai." } },
+        { "tag": "itihas", "text": { "en": "Kailash is unclimbed; out of respect for its sanctity, climbing is not permitted.", "hi": "कैलास पर आज तक कोई नहीं चढ़ा; इसकी पवित्रता के सम्मान में आरोहण की अनुमति नहीं है।", "hl": "Kailash par aaj tak koi nahi chadha; iski pavitrata ke samman mein chadhai ki anumati nahi hai." } }
+      ],
+      "practice": [
+        { "en": "Pilgrims walk the parikrama of about 52 km around the peak.", "hi": "यात्री शिखर की लगभग 52 किमी की परिक्रमा करते हैं।", "hl": "Yatri shikhar ki lagbhag 52 km ki parikrama karte hain." },
+        { "en": "Bow from the north face and hold silence.", "hi": "उत्तरी मुख के सामने प्रणाम कर मौन रहें।", "hl": "North face ke saamne pranaam karke maun rahein." }
+      ],
+      "etiquette": [
+        { "en": "Do not set foot on the slopes of the mountain.", "hi": "पर्वत की ढलानों पर चढ़ने का प्रयास न करें।", "hl": "Parvat ki dhalaanon par chadhne ki koshish na karein." }
+      ],
+      "season": { "en": "June to September, with permits.", "hi": "जून से सितंबर, अनुमति के साथ।", "hl": "June se September, permit ke saath." },
+      "calendar": { "en": "India's MEA yatra, via Lipulekh (Uttarakhand) and Nathu La (Sikkim), ran June–August in 2025 and 2026; 2027 details are not yet announced.", "hi": "विदेश मंत्रालय की यात्रा लिपुलेख (उत्तराखंड) और नाथू ला (सिक्किम) से 2025 और 2026 में जून–अगस्त में हुई; 2027 का विवरण अभी घोषित नहीं।", "hl": "MEA ki yatra Lipulekh (Uttarakhand) aur Nathu La (Sikkim) se 2025 aur 2026 mein June–August mein hui; 2027 ki details abhi announce nahin hui." },
+      "traditions": [
+        { "who": { "en": "Hindu", "hi": "हिंदू", "hl": "Hindu" }, "belief": { "en": "Abode of Shiva and Parvati.", "hi": "शिव-पार्वती का धाम।", "hl": "Shiv-Parvati ka dhaam." } },
+        { "who": { "en": "Buddhist", "hi": "बौद्ध", "hl": "Bauddh" }, "belief": { "en": "Home of the deity Demchok (Chakrasamvara).", "hi": "देमचोक (चक्रसंवर) का निवास।", "hl": "Demchok (Chakrasamvara) ka niwas." } },
+        { "who": { "en": "Jain", "hi": "जैन", "hl": "Jain" }, "belief": { "en": "Associated with Ashtapada, where Rishabhadeva attained liberation.", "hi": "अष्टापद से जुड़ा, जहाँ ऋषभदेव को निर्वाण मिला।", "hl": "Ashtapad se juda, jahan Rishabhdev ko nirvana mila." } },
+        { "who": { "en": "Bon", "hi": "बोन", "hl": "Bon" }, "belief": { "en": "A sacred mountain linked to the founder Tonpa Shenrab.", "hi": "संस्थापक तोन्पा शेनरब से जुड़ा पवित्र पर्वत।", "hl": "Sansthapak Tonpa Shenrab se juda pavitra parvat." } }
+      ],
+      "links": [
+        { "label": "Wikipedia: Mount Kailash", "url": "https://en.wikipedia.org/wiki/Mount_Kailash" },
+        { "label": "MEA Kailash Manasarovar Yatra", "url": "https://kmy.gov.in/" },
+        { "label": "MEA notice: Yatra 2026", "url": "https://www.mea.gov.in/press-releases?dtl/41090/Launching+of+Kailash+Manasarovar+Yatra+2026" }
+      ]
+    },
+    {
+      "id": "gaumukh",
+      "name": { "en": "Gaumukh", "hi": "गौमुख" },
+      "region": { "en": "Uttarkashi, Uttarakhand", "hi": "उत्तरकाशी, उत्तराखंड", "hl": "Uttarkashi, Uttarakhand" },
+      "lat": 30.9268,
+      "lon": 79.0808,
+      "alt": 4023,
+      "altNote": { "en": "The glacier snout is retreating, so its position and height change over the years.", "hi": "हिमनद का मुहाना पीछे हट रहा है, इसलिए उसकी जगह और ऊँचाई बदलती रहती है।", "hl": "Glacier ka muhana peeche hat raha hai, isliye uski jagah aur height badalti rehti hai." },
+      "kind": "glacier",
+      "tagline": { "en": "The cow's mouth of ice where the Bhagirathi is born", "hi": "हिम का वह गोमुख, जहाँ से भागीरथी जन्म लेती है", "hl": "Barf ka woh gomukh jahan se Bhagirathi janm leti hai" },
+      "story": [
+        { "tag": "lok", "text": { "en": "The ice cave at the end of the Gangotri glacier was likened to a cow's mouth; pilgrims revere it as the first visible source of the Ganga.", "hi": "गंगोत्री हिमनद के छोर की बर्फ़ीली गुफ़ा गाय के मुख जैसी मानी गई; यात्री इसे गंगा का प्रत्यक्ष उद्गम मानते हैं।", "hl": "Gangotri glacier ke sire ki barfeeli gufa gaay ke mukh jaisi maani gayi; yatri ise Ganga ka pratyaksh udgam maante hain." } },
+        { "tag": "itihas", "text": { "en": "Surveys show the Gangotri glacier has been retreating; today's snout stands well above where it was two centuries ago.", "hi": "सर्वेक्षण बताते हैं कि गंगोत्री हिमनद पीछे हटता गया है; आज का मुहाना दो सदी पहले की जगह से काफ़ी ऊपर है।", "hl": "Survey batate hain ki Gangotri glacier peeche hatta gaya hai; aaj ka muhana do sau saal pehle ki jagah se kaafi upar hai." } }
+      ],
+      "practice": [
+        { "en": "Walk about 18 km from Gangotri by way of Chirbasa and Bhojbasa, slowly, letting the body adjust.", "hi": "गंगोत्री से चीड़बासा और भोजबासा होकर लगभग 18 किमी धीरे-धीरे चलें, शरीर को ऊँचाई में ढलने दें।", "hl": "Gangotri se Chirbasa aur Bhojbasa hote hue lagbhag 18 km dheere chalein, sharir ko height mein dhalne dein." },
+        { "en": "Bow from a safe distance and carry home only a little water.", "hi": "सुरक्षित दूरी से प्रणाम करें और घर के लिए थोड़ा-सा ही जल लें।", "hl": "Safe doori se pranam karein aur ghar ke liye thoda sa hi jal lein." }
+      ],
+      "etiquette": [
+        { "en": "A forest permit is needed inside Gangotri National Park, and numbers are limited.", "hi": "गंगोत्री राष्ट्रीय उद्यान में वन विभाग की अनुमति ज़रूरी है; यात्रियों की संख्या सीमित रहती है।", "hl": "Gangotri National Park mein forest permit zaroori hai; yatriyon ki sankhya limited rehti hai." },
+        { "en": "Never go under the ice face; blocks fall without warning.", "hi": "बर्फ़ की दीवार के नीचे कभी न जाएँ; टुकड़े बिना चेतावनी गिरते हैं।", "hl": "Barf ki deewar ke neeche kabhi na jaayein; tukde bina warning ke girte hain." }
+      ],
+      "season": { "en": "May–June and September–October; risky in the monsoon.", "hi": "मई–जून और सितंबर–अक्टूबर; बरसात में रास्ता जोखिम भरा।", "hl": "May–June aur September–October; barsaat mein raasta risky." },
+      "links": [
+        { "label": "Wikipedia: Gomukh", "url": "https://en.wikipedia.org/wiki/Gomukh" }
+      ]
+    },
+    {
+      "id": "tapovan",
+      "name": { "en": "Tapovan", "hi": "तपोवन" },
+      "region": { "en": "Uttarkashi, Uttarakhand", "hi": "उत्तरकाशी, उत्तराखंड", "hl": "Uttarkashi, Uttarakhand" },
+      "lat": 30.9102,
+      "lon": 79.0744,
+      "alt": 4463,
+      "kind": "tapasthali",
+      "tagline": { "en": "A meadow of austerity beneath Shivling", "hi": "शिवलिंग शिखर की गोद में तप का वन", "hl": "Shivling shikhar ki god mein tap ka maidan" },
+      "story": [
+        { "tag": "lok", "text": { "en": "Tapovan means a grove of tapas; below the Shivling peak, sadhus are remembered to have lived and meditated here for months.", "hi": "तपोवन यानी तप का वन; शिवलिंग शिखर के नीचे साधुओं के महीनों रहकर ध्यान करने की स्मृति यहाँ बसी है।", "hl": "Tapovan yaani tap ka van; Shivling ke neeche sadhuon ke mahino reh kar dhyan karne ki yaad yahan basi hai." } },
+        { "tag": "lok", "text": { "en": "The pointed peak above is seen as Shiva's own form, watching over those who sit in silence.", "hi": "ऊपर का नुकीला शिखर स्वयं शिव का रूप माना जाता है, जो मौन साधकों पर दृष्टि रखता है।", "hl": "Upar ka nukeela shikhar khud Shiv ka roop maana jaata hai, jo maun saadhakon par nazar rakhta hai." } }
+      ],
+      "practice": [
+        { "en": "Go beyond Gaumukh only with a guide; the glacier moraine shifts underfoot.", "hi": "गौमुख से आगे केवल मार्गदर्शक के साथ जाएँ; हिमनद का मलबा पैरों तले खिसकता है।", "hl": "Gaumukh se aage sirf guide ke saath jaayein; glacier ka malba pairon tale khisakta hai." },
+        { "en": "Sit facing Shivling at first light and keep mauna.", "hi": "पहली किरण के समय शिवलिंग की ओर मुख कर मौन में बैठें।", "hl": "Pehli kiran ke waqt Shivling ki taraf mukh karke maun mein baithein." }
+      ],
+      "etiquette": [
+        { "en": "Leave no trace, and never disturb anyone's sadhana.", "hi": "कोई निशान न छोड़ें और किसी की साधना में विघ्न न डालें।", "hl": "Koi nishaan na chhodein aur kisi ki sadhana mein vighn na daalein." }
+      ],
+      "season": { "en": "June and September to early October.", "hi": "जून, तथा सितंबर से अक्टूबर के आरंभ तक।", "hl": "June, aur September se early October tak." },
+      "links": [
+        { "label": "Wikipedia: Mount Shivling", "url": "https://en.wikipedia.org/wiki/Mount_Shivling" },
+        { "label": "Wikipedia: Gomukh", "url": "https://en.wikipedia.org/wiki/Gomukh" }
+      ]
+    },
+    {
+      "id": "madhyamaheshwar",
+      "name": { "en": "Madhyamaheshwar", "hi": "मध्यमहेश्वर" },
+      "region": { "en": "Rudraprayag, Uttarakhand", "hi": "रुद्रप्रयाग, उत्तराखंड", "hl": "Rudraprayag, Uttarakhand" },
+      "lat": 30.6370,
+      "lon": 79.2161,
+      "alt": 3497,
+      "altNote": { "en": "Quoted figures vary from about 3,290 to 3,500 m.", "hi": "अलग-अलग स्रोतों में ऊँचाई लगभग 3,290 से 3,500 मीटर बताई जाती है।", "hl": "Alag-alag sources mein height lagbhag 3,290 se 3,500 m batayi jaati hai." },
+      "kind": "kedar",
+      "tagline": { "en": "Shiva's navel, cradled beneath Chaukhamba", "hi": "चौखंभा की छाया में शिव की नाभि", "hl": "Chaukhamba ke saaye mein Shiv ki naabhi" },
+      "story": [
+        { "tag": "katha", "text": { "en": "In the Panch Kedar tale, the navel, the middle of the bull-form Shiva, appeared here.", "hi": "पंच केदार की कथा में बैल-रूप शिव का मध्य भाग, नाभि, यहाँ प्रकट हुआ।", "hl": "Panch Kedar ki katha mein bail-roop Shiv ka beech ka hissa, naabhi, yahan prakat hua." } },
+        { "tag": "lok", "text": { "en": "Higher up, at Budha (old) Madhyamaheshwar, little pools hold the reflection of Chaukhamba, and pilgrims climb there at dawn.", "hi": "थोड़ा ऊपर बूढ़ा मध्यमहेश्वर में छोटे तालों में चौखंभा का प्रतिबिंब दिखता है; यात्री भोर में वहाँ चढ़ते हैं।", "hl": "Thoda upar Budha Madhyamaheshwar mein chhote taalon mein Chaukhamba ka aks dikhta hai; yatri subah wahan chadhte hain." } }
+      ],
+      "practice": [
+        { "en": "Walk in from Ransi by way of Gaundar, resting in village homes.", "hi": "रांसी से गौंडार होते हुए पैदल चलें, गाँव के घरों में विश्राम करें।", "hl": "Ransi se Gaundar hote hue paidal chalein, gaon ke gharon mein aaram karein." },
+        { "en": "Climb to the old shrine at sunrise and sit quietly by the water.", "hi": "सूर्योदय पर बूढ़े मंदिर तक चढ़ें और जल के पास शांत बैठें।", "hl": "Sunrise par purane mandir tak chadhein aur paani ke paas chup-chaap baithein." }
+      ],
+      "etiquette": [
+        { "en": "Supplies are scarce here; travel light and carry your waste back.", "hi": "यहाँ साधन कम हैं; हल्का सामान रखें और कचरा साथ वापस ले जाएँ।", "hl": "Yahan saaman kam milta hai; halka chalein aur kachra saath wapas le jaayein." }
+      ],
+      "season": { "en": "May to November; closed in winter.", "hi": "मई से नवंबर तक; सर्दियों में बंद।", "hl": "May se November tak; sardiyon mein band." },
+      "calendar": { "en": "The opening date is fixed at Ukhimath's Omkareshwar temple around Baisakhi; in winter the deity's doli rests there.", "hi": "कपाट खुलने की तिथि बैसाखी के आसपास ऊखीमठ के ओंकारेश्वर मंदिर में तय होती है; सर्दियों में डोली वहीं विराजती है।", "hl": "Kapat khulne ki tithi Baisakhi ke aas-paas Ukhimath ke Omkareshwar mandir mein tay hoti hai; sardiyon mein doli wahin rehti hai." },
+      "links": [
+        { "label": "Wikipedia: Madhyamaheshwar", "url": "https://en.wikipedia.org/wiki/Madhyamaheshwar" },
+        { "label": "Badrinath-Kedarnath Temple Committee", "url": "https://badrinath-kedarnath.gov.in/" }
+      ]
+    },
+    {
+      "id": "tungnath",
+      "name": { "en": "Tungnath", "hi": "तुंगनाथ" },
+      "region": { "en": "Rudraprayag, Uttarakhand", "hi": "रुद्रप्रयाग, उत्तराखंड", "hl": "Rudraprayag, Uttarakhand" },
+      "lat": 30.4890,
+      "lon": 79.2171,
+      "alt": 3680,
+      "kind": "kedar",
+      "tagline": { "en": "The highest Kedar, above the meadows of Chopta", "hi": "चोपता के बुग्यालों के ऊपर, सबसे ऊँचा केदार", "hl": "Chopta ke bugyalon ke upar, sabse ooncha Kedar" },
+      "story": [
+        { "tag": "katha", "text": { "en": "Here, the story goes, the arms of Shiva's bull form appeared.", "hi": "कथा है कि यहाँ बैल-रूप शिव की भुजाएँ प्रकट हुईं।", "hl": "Katha hai ki yahan bail-roop Shiv ki bhujayein prakat huin." } },
+        { "tag": "katha", "text": { "en": "On Chandrashila, the summit just above, Rama is said to have meditated after the war in Lanka.", "hi": "ठीक ऊपर चंद्रशिला शिखर पर लंका-युद्ध के बाद श्रीराम के ध्यान करने की कथा है।", "hl": "Theek upar Chandrashila shikhar par Lanka yuddh ke baad Shri Ram ke dhyan karne ki katha hai." } },
+        { "tag": "itihas", "text": { "en": "It is often described as one of the highest Shiva temples in the world.", "hi": "इसे प्रायः संसार के सबसे ऊँचे शिव मंदिरों में गिना जाता है।", "hl": "Ise aksar duniya ke sabse oonche Shiv mandiron mein gina jaata hai." } }
+      ],
+      "practice": [
+        { "en": "Walk the 3.5 km path from Chopta at an unhurried pace.", "hi": "चोपता से 3.5 किमी का रास्ता बिना हड़बड़ी के चलें।", "hl": "Chopta se 3.5 km ka raasta aaram se chalein." },
+        { "en": "Climb on to Chandrashila before sunrise and greet the sun in silence.", "hi": "सूर्योदय से पहले चंद्रशिला चढ़ें और मौन रहकर सूर्य का स्वागत करें।", "hl": "Sunrise se pehle Chandrashila chadhein aur maun rehkar surya ka swagat karein." }
+      ],
+      "etiquette": [
+        { "en": "Stay on the stone path; alpine meadows heal very slowly.", "hi": "पत्थर के रास्ते पर ही चलें; बुग्याल बहुत धीरे भरते हैं।", "hl": "Pathar ke raaste par hi chalein; bugyal bahut dheere theek hote hain." }
+      ],
+      "season": { "en": "April or May to November.", "hi": "अप्रैल-मई से नवंबर तक।", "hl": "April-May se November tak." },
+      "calendar": { "en": "The opening date is fixed on Baisakhi and the closing date on Vijayadashami, at Makkumath, its winter seat.", "hi": "खुलने की तिथि बैसाखी पर और बंद होने की तिथि विजयादशमी पर शीतकालीन गद्दी मक्कूमठ में तय होती है।", "hl": "Khulne ki tithi Baisakhi par aur band hone ki tithi Vijayadashami par winter seat Makkumath mein tay hoti hai." },
+      "links": [
+        { "label": "Wikipedia: Tungnath", "url": "https://en.wikipedia.org/wiki/Tungnath" },
+        { "label": "Badrinath-Kedarnath Temple Committee", "url": "https://badrinath-kedarnath.gov.in/" }
+      ]
+    },
+    {
+      "id": "rudranath",
+      "name": { "en": "Rudranath", "hi": "रुद्रनाथ" },
+      "region": { "en": "Chamoli, Uttarakhand", "hi": "चमोली, उत्तराखंड", "hl": "Chamoli, Uttarakhand" },
+      "lat": 30.5186,
+      "lon": 79.3182,
+      "alt": 3600,
+      "altNote": { "en": "Some references list about 2,290 m; around 3,600 m is widely accepted.", "hi": "कुछ स्रोत लगभग 2,290 मीटर लिखते हैं; सामान्यतः लगभग 3,600 मीटर माना जाता है।", "hl": "Kuch sources 2,290 m likhte hain; aam taur par lagbhag 3,600 m maana jaata hai." },
+      "kind": "kedar",
+      "tagline": { "en": "Where Shiva's face looks out of the rock", "hi": "जहाँ शिला में शिव का मुख विराजता है", "hl": "Jahan shila mein Shiv ka mukh viraajta hai" },
+      "story": [
+        { "tag": "katha", "text": { "en": "In the Panch Kedar tale, Shiva's face appeared here; he is worshipped as Neelkanth Mahadev.", "hi": "पंच केदार कथा में यहाँ शिव का मुख प्रकट हुआ; उन्हें नीलकंठ महादेव रूप में पूजा जाता है।", "hl": "Panch Kedar katha mein yahan Shiv ka mukh prakat hua; unhe Neelkanth Mahadev roop mein pooja jaata hai." } },
+        { "tag": "lok", "text": { "en": "Many offer pind for their ancestors at the stream called Vaitarani, believing it eases their passage.", "hi": "वैतरणी कहलाने वाली धारा पर बहुत से लोग पितरों का पिंडदान करते हैं, मान्यता है कि इससे उनकी गति सुगम होती है।", "hl": "Vaitarani kehlaane wali dhaara par log pitron ka pind daan karte hain; maanyata hai ki isse unki gati aasaan hoti hai." } }
+      ],
+      "practice": [
+        { "en": "Walk in from Sagar village near Gopeshwar; the trail is long, steep and wild.", "hi": "गोपेश्वर के पास सगर गाँव से पैदल जाएँ; रास्ता लंबा, खड़ा और वन्य है।", "hl": "Gopeshwar ke paas Sagar gaon se paidal jaayein; raasta lamba, khada aur jungli hai." },
+        { "en": "Offer water and bel leaves, and remember your ancestors.", "hi": "जल और बेलपत्र अर्पित करें, पितरों का स्मरण करें।", "hl": "Jal aur belpatra arpit karein, pitron ko yaad karein." }
+      ],
+      "etiquette": [
+        { "en": "The trail lies within a wildlife sanctuary; go with a local guide and leave nothing behind.", "hi": "रास्ता वन्यजीव अभयारण्य से होकर जाता है; स्थानीय मार्गदर्शक के साथ चलें और कुछ पीछे न छोड़ें।", "hl": "Raasta wildlife sanctuary se hokar jaata hai; local guide ke saath chalein aur kuch peeche na chhodein." }
+      ],
+      "season": { "en": "May to October.", "hi": "मई से अक्टूबर तक।", "hl": "May se October tak." },
+      "calendar": { "en": "When the doors close in autumn, the deity comes down to the Gopinath temple in Gopeshwar for winter.", "hi": "शरद में कपाट बंद होने पर भगवान की डोली सर्दियों के लिए गोपेश्वर के गोपीनाथ मंदिर आती है।", "hl": "Sharad mein kapat band hone par doli sardiyon ke liye Gopeshwar ke Gopinath mandir aati hai." },
+      "links": [
+        { "label": "Wikipedia: Rudranath", "url": "https://en.wikipedia.org/wiki/Rudranath" }
+      ]
+    },
+    {
+      "id": "kalpeshwar",
+      "name": { "en": "Kalpeshwar", "hi": "कल्पेश्वर" },
+      "region": { "en": "Urgam valley, Chamoli", "hi": "उर्गम घाटी, चमोली", "hl": "Urgam valley, Chamoli" },
+      "lat": 30.5504,
+      "lon": 79.4491,
+      "alt": 2200,
+      "kind": "kedar",
+      "tagline": { "en": "Shiva's matted locks, open in every season", "hi": "शिव की जटाएँ, हर ऋतु में खुले पट", "hl": "Shiv ki jataayein, har mausam khula dhaam" },
+      "story": [
+        { "tag": "katha", "text": { "en": "The bull's matted locks (jata) appeared here; it is the one Panch Kedar worshipped all year round.", "hi": "यहाँ शिव की जटाएँ प्रकट हुईं; पंच केदार में यही धाम पूरे वर्ष खुला रहता है।", "hl": "Yahan Shiv ki jataayein prakat huin; Panch Kedar mein yahi dhaam poore saal khula rehta hai." } },
+        { "tag": "katha", "text": { "en": "Sage Durvasa is said to have done penance here beneath a wish-granting kalpa tree, which gave the shrine its name.", "hi": "कथा है कि ऋषि दुर्वासा ने यहाँ कल्पवृक्ष के नीचे तप किया, इसी से नाम कल्पेश्वर पड़ा।", "hl": "Katha hai ki Rishi Durvasa ne yahan Kalpavriksh ke neeche tap kiya, isi se naam Kalpeshwar pada." } }
+      ],
+      "practice": [
+        { "en": "Reach the Urgam valley from Helang and walk the last stretch to the cave shrine.", "hi": "हेलंग से उर्गम घाटी पहुँचें और आख़िरी हिस्सा पैदल गुफ़ा-मंदिर तक चलें।", "hl": "Helang se Urgam valley pahunchein aur aakhri hissa paidal gufa-mandir tak chalein." },
+        { "en": "Pray before the rock where the locks are venerated.", "hi": "जिस शिला में जटाएँ पूजी जाती हैं, वहाँ प्रार्थना करें।", "hl": "Jis shila mein jataayein pooji jaati hain, wahan prarthana karein." }
+      ],
+      "etiquette": [
+        { "en": "Ask before photographing villagers, and buy what Urgam grows.", "hi": "ग्रामीणों की तस्वीर लेने से पहले पूछें और उर्गम की उपज ख़रीदें।", "hl": "Gaon walon ki photo se pehle poochhein, aur Urgam ki upaj khareedein." }
+      ],
+      "season": { "en": "All year; winters are cold, with occasional snow.", "hi": "वर्षभर; सर्दियाँ ठंडी, कभी-कभी हिमपात।", "hl": "Saal bhar; sardiyan thandi, kabhi-kabhi barf." },
+      "links": [
+        { "label": "Wikipedia: Kalpeshwar", "url": "https://en.wikipedia.org/wiki/Kalpeshwar" }
+      ]
+    },
+    {
+      "id": "vishnuprayag",
+      "name": { "en": "Vishnuprayag", "hi": "विष्णुप्रयाग" },
+      "region": { "en": "Chamoli, Uttarakhand", "hi": "चमोली, उत्तराखंड", "hl": "Chamoli, Uttarakhand" },
+      "lat": 30.5625,
+      "lon": 79.5753,
+      "alt": 1372,
+      "altNote": { "en": "Figures of about 1,370–1,450 m are quoted.", "hi": "ऊँचाई लगभग 1,370 से 1,450 मीटर बताई जाती है।", "hl": "Height lagbhag 1,370 se 1,450 m batayi jaati hai." },
+      "kind": "prayag",
+      "tagline": { "en": "The first confluence: Alaknanda meets Dhauli", "hi": "पहला प्रयाग: अलकनंदा और धौली का मिलन", "hl": "Pehla prayag: Alaknanda aur Dhauli ka milan" },
+      "story": [
+        { "tag": "lok", "text": { "en": "First of the five prayags going downstream: the Dhauliganga, coming from the Niti side, joins the Alaknanda.", "hi": "बहाव की दिशा में पंच प्रयाग का पहला: नीति घाटी से आती धौलीगंगा यहाँ अलकनंदा में मिलती है।", "hl": "Bahaav ki disha mein Panch Prayag ka pehla: Niti ghaati se aati Dhauliganga yahan Alaknanda mein milti hai." } },
+        { "tag": "katha", "text": { "en": "Narada is said to have meditated here until Vishnu appeared to him.", "hi": "कथा है कि नारद ने यहाँ ध्यान किया और विष्णु उनके सामने प्रकट हुए।", "hl": "Katha hai ki Narad ne yahan dhyan kiya aur Vishnu unke saamne prakat hue." } }
+      ],
+      "practice": [
+        { "en": "Pause between Joshimath and Govindghat and repeat 'Om Namo Narayanaya' by the water.", "hi": "जोशीमठ और गोविंदघाट के बीच रुककर जल के पास 'ॐ नमो नारायणाय' जपें।", "hl": "Joshimath aur Govindghat ke beech rukkar paani ke paas 'Om Namo Narayanaya' japein." },
+        { "en": "Visit the small Vishnu temple above the meeting point.", "hi": "संगम के ऊपर बने छोटे विष्णु मंदिर के दर्शन करें।", "hl": "Sangam ke upar bane chhote Vishnu mandir ke darshan karein." }
+      ],
+      "etiquette": [
+        { "en": "The current is violent; stay behind the railings.", "hi": "धारा प्रचंड है; रेलिंग के पीछे ही रहें।", "hl": "Dhaara bahut tez hai; railing ke peeche hi rahein." }
+      ],
+      "season": { "en": "All year; monsoon landslides may close the road.", "hi": "वर्षभर; बरसात में भूस्खलन से रास्ता बंद हो सकता है।", "hl": "Saal bhar; barsaat mein landslide se raasta band ho sakta hai." },
+      "links": [
+        { "label": "Wikipedia: Vishnuprayag", "url": "https://en.wikipedia.org/wiki/Vishnuprayag" }
+      ]
+    },
+    {
+      "id": "nandaprayag",
+      "name": { "en": "Nandaprayag", "hi": "नंदप्रयाग" },
+      "region": { "en": "Chamoli, Uttarakhand", "hi": "चमोली, उत्तराखंड", "hl": "Chamoli, Uttarakhand" },
+      "lat": 30.3311,
+      "lon": 79.3150,
+      "alt": 914,
+      "kind": "prayag",
+      "tagline": { "en": "Where the Nandakini gives herself to the Alaknanda", "hi": "जहाँ नंदाकिनी अलकनंदा में समा जाती है", "hl": "Jahan Nandakini Alaknanda mein sama jaati hai" },
+      "story": [
+        { "tag": "itihas", "text": { "en": "The Nandakini, rising from the snows near Nanda Ghunti, meets the Alaknanda here: the second prayag downstream.", "hi": "नंदा घुंटी के हिम से निकली नंदाकिनी यहाँ अलकनंदा से मिलती है: बहाव में दूसरा प्रयाग।", "hl": "Nanda Ghunti ke barf se nikli Nandakini yahan Alaknanda se milti hai: bahaav mein doosra prayag." } },
+        { "tag": "katha", "text": { "en": "A king named Nanda is said to have held a great yajna here; a temple to Gopal, the child Krishna, stands in the town.", "hi": "कथा है कि राजा नंद ने यहाँ महायज्ञ किया; नगर में बालकृष्ण गोपाल का मंदिर है।", "hl": "Katha hai ki Raja Nand ne yahan mahayagya kiya; qasbe mein Gopal (baal Krishna) ka mandir hai." } }
+      ],
+      "practice": [
+        { "en": "Take darshan of Gopal ji, then walk down to touch the water.", "hi": "गोपाल जी के दर्शन करें, फिर उतरकर जल का स्पर्श करें।", "hl": "Gopal ji ke darshan karein, phir neeche utarkar jal ko chhuyein." },
+        { "en": "Offer a flower, and ask that your own streams find their meeting.", "hi": "एक पुष्प अर्पित करें और मन की बिखरी धाराओं के मिलन की प्रार्थना करें।", "hl": "Ek phool arpit karein aur man ki bikhri dhaaraon ke milne ki prarthana karein." }
+      ],
+      "etiquette": [
+        { "en": "Keep plastic and foil offerings out of the river.", "hi": "प्लास्टिक या पन्नी वाली सामग्री नदी में न डालें।", "hl": "Plastic ya foil wali samagri nadi mein na daalein." }
+      ],
+      "season": { "en": "All year.", "hi": "वर्षभर।", "hl": "Saal bhar." },
+      "links": [
+        { "label": "Wikipedia: Nandaprayag", "url": "https://en.wikipedia.org/wiki/Nandaprayag" }
+      ]
+    },
+    {
+      "id": "karnaprayag",
+      "name": { "en": "Karnaprayag", "hi": "कर्णप्रयाग" },
+      "region": { "en": "Chamoli, Uttarakhand", "hi": "चमोली, उत्तराखंड", "hl": "Chamoli, Uttarakhand" },
+      "lat": 30.2590,
+      "lon": 79.2180,
+      "alt": 860,
+      "altNote": { "en": "Guides often quote 1,451 m; map data put the confluence near 800–860 m.", "hi": "कई गाइड 1,451 मीटर लिखते हैं; मानचित्र के अनुसार संगम लगभग 800–860 मीटर पर है।", "hl": "Kai guides 1,451 m likhte hain; map data ke hisaab se sangam 800–860 m ke aas-paas hai." },
+      "kind": "prayag",
+      "tagline": { "en": "Karna's tapas at the meeting of the Pindar", "hi": "पिंडर के संगम पर कर्ण की तपस्थली", "hl": "Pindar ke sangam par Karna ki tapasthali" },
+      "story": [
+        { "tag": "katha", "text": { "en": "Karna is said to have worshipped the Sun here and received his armour and earrings.", "hi": "कथा है कि कर्ण ने यहाँ सूर्य की उपासना की और कवच-कुंडल पाए।", "hl": "Katha hai ki Karna ne yahan Surya ki upasana ki aur kavach-kundal paaye." } },
+        { "tag": "itihas", "text": { "en": "The Pindar, fed by the Pindari glacier, joins the Alaknanda here.", "hi": "पिंडारी हिमनद से पोषित पिंडर नदी यहाँ अलकनंदा में मिलती है।", "hl": "Pindari glacier se nikli Pindar nadi yahan Alaknanda mein milti hai." } }
+      ],
+      "practice": [
+        { "en": "Sprinkle water at the sangam and face the sun with a quiet arghya.", "hi": "संगम पर जल का आचमन करें और सूर्य को अर्घ्य दें।", "hl": "Sangam par aachman karein aur Surya ko arghya dein." },
+        { "en": "Visit the Karna and Uma Devi temples.", "hi": "कर्ण मंदिर और उमा देवी मंदिर के दर्शन करें।", "hl": "Karna mandir aur Uma Devi mandir ke darshan karein." }
+      ],
+      "etiquette": [
+        { "en": "The ghats are slippery and the water swift; take care.", "hi": "घाट फिसलन भरे और धारा तेज़ है; सावधान रहें।", "hl": "Ghaat phisalan bhare aur dhaara tez hai; dhyan se." }
+      ],
+      "season": { "en": "All year.", "hi": "वर्षभर।", "hl": "Saal bhar." },
+      "links": [
+        { "label": "Wikipedia: Karnaprayag", "url": "https://en.wikipedia.org/wiki/Karnaprayag" }
+      ]
+    },
+    {
+      "id": "rudraprayag",
+      "name": { "en": "Rudraprayag", "hi": "रुद्रप्रयाग" },
+      "region": { "en": "Rudraprayag, Uttarakhand", "hi": "रुद्रप्रयाग, उत्तराखंड", "hl": "Rudraprayag, Uttarakhand" },
+      "lat": 30.2851,
+      "lon": 78.9811,
+      "alt": 690,
+      "altNote": { "en": "Some sources quote about 895 m.", "hi": "कुछ स्रोत लगभग 895 मीटर बताते हैं।", "hl": "Kuch sources lagbhag 895 m batate hain." },
+      "kind": "prayag",
+      "tagline": { "en": "Kedar's Mandakini meets Badri's Alaknanda", "hi": "केदार की मंदाकिनी, बदरी की अलकनंदा: यहाँ एक", "hl": "Kedar ki Mandakini aur Badri ki Alaknanda yahan ek" },
+      "story": [
+        { "tag": "katha", "text": { "en": "Narada is said to have done penance here until Shiva, as Rudra, taught him music.", "hi": "कथा है कि नारद ने यहाँ तप किया और रुद्र रूप शिव ने उन्हें संगीत सिखाया।", "hl": "Katha hai ki Narad ne yahan tap kiya aur Rudra roop Shiv ne unhe sangeet sikhaya." } },
+        { "tag": "lok", "text": { "en": "Here the yatra road divides: up the Mandakini to Kedarnath, up the Alaknanda to Badrinath.", "hi": "यहीं यात्रा-मार्ग बँटता है: मंदाकिनी के साथ केदारनाथ, अलकनंदा के साथ बदरीनाथ।", "hl": "Yahin se raasta bantta hai: Mandakini ke saath Kedarnath, Alaknanda ke saath Badrinath." } },
+        { "tag": "katha", "text": { "en": "At the Koteshwar cave nearby, Shiva is said to have meditated on his way to Kedar.", "hi": "पास की कोटेश्वर गुफ़ा में कथा अनुसार शिव ने केदार जाते हुए ध्यान किया।", "hl": "Paas ki Koteshwar gufa mein katha ke anusaar Shiv ne Kedar jaate hue dhyan kiya." } }
+      ],
+      "practice": [
+        { "en": "Take darshan at the Rudranath and Chamunda temples by the sangam.", "hi": "संगम पर रुद्रनाथ और चामुंडा मंदिर के दर्शन करें।", "hl": "Sangam par Rudranath aur Chamunda mandir ke darshan karein." },
+        { "en": "Walk to the Koteshwar cave on the Alaknanda bank.", "hi": "अलकनंदा किनारे कोटेश्वर गुफ़ा तक जाएँ।", "hl": "Alaknanda kinare Koteshwar gufa tak jaayein." }
+      ],
+      "etiquette": [
+        { "en": "Keep off the river rocks during the monsoon.", "hi": "बरसात में नदी की चट्टानों पर न उतरें।", "hl": "Barsaat mein nadi ke pattharon par na utrein." }
+      ],
+      "season": { "en": "All year.", "hi": "वर्षभर।", "hl": "Saal bhar." },
+      "links": [
+        { "label": "Wikipedia: Rudraprayag", "url": "https://en.wikipedia.org/wiki/Rudraprayag" },
+        { "label": "Rudraprayag district", "url": "https://rudraprayag.gov.in/" }
+      ]
+    },
+    {
+      "id": "triyuginarayan",
+      "name": { "en": "Triyuginarayan", "hi": "त्रियुगीनारायण" },
+      "region": { "en": "Rudraprayag, Uttarakhand", "hi": "रुद्रप्रयाग, उत्तराखंड", "hl": "Rudraprayag, Uttarakhand" },
+      "lat": 30.6424,
+      "lon": 78.9780,
+      "alt": 1980,
+      "kind": "temple",
+      "tagline": { "en": "A wedding fire never allowed to die", "hi": "विवाह की वह अग्नि, जिसे कभी बुझने नहीं दिया जाता", "hl": "Vivah ki woh agni jise kabhi bujhne nahin diya jaata" },
+      "story": [
+        { "tag": "katha", "text": { "en": "Shiva and Parvati are said to have married here, with Vishnu giving away the bride as her brother.", "hi": "कथा है कि यहाँ शिव-पार्वती का विवाह हुआ, और विष्णु ने भाई बनकर कन्यादान किया।", "hl": "Katha hai ki yahan Shiv-Parvati ka vivah hua, aur Vishnu ne bhai bankar kanyadaan kiya." } },
+        { "tag": "lok", "text": { "en": "The fire before the temple is called the Akhand Dhuni and is believed to have burned since that wedding.", "hi": "मंदिर के आगे जलती अग्नि अखंड धूनी कहलाती है; मान्यता है कि वह उसी विवाह से जल रही है।", "hl": "Mandir ke aage jalti agni Akhand Dhuni kehlaati hai; maanyata hai ki woh usi vivah se jal rahi hai." } },
+        { "tag": "lok", "text": { "en": "Couples carry home a pinch of its ash for harmony, and many come here to marry.", "hi": "दंपती सुखी दांपत्य के लिए इसकी थोड़ी भस्म साथ ले जाते हैं; बहुत से लोग यहीं विवाह करते हैं।", "hl": "Jode sukhi shaadi ke liye iski thodi bhasm le jaate hain; kaafi log yahin shaadi karte hain." } }
+      ],
+      "practice": [
+        { "en": "Offer a stick of wood to the dhuni and take a little ash with folded hands.", "hi": "धूनी में एक समिधा अर्पित करें और हाथ जोड़कर थोड़ी भस्म लें।", "hl": "Dhuni mein ek samidha chadhayein aur haath jodkar thodi bhasm lein." },
+        { "en": "Visit the kunds named for Rudra, Vishnu, Brahma and Saraswati.", "hi": "रुद्र, विष्णु, ब्रह्म और सरस्वती कुंड के दर्शन करें।", "hl": "Rudra, Vishnu, Brahma aur Saraswati kund ke darshan karein." }
+      ],
+      "etiquette": [
+        { "en": "If a wedding is under way, give it space and ask before taking photos.", "hi": "विवाह चल रहा हो तो दूरी रखें और फ़ोटो लेने से पहले पूछें।", "hl": "Shaadi chal rahi ho to thoda door rahein aur photo se pehle poochh lein." }
+      ],
+      "season": { "en": "All year; winter can bring snow.", "hi": "वर्षभर; सर्दियों में हिमपात हो सकता है।", "hl": "Saal bhar; sardiyon mein barf gir sakti hai." },
+      "links": [
+        { "label": "Wikipedia: Triyuginarayan Temple", "url": "https://en.wikipedia.org/wiki/Triyuginarayan_Temple" }
+      ]
+    },
+    {
+      "id": "mana",
+      "name": { "en": "Mana", "hi": "माणा" },
+      "region": { "en": "Chamoli, Uttarakhand", "hi": "चमोली, उत्तराखंड", "hl": "Chamoli, Uttarakhand" },
+      "lat": 30.7705,
+      "lon": 79.4959,
+      "alt": 3200,
+      "kind": "village",
+      "tagline": { "en": "The village where Vyasa is said to have told the Mahabharata", "hi": "वह गाँव जहाँ व्यास के महाभारत लिखवाने की कथा है", "hl": "Woh gaon jahan Vyas ke Mahabharat likhwane ki katha hai" },
+      "story": [
+        { "tag": "katha", "text": { "en": "In the cave called Vyas Gufa, the sage Vyasa is said to have dictated the Mahabharata to Ganesha.", "hi": "व्यास गुफ़ा में महर्षि व्यास के गणेश जी से महाभारत लिखवाने की कथा है।", "hl": "Vyas Gufa mein Maharishi Vyas ke Ganesh ji se Mahabharat likhwane ki katha hai." } },
+        { "tag": "katha", "text": { "en": "Bhim Pul, a natural rock bridge over the Saraswati, is said to have been laid by Bhima for Draupadi on the Pandavas' last journey.", "hi": "सरस्वती पर बनी प्राकृतिक शिला भीम पुल कहलाती है; कहते हैं महाप्रस्थान में भीम ने इसे द्रौपदी के लिए रखा।", "hl": "Saraswati par bani qudrati chattaan Bhim Pul kehlaati hai; kehte hain aakhri yatra mein Bhim ne ise Draupadi ke liye rakha." } },
+        { "tag": "lok", "text": { "en": "Before Badrinath closes, women of Mana weave a woollen wrap that is soaked in ghee and draped on the deity for winter.", "hi": "बदरीनाथ के कपाट बंद होने से पहले माणा की महिलाएँ ऊनी कंबल बुनती हैं, जिसे घी लगाकर सर्दियों के लिए भगवान को ओढ़ाया जाता है।", "hl": "Badrinath band hone se pehle Mana ki mahilayein ooni kambal bunti hain, jise ghee lagakar sardiyon ke liye Bhagwan ko odhaya jaata hai." } }
+      ],
+      "practice": [
+        { "en": "Walk to Vyas Gufa, Ganesh Gufa and Bhim Pul.", "hi": "व्यास गुफ़ा, गणेश गुफ़ा और भीम पुल तक पैदल जाएँ।", "hl": "Vyas Gufa, Ganesh Gufa aur Bhim Pul tak paidal jaayein." },
+        { "en": "Watch the Saraswati rush into the Alaknanda at Keshav Prayag.", "hi": "केशव प्रयाग में सरस्वती को अलकनंदा में उतरते देखें।", "hl": "Keshav Prayag mein Saraswati ko Alaknanda mein milte dekhein." },
+        { "en": "Buy something woollen from the village weavers.", "hi": "गाँव के बुनकरों से कोई ऊनी वस्तु ख़रीदें।", "hl": "Gaon ke bunkaron se koi ooni cheez khareedein." }
+      ],
+      "etiquette": [
+        { "en": "This is a living village; ask before photographing people or homes.", "hi": "यह बसा हुआ गाँव है; लोगों या घरों की तस्वीर से पहले अनुमति लें।", "hl": "Yeh basa hua gaon hai; logon ya gharon ki photo se pehle poochhein." }
+      ],
+      "season": { "en": "May to October; in winter the village moves down to lower valleys.", "hi": "मई से अक्टूबर; सर्दियों में पूरा गाँव निचली घाटियों में उतर आता है।", "hl": "May se October; sardiyon mein poora gaon neeche ki ghaatiyon mein aa jaata hai." },
+      "links": [
+        { "label": "Wikipedia: Mana", "url": "https://en.wikipedia.org/wiki/Mana,_Chamoli" }
+      ]
+    },
+    {
+      "id": "jyotirmath",
+      "name": { "en": "Jyotirmath (Joshimath)", "hi": "ज्योतिर्मठ (जोशीमठ)" },
+      "region": { "en": "Chamoli, Uttarakhand", "hi": "चमोली, उत्तराखंड", "hl": "Chamoli, Uttarakhand" },
+      "lat": 30.5564,
+      "lon": 79.5658,
+      "alt": 1875,
+      "kind": "math",
+      "tagline": { "en": "Shankara's seat of the north", "hi": "शंकराचार्य की उत्तर दिशा की पीठ", "hl": "Shankaracharya ki uttar disha ki peeth" },
+      "story": [
+        { "tag": "itihas", "text": { "en": "It is the northern of the four mathas of Adi Shankaracharya's tradition, linked to the Atharva Veda and the great saying 'Ayam Atma Brahma'.", "hi": "आदि शंकराचार्य की परंपरा के चार मठों में यह उत्तर का मठ है, अथर्ववेद और महावाक्य 'अयमात्मा ब्रह्म' से जुड़ा।", "hl": "Adi Shankaracharya ki parampara ke chaar mathon mein yeh uttar ka math hai, Atharvaveda aur mahavakya 'Ayam Atma Brahma' se juda." } },
+        { "tag": "katha", "text": { "en": "Shankara is said to have found insight meditating beneath the old mulberry, the kalpavriksha, here.", "hi": "कथा है कि शंकर ने यहाँ प्राचीन शहतूत (कल्पवृक्ष) के नीचे तप कर ज्ञान पाया।", "hl": "Katha hai ki Shankar ne yahan purane shahtoot (kalpavriksh) ke neeche tap karke gyan paaya." } },
+        { "tag": "lok", "text": { "en": "At the Narsingh temple it is believed one arm of the image grows thinner; when it gives way, the road to Badri will close and Vishnu will be worshipped at Bhavishya Badri.", "hi": "नृसिंह मंदिर में मान्यता है कि मूर्ति की एक भुजा पतली होती जा रही है; जिस दिन वह टूटेगी, बदरी का मार्ग बंद होगा और पूजा भविष्य बदरी में होगी।", "hl": "Narsingh mandir mein maanyata hai ki murti ki ek baazu patli hoti ja rahi hai; jis din woh tootegi, Badri ka raasta band hoga aur puja Bhavishya Badri mein hogi." } },
+        { "tag": "itihas", "text": { "en": "Ground subsidence damaged many homes here in 2023; these slopes are fragile.", "hi": "2023 में भू-धँसाव से यहाँ बहुत-से घर क्षतिग्रस्त हुए; ये ढलान नाज़ुक हैं।", "hl": "2023 mein zameen dhansne se yahan kaafi ghar kharab hue; yeh dhalaanein bahut naazuk hain." } }
+      ],
+      "practice": [
+        { "en": "Take darshan at the Narsingh temple.", "hi": "नृसिंह मंदिर में दर्शन करें।", "hl": "Narsingh mandir mein darshan karein." },
+        { "en": "Sit quietly near the old kalpavriksha and Shankara's cave.", "hi": "प्राचीन कल्पवृक्ष और शंकर गुफ़ा के पास कुछ देर शांत बैठें।", "hl": "Purane kalpavriksh aur Shankar gufa ke paas kuch der shaant baithein." }
+      ],
+      "etiquette": [
+        { "en": "Tread lightly on a fragile town: save water and carry your waste.", "hi": "इस नाज़ुक नगर में सँभलकर रहें: पानी बचाएँ, कचरा साथ ले जाएँ।", "hl": "Is naazuk sheher mein sambhal ke rahein: paani bachayein, kachra saath le jaayein." }
+      ],
+      "season": { "en": "All year.", "hi": "वर्षभर।", "hl": "Saal bhar." },
+      "calendar": { "en": "When Badrinath closes, the Shankaracharya's gaddi (seat) comes to the Narsingh temple for winter.", "hi": "बदरीनाथ के कपाट बंद होने पर शंकराचार्य की गद्दी सर्दियों के लिए नृसिंह मंदिर आती है।", "hl": "Badrinath band hone par Shankaracharya ki gaddi sardiyon ke liye Narsingh mandir aati hai." },
+      "links": [
+        { "label": "Wikipedia: Jyotir Math", "url": "https://en.wikipedia.org/wiki/Jyotir_Math" },
+        { "label": "Wikipedia: Joshimath", "url": "https://en.wikipedia.org/wiki/Joshimath" }
+      ]
+    },
+    {
+      "id": "ukhimath",
+      "name": { "en": "Ukhimath", "hi": "ऊखीमठ" },
+      "region": { "en": "Rudraprayag, Uttarakhand", "hi": "रुद्रप्रयाग, उत्तराखंड", "hl": "Rudraprayag, Uttarakhand" },
+      "lat": 30.5183,
+      "lon": 79.0953,
+      "alt": 1311,
+      "kind": "temple",
+      "tagline": { "en": "Where Kedar passes the winter", "hi": "जहाँ केदार शीतकाल बिताते हैं", "hl": "Jahan Kedar sardiyan bitate hain" },
+      "story": [
+        { "tag": "itihas", "text": { "en": "The Omkareshwar temple here is the winter seat of Kedarnath and Madhyamaheshwar.", "hi": "यहाँ का ओंकारेश्वर मंदिर केदारनाथ और मध्यमहेश्वर की शीतकालीन गद्दी है।", "hl": "Yahan ka Omkareshwar mandir Kedarnath aur Madhyamaheshwar ki sardiyon ki gaddi hai." } },
+        { "tag": "katha", "text": { "en": "Usha, daughter of Banasura, is said to have wed Aniruddha here; the town was once Ushamath.", "hi": "कथा है कि बाणासुर की पुत्री उषा का अनिरुद्ध से विवाह यहीं हुआ; नगर का पुराना नाम उषामठ था।", "hl": "Katha hai ki Banasur ki beti Usha ka Aniruddh se vivah yahin hua; iska purana naam Ushamath tha." } },
+        { "tag": "katha", "text": { "en": "King Mandhata's penance here is said to have drawn Shiva to appear as Omkar.", "hi": "कथा है कि राजा मांधाता के तप से यहाँ शिव ओंकार रूप में प्रकट हुए।", "hl": "Katha hai ki Raja Mandhata ke tap se yahan Shiv Omkar roop mein prakat hue." } }
+      ],
+      "practice": [
+        { "en": "Take Kedar's winter darshan at Omkareshwar.", "hi": "ओंकारेश्वर में केदार के शीतकालीन दर्शन करें।", "hl": "Omkareshwar mein Kedar ke winter darshan karein." },
+        { "en": "On a clear morning, look up to the Chaukhamba snows.", "hi": "साफ़ सुबह चौखंभा की हिम-चोटियों को निहारें।", "hl": "Saaf subah Chaukhamba ki barfeeli chotiyon ko niharein." }
+      ],
+      "etiquette": [
+        { "en": "Give way to the doli procession and follow it quietly.", "hi": "डोली यात्रा को रास्ता दें और शांति से साथ चलें।", "hl": "Doli yatra ko raasta dein aur shaanti se saath chalein." }
+      ],
+      "season": { "en": "All year; winter darshan from November to spring.", "hi": "वर्षभर; नवंबर से वसंत तक शीतकालीन दर्शन।", "hl": "Saal bhar; November se spring tak winter darshan." },
+      "calendar": { "en": "On Maha Shivaratri the date and time for opening Kedarnath's doors are fixed here; after Bhai Dooj the doli returns from Kedar.", "hi": "महाशिवरात्रि पर यहीं केदारनाथ के कपाट खुलने का मुहूर्त तय होता है; भाई दूज के बाद डोली केदार से लौटती है।", "hl": "Maha Shivratri par yahin Kedarnath ke kapat khulne ka muhurat tay hota hai; Bhai Dooj ke baad doli Kedar se lautti hai." },
+      "links": [
+        { "label": "Wikipedia: Ukhimath", "url": "https://en.wikipedia.org/wiki/Ukhimath" },
+        { "label": "Badrinath-Kedarnath Temple Committee", "url": "https://badrinath-kedarnath.gov.in/" }
+      ]
+    },
+    {
+      "id": "pandukeshwar",
+      "name": { "en": "Pandukeshwar", "hi": "पांडुकेश्वर" },
+      "region": { "en": "Chamoli, Uttarakhand", "hi": "चमोली, उत्तराखंड", "hl": "Chamoli, Uttarakhand" },
+      "lat": 30.6332,
+      "lon": 79.5503,
+      "alt": 1920,
+      "kind": "temple",
+      "tagline": { "en": "Pandu's penance, Badri's winter household", "hi": "पांडु की तपोभूमि, बदरी का शीत-निवास", "hl": "Pandu ki tapobhoomi, Badri ka sardiyon ka ghar" },
+      "story": [
+        { "tag": "katha", "text": { "en": "King Pandu is said to have done penance here, and the place carries his name.", "hi": "कथा है कि राजा पांडु ने यहाँ तप किया, इसी से स्थान का नाम पड़ा।", "hl": "Katha hai ki Raja Pandu ne yahan tap kiya, isi se jagah ka naam pada." } },
+        { "tag": "itihas", "text": { "en": "The old Yogadhyan Badri and Vasudev temples stand here, and copper-plate charters of the Katyuri kings have been found.", "hi": "यहाँ प्राचीन योगध्यान बदरी और वासुदेव मंदिर हैं, और कत्यूरी राजाओं के ताम्रपत्र मिले हैं।", "hl": "Yahan purane Yogadhyan Badri aur Vasudev mandir hain, aur Katyuri rajaon ke taamrapatra mile hain." } },
+        { "tag": "lok", "text": { "en": "In winter the festival images of Uddhava and Kubera live here, as if Badri's household has moved down.", "hi": "सर्दियों में उद्धव और कुबेर की उत्सव मूर्तियाँ यहाँ विराजती हैं, मानो बदरी का परिवार नीचे उतर आया हो।", "hl": "Sardiyon mein Uddhav aur Kuber ki utsav murtiyan yahan rehti hain, jaise Badri ka parivaar neeche aa gaya ho." } }
+      ],
+      "practice": [
+        { "en": "Take darshan of Yogadhyan Badri, Vishnu seated in meditation.", "hi": "ध्यान-मुद्रा में विराजे योगध्यान बदरी के दर्शन करें।", "hl": "Dhyan mudra mein baithe Yogadhyan Badri ke darshan karein." },
+        { "en": "Sit for a while by the Alaknanda.", "hi": "कुछ देर अलकनंदा के किनारे बैठें।", "hl": "Kuch der Alaknanda ke kinare baithein." }
+      ],
+      "etiquette": [
+        { "en": "Do not touch or mark the old stone carvings.", "hi": "प्राचीन शिल्प को न छुएँ, न उस पर कुछ लिखें।", "hl": "Purani nakkashi ko na chhuyein, na us par kuch likhein." }
+      ],
+      "season": { "en": "All year; heavy snow can cut the road.", "hi": "वर्षभर; भारी हिमपात में रास्ता बंद हो सकता है।", "hl": "Saal bhar; zyada barf mein raasta band ho sakta hai." },
+      "calendar": { "en": "Uddhava and Kubera arrive after Badrinath closes in November and return before the doors reopen.", "hi": "नवंबर में बदरीनाथ के कपाट बंद होने पर उद्धव-कुबेर यहाँ आते हैं और कपाट खुलने से पहले लौटते हैं।", "hl": "November mein Badrinath band hone par Uddhav-Kuber yahan aate hain aur kapat khulne se pehle lautte hain." },
+      "links": [
+        { "label": "Wikipedia: Pandukeshwar", "url": "https://en.wikipedia.org/wiki/Pandukeshwar" }
+      ]
+    },
+    {
+      "id": "mukhba",
+      "name": { "en": "Mukhba", "hi": "मुखबा" },
+      "region": { "en": "Uttarkashi, Uttarakhand", "hi": "उत्तरकाशी, उत्तराखंड", "hl": "Uttarkashi, Uttarakhand" },
+      "lat": 31.0450,
+      "lon": 78.7799,
+      "alt": 2650,
+      "kind": "village",
+      "tagline": { "en": "Where Mother Ganga winters", "hi": "माँ गंगा का शीतकालीन घर", "hl": "Maa Ganga ka sardiyon ka ghar" },
+      "story": [
+        { "tag": "lok", "text": { "en": "Villagers call Mukhba Ganga's maika, her mother's home, and receive her like a daughter.", "hi": "गाँव वाले मुखबा को गंगा का मायका कहते हैं और बेटी की तरह उनका स्वागत करते हैं।", "hl": "Gaon wale Mukhba ko Ganga ka maika kehte hain aur beti ki tarah unka swagat karte hain." } },
+        { "tag": "itihas", "text": { "en": "The Semwal priests of Mukhba are the hereditary pujaris of Gangotri.", "hi": "मुखबा के सेमवाल पुरोहित गंगोत्री के पारंपरिक पुजारी हैं।", "hl": "Mukhba ke Semwal purohit Gangotri ke paramparik pujari hain." } }
+      ],
+      "practice": [
+        { "en": "Take Ganga's winter darshan here.", "hi": "यहाँ माँ गंगा के शीतकालीन दर्शन करें।", "hl": "Yahan Maa Ganga ke winter darshan karein." },
+        { "en": "Walk among the deodars and apple orchards toward Harsil.", "hi": "देवदार और सेब के बागों के बीच हर्षिल की ओर टहलें।", "hl": "Deodar aur seb ke baagon ke beech Harsil ki taraf tahlein." }
+      ],
+      "etiquette": [
+        { "en": "It is a small village: ask before stepping into courtyards.", "hi": "यह छोटा गाँव है: किसी आँगन में जाने से पहले पूछें।", "hl": "Chhota sa gaon hai: kisi aangan mein jaane se pehle poochhein." }
+      ],
+      "season": { "en": "All year; winter darshan roughly November to April.", "hi": "वर्षभर; शीतकालीन दर्शन लगभग नवंबर से अप्रैल।", "hl": "Saal bhar; winter darshan lagbhag November se April." },
+      "calendar": { "en": "Ganga's festival palanquin leaves Gangotri on Annakut and returns from Mukhba for Akshaya Tritiya.", "hi": "अन्नकूट पर गंगा की उत्सव डोली गंगोत्री से चलती है और अक्षय तृतीया के लिए मुखबा से लौटती है।", "hl": "Annakut par Ganga ki utsav doli Gangotri se chalti hai aur Akshaya Tritiya ke liye Mukhba se lautti hai." },
+      "links": [
+        { "label": "Wikipedia: Mukhba", "url": "https://en.wikipedia.org/wiki/Mukhba" },
+        { "label": "Uttarkashi district", "url": "https://uttarkashi.nic.in/" }
+      ]
+    },
+    {
+      "id": "kharsali",
+      "name": { "en": "Kharsali", "hi": "खरसाली" },
+      "region": { "en": "Uttarkashi, Uttarakhand", "hi": "उत्तरकाशी, उत्तराखंड", "hl": "Uttarkashi, Uttarakhand" },
+      "lat": 30.9728,
+      "lon": 78.4382,
+      "alt": 2600,
+      "kind": "village",
+      "tagline": { "en": "Yamuna's winter home, under her brother's eye", "hi": "यमुना का शीत-निवास, भाई शनि की छाया में", "hl": "Yamuna ka sardiyon ka ghar, bhai Shani ki chhaaya mein" },
+      "story": [
+        { "tag": "lok", "text": { "en": "Kharsali is Yamuna's maternal home, where the goddess rests through the snow months.", "hi": "खरसाली यमुना का मायका माना जाता है, जहाँ देवी हिम के महीनों में विश्राम करती हैं।", "hl": "Kharsali Yamuna ka maika maana jaata hai, jahan Devi barf ke mahinon mein aaram karti hain." } },
+        { "tag": "katha", "text": { "en": "Shani, her brother, has an old wood-and-stone temple here; his palanquin escorts her to and from Yamunotri.", "hi": "यहाँ उनके भाई शनिदेव का लकड़ी-पत्थर का प्राचीन मंदिर है; शनि महाराज की डोली उन्हें यमुनोत्री लाती-ले जाती है।", "hl": "Yahan unke bhai Shani Dev ka lakdi-pathar ka purana mandir hai; Shani Maharaj ki doli unhe Yamunotri le jaati aur waapas laati hai." } }
+      ],
+      "practice": [
+        { "en": "Take Yamuna's winter darshan.", "hi": "यमुना के शीतकालीन दर्शन करें।", "hl": "Yamuna ke winter darshan karein." },
+        { "en": "Visit the Shani temple and light a lamp.", "hi": "शनि मंदिर में दीप जलाएँ।", "hl": "Shani mandir mein diya jalayein." }
+      ],
+      "etiquette": [
+        { "en": "Ask before photographing villagers or temple interiors.", "hi": "ग्रामीणों या मंदिर के भीतर की तस्वीर से पहले अनुमति लें।", "hl": "Gaon walon ya mandir ke andar ki photo se pehle poochhein." }
+      ],
+      "season": { "en": "All year; winter darshan from November to April.", "hi": "वर्षभर; नवंबर से अप्रैल तक शीतकालीन दर्शन।", "hl": "Saal bhar; November se April tak winter darshan." },
+      "calendar": { "en": "Yamuna's doli arrives on Bhai Dooj and leaves for Yamunotri on Akshaya Tritiya.", "hi": "यमुना की डोली भाई दूज को आती है और अक्षय तृतीया को यमुनोत्री लौटती है।", "hl": "Yamuna ki doli Bhai Dooj ko aati hai aur Akshaya Tritiya ko Yamunotri lautti hai." },
+      "links": [
+        { "label": "Wikipedia: Kharsali", "url": "https://en.wikipedia.org/wiki/Kharsali" }
+      ]
+    },
+    {
+      "id": "gopeshwar",
+      "name": { "en": "Gopeshwar", "hi": "गोपेश्वर" },
+      "region": { "en": "Chamoli, Uttarakhand", "hi": "चमोली, उत्तराखंड", "hl": "Chamoli, Uttarakhand" },
+      "lat": 30.4138,
+      "lon": 79.3158,
+      "alt": 1550,
+      "kind": "temple",
+      "tagline": { "en": "Gopinath's great trident", "hi": "गोपीनाथ का विराट त्रिशूल", "hl": "Gopinath ka viraat trishul" },
+      "story": [
+        { "tag": "itihas", "text": { "en": "In the courtyard of the old Gopinath temple stands a tall metal trident, about 5 m high, bearing inscriptions of the 12th–13th century.", "hi": "प्राचीन गोपीनाथ मंदिर के प्रांगण में लगभग 5 मीटर ऊँचा धातु का त्रिशूल खड़ा है, जिस पर 12वीं–13वीं सदी के लेख हैं।", "hl": "Purane Gopinath mandir ke aangan mein lagbhag 5 m ooncha dhaatu ka trishul khada hai, jis par 12vi–13vi sadi ke lekh hain." } },
+        { "tag": "katha", "text": { "en": "Shiva is said to have hurled it at Kamadeva, and it stayed fixed where it fell.", "hi": "कथा है कि शिव ने कामदेव पर यह त्रिशूल चलाया, और वह यहीं गड़ गया।", "hl": "Katha hai ki Shiv ne Kamdev par yeh trishul chalaya, aur woh yahin gad gaya." } },
+        { "tag": "lok", "text": { "en": "Force cannot shake it, people say, yet a true devotee's fingertip makes it tremble.", "hi": "लोग कहते हैं कि बल से वह नहीं हिलता, पर सच्चे भक्त की उँगली के स्पर्श से काँप उठता है।", "hl": "Log kehte hain ki zor lagane se woh nahin hilta, par sachche bhakt ki ungli se kaanp uthta hai." } }
+      ],
+      "practice": [
+        { "en": "Take darshan of Gopinath, and in winter of Rudranath, who is worshipped here.", "hi": "गोपीनाथ के दर्शन करें; सर्दियों में यहाँ पूजे जाने वाले रुद्रनाथ के भी।", "hl": "Gopinath ke darshan karein; sardiyon mein yahan pooje jaane wale Rudranath ke bhi." },
+        { "en": "Walk slowly around the temple once before leaving.", "hi": "लौटने से पहले मंदिर की एक परिक्रमा धीरे-धीरे करें।", "hl": "Jaane se pehle mandir ki ek parikrama aaram se karein." }
+      ],
+      "etiquette": [
+        { "en": "The trident is ancient: follow the priest and do not push or climb on it.", "hi": "त्रिशूल प्राचीन है: पुजारी की बात मानें, उस पर ज़ोर न लगाएँ।", "hl": "Trishul bahut purana hai: pujari ki baat maanein, us par zor na lagayein." }
+      ],
+      "season": { "en": "All year.", "hi": "वर्षभर।", "hl": "Saal bhar." },
+      "links": [
+        { "label": "Wikipedia: Gopinath Temple, Gopeshwar", "url": "https://en.wikipedia.org/wiki/Gopinath_Temple,_Gopeshwar" }
+      ]
+    },
+    {
+      "id": "haridwar",
+      "name": { "en": "Haridwar", "hi": "हरिद्वार" },
+      "region": { "en": "Haridwar, Uttarakhand", "hi": "हरिद्वार, उत्तराखंड", "hl": "Haridwar, Uttarakhand" },
+      "lat": 29.9566,
+      "lon": 78.1709,
+      "alt": 314,
+      "kind": "temple",
+      "tagline": { "en": "The mountains' door, where Ganga enters the plains", "hi": "पर्वतों का द्वार, जहाँ गंगा मैदान में उतरती हैं", "hl": "Pahadon ka darwaza, jahan Ganga maidan mein utarti hain" },
+      "story": [
+        { "tag": "shastra", "text": { "en": "As Mayapuri it is named among the seven cities that grant moksha.", "hi": "मायापुरी के नाम से यह मोक्ष देने वाली सप्त पुरियों में गिनी जाती है।", "hl": "Mayapuri naam se yeh moksha dene wali saat puriyon mein gini jaati hai." } },
+        { "tag": "katha", "text": { "en": "Drops of amrit from the churning of the ocean are said to have fallen at Har Ki Pauri, so the Kumbh gathers here.", "hi": "कथा है कि समुद्र-मंथन से निकले अमृत की बूँदें हर की पौड़ी पर गिरीं, इसलिए यहाँ कुंभ लगता है।", "hl": "Katha hai ki samudra manthan ke amrit ki boondein Har Ki Pauri par girin, isliye yahan Kumbh lagta hai." } },
+        { "tag": "itihas", "text": { "en": "Pilgrim priests here have kept families' genealogy registers for generations.", "hi": "यहाँ के तीर्थ-पुरोहित पीढ़ियों से परिवारों की वंशावली बहियाँ सँभालते आए हैं।", "hl": "Yahan ke teerth-purohit peedhiyon se parivaaron ki vanshavali bahiyan sambhalte aaye hain." } }
+      ],
+      "practice": [
+        { "en": "Join the evening Ganga aarti at Har Ki Pauri.", "hi": "हर की पौड़ी पर संध्या गंगा आरती में शामिल हों।", "hl": "Har Ki Pauri par shaam ki Ganga aarti mein shaamil hon." },
+        { "en": "Set a small leaf lamp on the water and remember your ancestors.", "hi": "पत्ते का दोना-दीप प्रवाहित करें और पितरों का स्मरण करें।", "hl": "Patte ka dona-diya bahayein aur pitron ko yaad karein." }
+      ],
+      "etiquette": [
+        { "en": "No soap or plastic in the river, and hold the chains in the strong current.", "hi": "नदी में साबुन-प्लास्टिक न डालें; तेज़ धारा में ज़ंजीर पकड़े रहें।", "hl": "Nadi mein sabun ya plastic na daalein; tez dhaara mein zanjeer pakde rahein." },
+        { "en": "Meat and liquor are not welcome in the holy city.", "hi": "तीर्थ-नगरी में मांस-मदिरा वर्जित है।", "hl": "Teerth-nagri mein maans aur sharab mana hai." }
+      ],
+      "season": { "en": "October to April is gentlest; summers are hot.", "hi": "अक्टूबर से अप्रैल सबसे सुखद; गर्मियाँ तीखी।", "hl": "October se April sabse aaramdeh; garmiyan tez." },
+      "calendar": { "en": "Haridwar's Ardh Kumbh runs January to April 2027: the first bath on Makar Sankranti (14 January), amrit snans on 6 March, 8 March and 14 April. Check official mela notices.", "hi": "हरिद्वार अर्धकुंभ जनवरी से अप्रैल 2027 तक: पहला स्नान मकर संक्रांति (14 जनवरी) को, अमृत स्नान 6 मार्च, 8 मार्च और 14 अप्रैल को। मेला प्रशासन की सूचनाएँ देखें।", "hl": "Haridwar Ardh Kumbh January se April 2027 tak: pehla snaan Makar Sankranti (14 January) ko, amrit snaan 6 March, 8 March aur 14 April ko. Official mela notices zaroor dekhein." },
+      "links": [
+        { "label": "Haridwar district", "url": "https://haridwar.nic.in/" },
+        { "label": "Wikipedia: Haridwar", "url": "https://en.wikipedia.org/wiki/Haridwar" }
+      ]
+    },
+    {
+      "id": "rishikesh",
+      "name": { "en": "Rishikesh", "hi": "ऋषिकेश" },
+      "region": { "en": "Dehradun, Uttarakhand", "hi": "देहरादून, उत्तराखंड", "hl": "Dehradun, Uttarakhand" },
+      "lat": 30.1033,
+      "lon": 78.2981,
+      "alt": 340,
+      "kind": "tapasthali",
+      "tagline": { "en": "The town of ashrams by a green Ganga", "hi": "हरी गंगा के किनारे आश्रमों की नगरी", "hl": "Hari Ganga ke kinare aashramon ki nagri" },
+      "story": [
+        { "tag": "katha", "text": { "en": "The name remembers Vishnu appearing as Hrishikesha to the sage Raibhya after his tapas.", "hi": "नाम उस कथा की याद है जब ऋषि रैभ्य के तप से विष्णु हृषीकेश रूप में प्रकट हुए।", "hl": "Naam us katha ki yaad hai jab Rishi Raibhya ke tap se Vishnu Hrishikesh roop mein prakat hue." } },
+        { "tag": "katha", "text": { "en": "In the hills nearby, at Neelkanth, Shiva is said to have held the ocean's poison in his throat.", "hi": "पास की पहाड़ी पर नीलकंठ में शिव के समुद्र-मंथन का विष कंठ में धारण करने की कथा है।", "hl": "Paas ki pahadi par Neelkanth mein Shiv ke samudra manthan ka vish kanth mein dharan karne ki katha hai." } },
+        { "tag": "itihas", "text": { "en": "Its ashrams drew seekers from across the world; the Beatles came to study meditation in 1968.", "hi": "यहाँ के आश्रम दुनिया भर के साधकों को खींचते रहे; 1968 में बीटल्स भी ध्यान सीखने आए।", "hl": "Yahan ke aashram duniya bhar ke saadhakon ko bulate rahe; 1968 mein Beatles bhi dhyan seekhne aaye." } }
+      ],
+      "practice": [
+        { "en": "Sit by the Ganga before sunrise, in silence.", "hi": "सूर्योदय से पहले गंगा तट पर मौन बैठें।", "hl": "Sunrise se pehle Ganga kinare chup-chaap baithein." },
+        { "en": "Join the evening aarti at Triveni Ghat.", "hi": "त्रिवेणी घाट की संध्या आरती में शामिल हों।", "hl": "Triveni Ghat ki shaam ki aarti mein shaamil hon." },
+        { "en": "Walk up to Neelkanth Mahadev.", "hi": "नीलकंठ महादेव तक पैदल चढ़ें।", "hl": "Neelkanth Mahadev tak paidal chadhein." }
+      ],
+      "etiquette": [
+        { "en": "Keep ashram rules, dress modestly on the ghats, and leave no litter by the river.", "hi": "आश्रम के नियम मानें, घाट पर शालीन वस्त्र रखें, नदी किनारे कचरा न छोड़ें।", "hl": "Aashram ke niyam maanein, ghaat par sabhya kapde pehnein, nadi kinare kachra na chhodein." }
+      ],
+      "season": { "en": "September to April; the monsoon river runs fierce.", "hi": "सितंबर से अप्रैल; बरसात में नदी उफान पर रहती है।", "hl": "September se April; barsaat mein nadi bahut tez hoti hai." },
+      "calendar": { "en": "An International Yoga Festival is held each year in early March.", "hi": "हर वर्ष मार्च के आरंभ में अंतरराष्ट्रीय योग महोत्सव होता है।", "hl": "Har saal March ke shuru mein International Yoga Festival hota hai." },
+      "links": [
+        { "label": "Wikipedia: Rishikesh", "url": "https://en.wikipedia.org/wiki/Rishikesh" },
+        { "label": "Uttarakhand Tourism", "url": "https://uttarakhandtourism.gov.in/" }
+      ]
+    },
+    {
+      "id": "dhari-devi",
+      "name": { "en": "Dhari Devi", "hi": "धारी देवी" },
+      "region": { "en": "Pauri Garhwal, Uttarakhand", "hi": "पौड़ी गढ़वाल, उत्तराखंड", "hl": "Pauri Garhwal, Uttarakhand" },
+      "lat": 30.2579,
+      "lon": 78.8774,
+      "alt": 560,
+      "kind": "temple",
+      "tagline": { "en": "Guardian of the valley, rising from the river", "hi": "नदी के बीच विराजी घाटी की रक्षिका", "hl": "Nadi ke beech viraaji ghaati ki rakshika" },
+      "story": [
+        { "tag": "lok", "text": { "en": "She guards Garhwal and the Char Dham road; her face, it is said, changes from girl to woman to elder through the day.", "hi": "मान्यता है कि देवी गढ़वाल और चारधाम मार्ग की रक्षा करती हैं; दिन भर में उनका रूप कन्या, युवती और वृद्धा सा बदलता है।", "hl": "Maanyata hai ki Devi Garhwal aur Char Dham marg ki raksha karti hain; din bhar mein unka roop kanya, yuvati aur vriddha jaisa badalta hai." } },
+        { "tag": "lok", "text": { "en": "The upper half of the goddess is worshipped here and the lower half at Kalimath.", "hi": "देवी का ऊपरी भाग यहाँ और निचला भाग कालीमठ में पूजा जाता है, ऐसी मान्यता है।", "hl": "Maanyata hai ki Devi ka upar ka hissa yahan aur neeche ka Kalimath mein pooja jaata hai." } },
+        { "tag": "itihas", "text": { "en": "The image was moved for a hydel project on 16 June 2013, the day the great floods began; many link the two as her anger, though that is belief, not proof. She returned to a raised temple in 2023.", "hi": "16 जून 2013 को जल-विद्युत परियोजना के लिए मूर्ति हटाई गई और उसी दिन से भीषण बाढ़ आई; बहुत लोग इसे देवी का कोप मानते हैं, पर यह आस्था है, प्रमाण नहीं। 2023 में देवी ऊँचे मंदिर में पुनः विराजीं।", "hl": "16 June 2013 ko hydel project ke liye murti hatayi gayi aur usi din se bhayankar baadh aayi; bahut log ise Devi ka kop maante hain, par yeh aastha hai, saboot nahin. 2023 mein Devi oonche mandir mein phir viraaji." } }
+      ],
+      "practice": [
+        { "en": "Offer a red chunri or ring a bell.", "hi": "लाल चुनरी अर्पित करें या घंटी बजाएँ।", "hl": "Laal chunri chadhayein ya ghanti bajayein." },
+        { "en": "Pause on the walkway and watch the Alaknanda flow around the shrine.", "hi": "पुल-पथ पर रुककर मंदिर के चारों ओर बहती अलकनंदा को निहारें।", "hl": "Walkway par rukkar mandir ke aas-paas behti Alaknanda ko dekhein." }
+      ],
+      "etiquette": [
+        { "en": "Do not throw offerings into the river.", "hi": "पूजा-सामग्री नदी में न फेंकें।", "hl": "Puja ka saaman nadi mein na phenkein." }
+      ],
+      "season": { "en": "All year; busy during the Char Dham season.", "hi": "वर्षभर; चारधाम के मौसम में भीड़।", "hl": "Saal bhar; Char Dham season mein bheed." },
+      "links": [
+        { "label": "Wikipedia: Dhari Devi", "url": "https://en.wikipedia.org/wiki/Dhari_Devi" }
+      ]
+    },
+    {
+      "id": "chitai-golu",
+      "name": { "en": "Chitai Golu Devta", "hi": "चितई गोलू देवता" },
+      "region": { "en": "Almora, Uttarakhand", "hi": "अल्मोड़ा, उत्तराखंड", "hl": "Almora, Uttarakhand" },
+      "lat": 29.6170,
+      "lon": 79.7015,
+      "alt": 1650,
+      "kind": "devta",
+      "tagline": { "en": "The god of justice who receives petitions", "hi": "अर्ज़ियाँ सुनने वाले न्याय के देवता", "hl": "Arziyan sunne wale nyay ke devta" },
+      "story": [
+        { "tag": "lok", "text": { "en": "Goljyu, revered as a form of Gaur Bhairav, is Kumaon's deity of swift justice.", "hi": "गौर भैरव के रूप माने जाने वाले गोलज्यू कुमाऊँ के त्वरित न्याय के देवता हैं।", "hl": "Gaur Bhairav ka roop maane jaane wale Goljyu Kumaon ke turant nyay ke devta hain." } },
+        { "tag": "katha", "text": { "en": "Folk song tells of a prince born to a wronged queen, set adrift in a box, raised by a fisherman, who with a wooden horse brought the truth to light.", "hi": "लोकगाथा है कि सताई गई रानी का पुत्र संदूक में बहा दिया गया, मछुआरे ने पाला, और उसने काठ के घोड़े से सच सामने ला दिया।", "hl": "Lok-gatha hai ki satayi gayi rani ka beta sandook mein baha diya gaya, machhuare ne paala, aur usne lakdi ke ghode se sach saamne la diya." } },
+        { "tag": "lok", "text": { "en": "Devotees hang written petitions, often on stamp paper, and tie bells when justice comes.", "hi": "भक्त लिखित अर्ज़ियाँ (अक्सर स्टांप पेपर पर) टाँगते हैं और न्याय मिलने पर घंटी चढ़ाते हैं।", "hl": "Bhakt likhi arziyan (aksar stamp paper par) taangte hain aur nyay milne par ghanti chadhate hain." } }
+      ],
+      "practice": [
+        { "en": "Write your petition honestly and hang it in the temple.", "hi": "सच्चे मन से अर्ज़ी लिखकर मंदिर में टाँगें।", "hl": "Sachche man se arzi likhkar mandir mein taangein." },
+        { "en": "Return with a bell in thanks when your prayer is answered.", "hi": "मनोकामना पूरी होने पर धन्यवाद में घंटी चढ़ाने लौटें।", "hl": "Mannat poori hone par shukrana mein ghanti chadhane lautein." }
+      ],
+      "etiquette": [
+        { "en": "Do not read other people's petitions.", "hi": "दूसरों की अर्ज़ियाँ न पढ़ें।", "hl": "Doosron ki arziyan na padhein." }
+      ],
+      "season": { "en": "All year; crowded at Navratri.", "hi": "वर्षभर; नवरात्र में भीड़।", "hl": "Saal bhar; Navratri mein bheed." },
+      "links": [
+        { "label": "Wikipedia: Golu Devata", "url": "https://en.wikipedia.org/wiki/Golu_Devata" },
+        { "label": "Almora district", "url": "https://almora.nic.in/" }
+      ]
+    },
+    {
+      "id": "hanol-mahasu",
+      "name": { "en": "Hanol (Mahasu Devta)", "hi": "हनोल (महासू देवता)" },
+      "region": { "en": "Jaunsar-Bawar, Dehradun", "hi": "जौनसार-बावर, देहरादून", "hl": "Jaunsar-Bawar, Dehradun" },
+      "lat": 30.9712,
+      "lon": 77.9276,
+      "alt": 1050,
+      "kind": "devta",
+      "tagline": { "en": "Mahasu, the god-king of the Tons valley", "hi": "टौंस घाटी के राजा महासू देवता", "hl": "Tons ghaati ke raja Mahasu Devta" },
+      "story": [
+        { "tag": "lok", "text": { "en": "Mahasu is four brother-deities, honoured as a form of Shiva: Botha at Hanol, while Chalda travels from village to village.", "hi": "महासू चार देव-भाई हैं, शिव के रूप में पूजित: बोठा महासू हनोल में विराजते हैं और चालदा महासू गाँव-गाँव यात्रा करते हैं।", "hl": "Mahasu chaar dev-bhai hain, Shiv ke roop mein pooje jaate: Botha Mahasu Hanol mein virajte hain aur Chalda Mahasu gaon-gaon yatra karte hain." } },
+        { "tag": "katha", "text": { "en": "A brahmin, Huna Bhatt, prayed in the mountains of Kashmir, and Mahasu came to free the valley from the demon Kirmir; Hanol is said to take its name from him.", "hi": "हूणा भट्ट नामक ब्राह्मण ने कश्मीर के पर्वतों में प्रार्थना की, और महासू ने आकर घाटी को किरमीर दानव से मुक्त किया; हनोल का नाम उन्हीं से माना जाता है।", "hl": "Huna Bhatt naam ke brahman ne Kashmir ke pahadon mein prarthana ki, aur Mahasu ne aakar ghaati ko Kirmir danav se bachaya; Hanol ka naam unhi se maana jaata hai." } },
+        { "tag": "itihas", "text": { "en": "The stone sanctum dates to around the 9th–10th century, with a timber kath-kuni structure added later; the temple is a protected monument.", "hi": "पाषाण गर्भगृह लगभग 9वीं–10वीं सदी का है, बाद में काष्ठकुणी शैली के भाग जुड़े; यह संरक्षित स्मारक है।", "hl": "Pathar ka garbhagriha lagbhag 9vi–10vi sadi ka hai, baad mein kath-kuni lakdi ke hisse jude; yeh protected monument hai." } }
+      ],
+      "practice": [
+        { "en": "Offer prayers and receive the sacred water as prasad.", "hi": "प्रार्थना करें और प्रसाद रूप में पवित्र जल ग्रहण करें।", "hl": "Prarthana karein aur prasad mein pavitra jal lein." },
+        { "en": "In Bhadrapada, join the Jagra night-vigil with its song and procession.", "hi": "भाद्रपद में जागड़ा के रात्रि-जागरण और देव-यात्रा में शामिल हों।", "hl": "Bhado mein Jagra ke raat bhar jaagran aur dev-yatra mein shaamil hon." }
+      ],
+      "etiquette": [
+        { "en": "Follow local rules on entry and leather; the devta's customs are taken seriously.", "hi": "प्रवेश और चमड़े से जुड़े स्थानीय नियम मानें; देवता की मर्यादा यहाँ गंभीर है।", "hl": "Entry aur chamde se jude local niyam maanein; devta ki maryada yahan serious baat hai." }
+      ],
+      "season": { "en": "All year; the Jagra is in August or September.", "hi": "वर्षभर; जागड़ा अगस्त-सितंबर में।", "hl": "Saal bhar; Jagra August-September mein." },
+      "links": [
+        { "label": "Wikipedia: Mahasu Devta Temple", "url": "https://en.wikipedia.org/wiki/Mahasu_Devta_Temple" }
+      ]
+    },
+    {
+      "id": "devidhura",
+      "name": { "en": "Devidhura", "hi": "देवीधुरा" },
+      "region": { "en": "Champawat, Uttarakhand", "hi": "चंपावत, उत्तराखंड", "hl": "Champawat, Uttarakhand" },
+      "lat": 29.4132,
+      "lon": 79.8651,
+      "alt": 2000,
+      "kind": "temple",
+      "tagline": { "en": "Maa Barahi and the Bagwal of Raksha Bandhan", "hi": "माँ बाराही और रक्षाबंधन की बग्वाल", "hl": "Maa Barahi aur Raksha Bandhan ki Bagwal" },
+      "story": [
+        { "tag": "lok", "text": { "en": "Maa Barahi (Varahi) is served here, and on Raksha Bandhan four clans (khams) meet in the Bagwal before her.", "hi": "यहाँ माँ बाराही (वाराही) पूजी जाती हैं; रक्षाबंधन पर चार खाम उनके सामने बग्वाल खेलते हैं।", "hl": "Yahan Maa Barahi (Varahi) pooji jaati hain; Raksha Bandhan par chaar khaam unke saamne Bagwal khelte hain." } },
+        { "tag": "katha", "text": { "en": "The contest is said to keep an old vow the clans made to the Goddess.", "hi": "कहा जाता है कि यह आयोजन खामों के देवी से किए पुराने वचन को निभाता है।", "hl": "Kehte hain yeh aayojan khaamon ke Devi se kiye purane vachan ko nibhata hai." } },
+        { "tag": "itihas", "text": { "en": "Since a 2013 High Court order, fruit and flowers have taken the place of stones.", "hi": "2013 के उच्च न्यायालय के आदेश के बाद पत्थरों की जगह फल और फूल बरसाए जाते हैं।", "hl": "2013 ke High Court order ke baad patharon ki jagah phal aur phool barsaye jaate hain." } }
+      ],
+      "practice": [
+        { "en": "Take darshan of Maa Barahi.", "hi": "माँ बाराही के दर्शन करें।", "hl": "Maa Barahi ke darshan karein." },
+        { "en": "Watch the Bagwal from the marked safe places.", "hi": "निर्धारित सुरक्षित स्थान से बग्वाल देखें।", "hl": "Tay ki gayi safe jagah se Bagwal dekhein." }
+      ],
+      "etiquette": [
+        { "en": "The Bagwal is a ritual of the four khams; do not join in or throw anything.", "hi": "बग्वाल चार खामों का अनुष्ठान है; बाहरी लोग उसमें शामिल न हों, कुछ न फेंकें।", "hl": "Bagwal chaar khaamon ka anushthan hai; usmein shaamil na hon, kuch na phenkein." }
+      ],
+      "season": { "en": "All year; the Bagwal is in August.", "hi": "वर्षभर; बग्वाल अगस्त में।", "hl": "Saal bhar; Bagwal August mein." },
+      "calendar": { "en": "The Bagwal falls on Shravan Purnima (Raksha Bandhan).", "hi": "बग्वाल श्रावण पूर्णिमा (रक्षाबंधन) को होती है।", "hl": "Bagwal Shravan Purnima (Raksha Bandhan) ko hoti hai." },
+      "links": [
+        { "label": "Champawat district", "url": "https://champawat.nic.in/" }
+      ]
+    },
+    {
+      "id": "nanda-devi",
+      "name": { "en": "Nanda Devi", "hi": "नंदा देवी" },
+      "region": { "en": "Chamoli, Uttarakhand", "hi": "चमोली, उत्तराखंड", "hl": "Chamoli, Uttarakhand" },
+      "lat": 30.3758,
+      "lon": 79.9708,
+      "alt": 7816,
+      "altNote": { "en": "Also given as 7,817 m.", "hi": "कुछ स्रोत 7,817 मीटर लिखते हैं।", "hl": "Kuch sources 7,817 m likhte hain." },
+      "kind": "peak",
+      "tagline": { "en": "The goddess who is also a mountain", "hi": "वह देवी जो स्वयं पर्वत हैं", "hl": "Woh Devi jo khud parvat hain" },
+      "story": [
+        { "tag": "lok", "text": { "en": "In Garhwal and Kumaon, Nanda is a beloved daughter of the hills, married to Shiva; the peak bears her name.", "hi": "गढ़वाल और कुमाऊँ में नंदा पहाड़ की लाड़ली बेटी हैं, शिव से ब्याही गईं; शिखर उन्हीं के नाम से है।", "hl": "Garhwal aur Kumaon mein Nanda pahad ki laadli beti hain, Shiv se byaahi gayin; shikhar unhi ke naam par hai." } },
+        { "tag": "itihas", "text": { "en": "H. W. Tilman and N. E. Odell made the first ascent in 1936.", "hi": "1936 में एच. डब्ल्यू. टिलमैन और एन. ई. ओडेल ने पहली बार आरोहण किया।", "hl": "1936 mein H. W. Tilman aur N. E. Odell ne pehli baar chadhai ki." } },
+        { "tag": "itihas", "text": { "en": "Since the early 1980s the Nanda Devi Sanctuary has been closed to climbers; it is now part of a UNESCO World Heritage site.", "hi": "1980 के दशक की शुरुआत से नंदा देवी अभयारण्य पर्वतारोहण के लिए बंद है; यह अब यूनेस्को विश्व धरोहर का भाग है।", "hl": "1980s ki shuruaat se Nanda Devi Sanctuary climbing ke liye band hai; ab yeh UNESCO World Heritage ka hissa hai." } }
+      ],
+      "practice": [
+        { "en": "Greet the peak from afar, from Kausani, Binsar or Auli, at first light.", "hi": "कौसानी, बिनसर या औली से भोर की पहली किरण में दूर से प्रणाम करें।", "hl": "Kausani, Binsar ya Auli se subah ki pehli kiran mein door se pranam karein." },
+        { "en": "In the hills, offer chunri or bangles to Nanda as one would to a daughter.", "hi": "पहाड़ की रीति से नंदा को बेटी मान चुनरी या चूड़ियाँ अर्पित करें।", "hl": "Pahadi reet se Nanda ko beti maan kar chunri ya chudiyan arpit karein." }
+      ],
+      "etiquette": [
+        { "en": "The sanctuary is protected: go no further than permitted.", "hi": "अभयारण्य संरक्षित है: अनुमति की सीमा से आगे न जाएँ।", "hl": "Sanctuary protected hai: permission se aage na jaayein." }
+      ],
+      "season": { "en": "Clearest views from October to March.", "hi": "अक्टूबर से मार्च तक दृश्य सबसे साफ़।", "hl": "October se March tak nazaara sabse saaf." },
+      "links": [
+        { "label": "UNESCO: Nanda Devi and Valley of Flowers", "url": "https://whc.unesco.org/en/list/335/" },
+        { "label": "Wikipedia: Nanda Devi", "url": "https://en.wikipedia.org/wiki/Nanda_Devi" }
+      ]
+    },
+    {
+      "id": "nauti",
+      "name": { "en": "Nauti", "hi": "नौटी" },
+      "region": { "en": "Chamoli, Uttarakhand", "hi": "चमोली, उत्तराखंड", "hl": "Chamoli, Uttarakhand" },
+      "lat": 30.2051,
+      "lon": 79.1993,
+      "alt": 1700,
+      "kind": "village",
+      "tagline": { "en": "Where Nanda's long farewell begins", "hi": "जहाँ से नंदा की विदाई यात्रा आरंभ होती है", "hl": "Jahan se Nanda ki vidai yatra shuru hoti hai" },
+      "story": [
+        { "tag": "lok", "text": { "en": "The Nanda Devi Raj Jat starts from the Nanda temple here: the daughter is escorted back to her husband's home.", "hi": "नंदा देवी राजजात यहीं के नंदा मंदिर से शुरू होती है: बेटी को ससुराल के लिए विदा किया जाता है।", "hl": "Nanda Devi Raj Jat yahin ke Nanda mandir se shuru hoti hai: beti ko sasural ke liye vida kiya jaata hai." } },
+        { "tag": "lok", "text": { "en": "A ram born with four horns, the chausingha, leads the procession across the high meadows.", "hi": "चार सींग वाला मेंढा, चौसिंग्या खाडू, ऊँचे बुग्यालों में यात्रा की अगुवाई करता है।", "hl": "Chaar seeng wala medha, chausingya khadu, oonche bugyalon mein yatra ki agwai karta hai." } },
+        { "tag": "itihas", "text": { "en": "Held about once in twelve years, the last was in 2014; the next has been announced for 2027.", "hi": "लगभग बारह वर्ष में एक बार होने वाली पिछली राजजात 2014 में हुई; अगली 2027 के लिए घोषित है।", "hl": "Lagbhag 12 saal mein ek baar hone wali pichhli Raj Jat 2014 mein hui; agli 2027 ke liye ghoshit hai." } }
+      ],
+      "practice": [
+        { "en": "Bow at the Nanda temple before any walking.", "hi": "यात्रा से पहले नंदा मंदिर में शीश नवाएँ।", "hl": "Yatra se pehle Nanda mandir mein maatha tekein." },
+        { "en": "Walk even one stage of the jat alongside the village women who sing Nanda home.", "hi": "नंदा को गीतों से विदा करती महिलाओं के साथ जात का एक पड़ाव भी चलें।", "hl": "Nanda ko geet gaakar vida karti auraton ke saath jat ka ek padaav bhi chalein." }
+      ],
+      "etiquette": [
+        { "en": "Higher stages are remote and fragile; go only with organisers' arrangements.", "hi": "ऊँचे पड़ाव दुर्गम और नाज़ुक हैं; आयोजकों की व्यवस्था के साथ ही जाएँ।", "hl": "Upar ke padaav door-daraaz aur naazuk hain; organisers ke intezaam ke saath hi jaayein." }
+      ],
+      "season": { "en": "The Jat takes place in the Bhadrapada season (August–September).", "hi": "राजजात भाद्रपद (अगस्त–सितंबर) में होती है।", "hl": "Raj Jat Bhado (August–September) mein hoti hai." },
+      "calendar": { "en": "The Raj Jat is announced for 2027; the day-by-day programme (dinpatta) is due on Vasant Panchami 2027.", "hi": "राजजात 2027 के लिए घोषित है; पड़ाव-वार कार्यक्रम (दिनपट्टा) 2027 की वसंत पंचमी को जारी होगा।", "hl": "Raj Jat 2027 ke liye announce ho chuki hai; din-wise programme (dinpatta) Vasant Panchami 2027 ko aayega." },
+      "links": [
+        { "label": "Wikipedia: Nanda Devi Raj Jat", "url": "https://en.wikipedia.org/wiki/Nanda_Devi_Raj_Jat" },
+        { "label": "Chamoli district", "url": "https://chamoli.gov.in/" }
+      ]
+    },
+    {
+      "id": "bageshwar",
+      "name": { "en": "Bageshwar", "hi": "बागेश्वर" },
+      "region": { "en": "Bageshwar, Uttarakhand", "hi": "बागेश्वर, उत्तराखंड", "hl": "Bageshwar, Uttarakhand" },
+      "lat": 29.8369,
+      "lon": 79.7724,
+      "alt": 935,
+      "kind": "temple",
+      "tagline": { "en": "Bagnath at the meeting of Saryu and Gomati", "hi": "सरयू-गोमती के संगम पर बागनाथ", "hl": "Saryu aur Gomati ke sangam par Bagnath" },
+      "story": [
+        { "tag": "katha", "text": { "en": "Sage Markandeya is said to have worshipped Shiva here, and Shiva came to him in the form of a tiger: Bagnath.", "hi": "कथा है कि ऋषि मार्कंडेय ने यहाँ शिव की आराधना की और शिव बाघ रूप में प्रकट हुए, इसलिए बागनाथ।", "hl": "Katha hai ki Rishi Markandeya ne yahan Shiv ki aaradhana ki aur Shiv baagh ke roop mein aaye, isliye Bagnath." } },
+        { "tag": "lok", "text": { "en": "At Uttarayani, people bathe at the sangam before daybreak.", "hi": "उत्तरायणी पर लोग भोर से पहले संगम में स्नान करते हैं।", "hl": "Uttarayani par log subah hone se pehle sangam mein snaan karte hain." } },
+        { "tag": "itihas", "text": { "en": "At the Uttarayani fair of 1921, villagers threw their forced-labour registers into the Saryu, a turning point that ended coolie-begar.", "hi": "1921 की उत्तरायणी पर ग्रामीणों ने बेगार के रजिस्टर सरयू में बहा दिए; इसी मोड़ से कुली-बेगार प्रथा का अंत हुआ।", "hl": "1921 ki Uttarayani par gaon walon ne begaar ke register Saryu mein baha diye; isi mod se coolie-begar pratha ka ant hua." } }
+      ],
+      "practice": [
+        { "en": "Bathe or sprinkle water at the sangam, then take darshan at Bagnath.", "hi": "संगम पर स्नान या आचमन कर बागनाथ के दर्शन करें।", "hl": "Sangam par snaan ya aachman karke Bagnath ke darshan karein." },
+        { "en": "At the Uttarayani fair, listen for Kumaoni folk songs at night.", "hi": "उत्तरायणी मेले में रात के कुमाऊँनी लोकगीत सुनें।", "hl": "Uttarayani mele mein raat ke Kumaoni lokgeet sunein." }
+      ],
+      "etiquette": [
+        { "en": "Keep the river clean: no soap, no plastic.", "hi": "नदी स्वच्छ रखें: साबुन-प्लास्टिक नहीं।", "hl": "Nadi saaf rakhein: na sabun, na plastic." }
+      ],
+      "season": { "en": "All year; the Uttarayani fair is in January.", "hi": "वर्षभर; जनवरी में उत्तरायणी मेला।", "hl": "Saal bhar; January mein Uttarayani mela." },
+      "calendar": { "en": "Uttarayani begins at Makar Sankranti (about 14 January).", "hi": "उत्तरायणी मकर संक्रांति (लगभग 14 जनवरी) से आरंभ होती है।", "hl": "Uttarayani Makar Sankranti (lagbhag 14 January) se shuru hoti hai." },
+      "links": [
+        { "label": "Wikipedia: Bagnath Temple", "url": "https://en.wikipedia.org/wiki/Bagnath_Temple" },
+        { "label": "Bageshwar district", "url": "https://bageshwar.nic.in/" }
+      ]
+    },
+    {
+      "id": "kasar-devi",
+      "name": { "en": "Kasar Devi", "hi": "कसार देवी" },
+      "region": { "en": "Almora, Uttarakhand", "hi": "अल्मोड़ा, उत्तराखंड", "hl": "Almora, Uttarakhand" },
+      "lat": 29.6417,
+      "lon": 79.6618,
+      "alt": 1950,
+      "kind": "tapasthali",
+      "tagline": { "en": "A ridge where seekers came to sit", "hi": "वह धार जहाँ साधक बैठने आते रहे", "hl": "Woh dhaar jahan saadhak baithne aate rahe" },
+      "story": [
+        { "tag": "lok", "text": { "en": "The Goddess Kasar Devi, honoured as a form of Durga, watches from the ridge; a lamp burns in the temple without pause.", "hi": "दुर्गा के रूप कसार देवी इस धार से पहरा देती हैं; मंदिर में अखंड ज्योति जलती रहती है।", "hl": "Durga ka roop Kasar Devi is dhaar se pehra deti hain; mandir mein akhand jyoti jalti rehti hai." } },
+        { "tag": "itihas", "text": { "en": "Swami Vivekananda came and meditated here in the 1890s.", "hi": "1890 के दशक में स्वामी विवेकानंद ने यहाँ आकर ध्यान किया।", "hl": "1890s mein Swami Vivekananda ne yahan aakar dhyan kiya." } },
+        { "tag": "itihas", "text": { "en": "Later seekers, among them Sunyata Baba and Lama Govinda, lived nearby.", "hi": "बाद में शून्यता बाबा और लामा गोविंद जैसे साधक भी यहाँ के आसपास रहे।", "hl": "Baad mein Sunyata Baba aur Lama Govinda jaise saadhak bhi yahan ke aas-paas rahe." } }
+      ],
+      "practice": [
+        { "en": "Climb the steps at dawn and sit facing the snow peaks.", "hi": "भोर में सीढ़ियाँ चढ़ें और हिमशिखरों की ओर बैठें।", "hl": "Subah seedhiyan chadhein aur barfeeli chotiyon ki taraf baithein." },
+        { "en": "Walk the pine paths in silence.", "hi": "चीड़ के रास्तों पर मौन चलें।", "hl": "Cheed ke raaston par maun chalein." }
+      ],
+      "etiquette": [
+        { "en": "This is a shrine and a village; no intoxicants, no loud music.", "hi": "यह तीर्थ भी है और गाँव भी; नशा नहीं, तेज़ संगीत नहीं।", "hl": "Yeh mandir bhi hai aur gaon bhi; nasha nahin, tez music nahin." }
+      ],
+      "season": { "en": "March to June and September to November.", "hi": "मार्च से जून और सितंबर से नवंबर।", "hl": "March se June aur September se November." },
+      "calendar": { "en": "A temple fair is held on Kartik Purnima.", "hi": "कार्तिक पूर्णिमा पर मंदिर में मेला लगता है।", "hl": "Kartik Purnima par mandir mein mela lagta hai." },
+      "links": [
+        { "label": "Wikipedia: Kasar Devi", "url": "https://en.wikipedia.org/wiki/Kasar_Devi" }
+      ]
+    },
+    {
+      "id": "mayavati",
+      "name": { "en": "Mayavati (Advaita Ashrama)", "hi": "मायावती (अद्वैत आश्रम)" },
+      "region": { "en": "Champawat, Uttarakhand", "hi": "चंपावत, उत्तराखंड", "hl": "Champawat, Uttarakhand" },
+      "lat": 29.3734,
+      "lon": 80.0614,
+      "alt": 1940,
+      "kind": "tapasthali",
+      "tagline": { "en": "A forest ashram with no image, only silence", "hi": "वन का आश्रम, जहाँ मूर्ति नहीं, केवल मौन है", "hl": "Jungle ka aashram, jahan murti nahin, sirf maun hai" },
+      "story": [
+        { "tag": "itihas", "text": { "en": "It was founded in 1899, at Swami Vivekananda's wish, by his disciples James and Charlotte Sevier.", "hi": "स्वामी विवेकानंद की इच्छा से उनके शिष्य जेम्स और शार्लट सेवियर ने 1899 में इसकी स्थापना की।", "hl": "Swami Vivekananda ki ichchha se unke shishya James aur Charlotte Sevier ne 1899 mein iski sthapna ki." } },
+        { "tag": "itihas", "text": { "en": "Devoted to Advaita Vedanta, the ashram keeps no images, not even of Sri Ramakrishna.", "hi": "अद्वैत वेदांत को समर्पित इस आश्रम में कोई मूर्ति या चित्र-पूजा नहीं होती, श्रीरामकृष्ण की भी नहीं।", "hl": "Advaita Vedanta ko samarpit is aashram mein koi murti-puja nahin hoti, Shri Ramakrishna ki bhi nahin." } }
+      ],
+      "practice": [
+        { "en": "Walk the deodar paths and meditate in silence.", "hi": "देवदार के रास्तों पर चलें और मौन ध्यान करें।", "hl": "Deodar ke raaston par tahlein aur maun dhyan karein." },
+        { "en": "Read a few pages of Vivekananda; the ashram's press has published him for over a century.", "hi": "विवेकानंद के कुछ पृष्ठ पढ़ें; आश्रम का प्रकाशन एक सदी से अधिक से उन्हें छाप रहा है।", "hl": "Vivekananda ke kuch panne padhein; aashram ka prakashan sau saal se zyada se unhe chhaap raha hai." }
+      ],
+      "etiquette": [
+        { "en": "Stay only with an online booking; no smoking or alcohol, and keep the quiet.", "hi": "ठहरना केवल ऑनलाइन बुकिंग से; धूम्रपान-मदिरा नहीं, आश्रम का मौन रखें।", "hl": "Rukna sirf online booking se; smoking-sharab nahin, aur aashram ki shaanti rakhein." }
+      ],
+      "season": { "en": "March to June and September to November.", "hi": "मार्च से जून और सितंबर से नवंबर।", "hl": "March se June aur September se November." },
+      "links": [
+        { "label": "Wikipedia: Advaita Ashrama", "url": "https://en.wikipedia.org/wiki/Advaita_Ashrama" },
+        { "label": "Advaita Ashrama: Mayavati guest house", "url": "https://advaitaashrama.org/guest-house-mayavati/" }
+      ]
+    },
+    {
+      "id": "babaji-cave",
+      "name": { "en": "Babaji's Cave", "hi": "बाबाजी की गुफ़ा" },
+      "region": { "en": "Near Dwarahat, Almora", "hi": "द्वाराहाट के पास, अल्मोड़ा", "hl": "Dwarahat ke paas, Almora" },
+      "lat": 29.8380,
+      "lon": 79.4550,
+      "alt": 2000,
+      "altNote": { "en": "Position and height are approximate.", "hi": "स्थान और ऊँचाई अनुमानित हैं।", "hl": "Location aur height andaazan hain." },
+      "kind": "cave",
+      "tagline": { "en": "A small cave of Kriya yogis near Kukuchina", "hi": "कुकुछीना के पास क्रिया योगियों की छोटी गुफ़ा", "hl": "Kukuchina ke paas Kriya yogiyon ki chhoti gufa" },
+      "story": [
+        { "tag": "katha", "text": { "en": "In Autobiography of a Yogi, Lahiri Mahasaya meets the deathless master Babaji in these hills near Ranikhet in 1861 and receives Kriya Yoga.", "hi": "'योगी कथामृत' में वर्णन है कि 1861 में रानीखेत के पास इन पहाड़ों में लाहिड़ी महाशय को अमर योगी बाबाजी मिले और क्रिया योग की दीक्षा दी।", "hl": "'Autobiography of a Yogi' mein likha hai ki 1861 mein Ranikhet ke paas in pahadon mein Lahiri Mahasaya ko amar yogi Babaji mile aur Kriya Yoga ki diksha di." } },
+        { "tag": "lok", "text": { "en": "Devotees of Kriya Yoga walk up from Kukuchina to meditate at the cave revered as his.", "hi": "क्रिया योग के साधक कुकुछीना से चढ़कर उनकी मानी जाने वाली गुफ़ा में ध्यान करते हैं।", "hl": "Kriya Yoga ke saadhak Kukuchina se chadhkar unki maani jaane wali gufa mein dhyan karte hain." } }
+      ],
+      "practice": [
+        { "en": "Walk up from Kukuchina and meditate quietly for a while.", "hi": "कुकुछीना से पैदल चढ़ें और कुछ देर शांत ध्यान करें।", "hl": "Kukuchina se paidal chadhein aur kuch der shaant dhyan karein." },
+        { "en": "Go on to the Pandukholi ridge if time allows.", "hi": "समय हो तो पांडुखोली की धार तक जाएँ।", "hl": "Time ho to Pandukholi ki dhaar tak jaayein." }
+      ],
+      "etiquette": [
+        { "en": "The cave is small: wait your turn and keep silence.", "hi": "गुफ़ा छोटी है: अपनी बारी की प्रतीक्षा करें और मौन रहें।", "hl": "Gufa chhoti hai: apni baari ka intezaar karein aur chup rahein." }
+      ],
+      "season": { "en": "All year; avoid the heaviest monsoon.", "hi": "वर्षभर; घनी बरसात में न जाएँ।", "hl": "Saal bhar; tez barsaat mein na jaayein." },
+      "links": [
+        { "label": "Wikipedia: Mahavatar Babaji", "url": "https://en.wikipedia.org/wiki/Mahavatar_Babaji" },
+        { "label": "Yogoda Satsanga Society", "url": "https://yssofindia.org/" }
+      ]
+    },
+    {
+      "id": "jageshwar",
+      "name": { "en": "Jageshwar", "hi": "जागेश्वर" },
+      "region": { "en": "Almora, Uttarakhand", "hi": "अल्मोड़ा, उत्तराखंड", "hl": "Almora, Uttarakhand" },
+      "lat": 29.6373,
+      "lon": 79.8547,
+      "alt": 1870,
+      "kind": "temple",
+      "tagline": { "en": "A hundred stone shrines among ancient deodars", "hi": "प्राचीन देवदारों के बीच सौ से अधिक पाषाण मंदिर", "hl": "Purane deodaron ke beech sau se zyada pathar ke mandir" },
+      "story": [
+        { "tag": "itihas", "text": { "en": "Over a hundred stone temples, built roughly between the 7th and 14th centuries, cluster in this valley; they are protected monuments.", "hi": "इस घाटी में लगभग 7वीं से 14वीं सदी के सौ से अधिक पाषाण मंदिर हैं, जो संरक्षित स्मारक हैं।", "hl": "Is ghaati mein lagbhag 7vi se 14vi sadi ke sau se zyada pathar ke mandir hain, jo protected monuments hain." } },
+        { "tag": "itihas", "text": { "en": "An early carving shows the teacher Lakulisha seated in a yogic posture, gathered round by yogis.", "hi": "एक प्राचीन उत्कीर्णन में लकुलीश योग-आसन में बैठे हैं, चारों ओर योगी।", "hl": "Ek purani nakkashi mein Lakulish yog aasan mein baithe hain, chaaron taraf yogi." } },
+        { "tag": "lok", "text": { "en": "Many hold that this deodar forest is the Daruka-vana and Jageshwar the jyotirlinga Nagesh.", "hi": "बहुत लोग मानते हैं कि यही दारुकावन है और जागेश्वर ही नागेश ज्योतिर्लिंग।", "hl": "Bahut log maante hain ki yahi Daruka-van hai aur Jageshwar hi Nagesh jyotirling." } }
+      ],
+      "practice": [
+        { "en": "Offer prayers at the Mrityunjaya and Jageshwar shrines.", "hi": "महामृत्युंजय और जागेश्वर मंदिरों में पूजा करें।", "hl": "Mahamrityunjay aur Jageshwar mandiron mein puja karein." },
+        { "en": "Walk along the stream under the deodars, repeating the Mrityunjaya mantra.", "hi": "देवदारों के नीचे जलधारा के साथ महामृत्युंजय मंत्र जपते हुए चलें।", "hl": "Deodaron ke neeche jharne ke kinare Mahamrityunjay mantra japte hue chalein." }
+      ],
+      "etiquette": [
+        { "en": "Do not touch or lean on the old stonework; no litter in the forest.", "hi": "प्राचीन शिल्प को न छुएँ; जंगल में कचरा न छोड़ें।", "hl": "Purani nakkashi ko na chhuyein; jungle mein kachra na chhodein." }
+      ],
+      "season": { "en": "All year; Shravan and Maha Shivaratri bring big crowds.", "hi": "वर्षभर; श्रावण और महाशिवरात्रि पर भारी भीड़।", "hl": "Saal bhar; Sawan aur Maha Shivratri par kaafi bheed." },
+      "links": [
+        { "label": "Wikipedia: Jageshwar", "url": "https://en.wikipedia.org/wiki/Jageshwar" },
+        { "label": "Almora district", "url": "https://almora.nic.in/" }
+      ]
+    },
+    {
+      "id": "patal-bhuvaneshwar",
+      "name": { "en": "Patal Bhuvaneshwar", "hi": "पाताल भुवनेश्वर" },
+      "region": { "en": "Pithoragarh, Uttarakhand", "hi": "पिथौरागढ़, उत्तराखंड", "hl": "Pithoragarh, Uttarakhand" },
+      "lat": 29.6878,
+      "lon": 80.0941,
+      "alt": 1350,
+      "kind": "cave",
+      "tagline": { "en": "Go down into the earth to find Shiva's world", "hi": "धरती के भीतर उतरकर शिवलोक के दर्शन", "hl": "Dharti ke andar utarkar Shivlok ke darshan" },
+      "story": [
+        { "tag": "lok", "text": { "en": "It is believed that Shiva and the thirty-three koti gods dwell in this limestone cave.", "hi": "मान्यता है कि इस चूना-पत्थर की गुफ़ा में शिव के साथ तैंतीस कोटि देवता विराजते हैं।", "hl": "Maanyata hai ki is limestone gufa mein Shiv ke saath 33 koti devta rehte hain." } },
+        { "tag": "katha", "text": { "en": "King Rituparna of the Treta age is said to have been the first to enter it.", "hi": "कथा है कि त्रेता युग के राजा ऋतुपर्ण सबसे पहले इसमें गए।", "hl": "Katha hai ki Treta yug ke Raja Rituparn sabse pehle ismein gaye." } },
+        { "tag": "lok", "text": { "en": "Its dripping stone forms are seen as Sheshnag's hoods, Shiva's locks and more.", "hi": "टपकते जल से बनी आकृतियों में शेषनाग के फन, शिव की जटाएँ आदि देखी जाती हैं।", "hl": "Tapakte paani se bani shaklon mein Sheshnag ke phan, Shiv ki jataayein dekhi jaati hain." } }
+      ],
+      "practice": [
+        { "en": "Climb down through the narrow passage holding the chain, one step at a time.", "hi": "ज़ंजीर पकड़कर सँकरे रास्ते से धीरे-धीरे उतरें।", "hl": "Zanjeer pakadkar sankre raaste se dheere-dheere utrein." },
+        { "en": "Listen to the priest's tales, then stand a moment in silence.", "hi": "पुजारी से कथा सुनें, फिर क्षण भर मौन खड़े रहें।", "hl": "Pujari se katha sunein, phir thodi der chup khade rahein." }
+      ],
+      "etiquette": [
+        { "en": "Do not touch the formations; stone grows drop by drop over ages.", "hi": "आकृतियों को न छुएँ; यह पत्थर बूँद-बूँद युगों में बनता है।", "hl": "Shaklon ko na chhuyein; yeh pathar boond-boond saalon-saal mein banta hai." },
+        { "en": "Think twice if you are uneasy in tight, low spaces.", "hi": "सँकरी जगहों से घबराहट हो तो पहले विचार करें।", "hl": "Tang jagah se ghabrahat hoti ho to soch kar jaayein." }
+      ],
+      "season": { "en": "All year; monsoon can make the steps slippery.", "hi": "वर्षभर; बरसात में सीढ़ियाँ फिसलन भरी।", "hl": "Saal bhar; barsaat mein seedhiyan phisalti hain." },
+      "links": [
+        { "label": "Wikipedia: Patal Bhuvaneshwar", "url": "https://en.wikipedia.org/wiki/Patal_Bhuvaneshwar" },
+        { "label": "Pithoragarh district", "url": "https://pithoragarh.nic.in/" }
+      ]
+    },
+    {
+      "id": "adi-kailash",
+      "name": { "en": "Adi Kailash", "hi": "आदि कैलाश" },
+      "region": { "en": "Vyas valley, Pithoragarh", "hi": "व्यास घाटी, पिथौरागढ़", "hl": "Vyas valley, Pithoragarh" },
+      "lat": 30.3191,
+      "lon": 80.6326,
+      "alt": 5945,
+      "altNote": { "en": "Figures of about 5,945 to 6,190 m are quoted.", "hi": "ऊँचाई लगभग 5,945 से 6,190 मीटर तक बताई जाती है।", "hl": "Height lagbhag 5,945 se 6,190 m tak batayi jaati hai." },
+      "kind": "peak",
+      "tagline": { "en": "The elder Kailash on the Indian side", "hi": "भारत की धरती पर आदि कैलाश", "hl": "Bharat ki zameen par Adi Kailash" },
+      "story": [
+        { "tag": "lok", "text": { "en": "Also called Chhota Kailash, it is revered as a home of Shiva and Parvati.", "hi": "इसे छोटा कैलाश भी कहते हैं; यह शिव-पार्वती का निवास माना जाता है।", "hl": "Ise Chhota Kailash bhi kehte hain; yeh Shiv-Parvati ka niwas maana jaata hai." } },
+        { "tag": "lok", "text": { "en": "Below it lie Jolingkong and Gauri Kund, where pilgrims bow to the peak's reflection.", "hi": "नीचे जोलिंगकोंग और गौरी कुंड हैं, जहाँ यात्री जल में शिखर की छवि को प्रणाम करते हैं।", "hl": "Neeche Jolingkong aur Gauri Kund hain, jahan yatri paani mein shikhar ke aks ko pranam karte hain." } },
+        { "tag": "itihas", "text": { "en": "Climbers have halted just short of the top, out of respect.", "hi": "पर्वतारोही श्रद्धावश शिखर से ठीक पहले रुक गए थे।", "hl": "Climbers izzat mein shikhar se thoda pehle ruk gaye the." } }
+      ],
+      "practice": [
+        { "en": "Take darshan from Jolingkong and pray at the small Shiva-Parvati temple.", "hi": "जोलिंगकोंग से दर्शन करें और छोटे शिव-पार्वती मंदिर में प्रार्थना करें।", "hl": "Jolingkong se darshan karein aur chhote Shiv-Parvati mandir mein prarthana karein." },
+        { "en": "Rest a day at Gunji on the way to let the body adjust.", "hi": "रास्ते में गुंजी में एक दिन रुककर शरीर को ढलने दें।", "hl": "Raaste mein Gunji mein ek din ruk kar body ko dhalne dein." }
+      ],
+      "etiquette": [
+        { "en": "An inner-line permit is required; respect border rules and local Rung customs.", "hi": "इनर लाइन परमिट ज़रूरी है; सीमा के नियमों और स्थानीय रं समुदाय की रीति का सम्मान करें।", "hl": "Inner Line Permit zaroori hai; border ke niyam aur local Rung community ki reet ka samman karein." }
+      ],
+      "season": { "en": "May–June and September–October.", "hi": "मई–जून और सितंबर–अक्टूबर।", "hl": "May–June aur September–October." },
+      "links": [
+        { "label": "Wikipedia: Adi Kailash", "url": "https://en.wikipedia.org/wiki/Adi_Kailash" },
+        { "label": "Pithoragarh district", "url": "https://pithoragarh.nic.in/" }
+      ]
+    },
+    {
+      "id": "hemkund",
+      "name": { "en": "Hemkund (Lokpal)", "hi": "हेमकुंड (लोकपाल)" },
+      "region": { "en": "Chamoli, Uttarakhand", "hi": "चमोली, उत्तराखंड", "hl": "Chamoli, Uttarakhand" },
+      "lat": 30.7002,
+      "lon": 79.6160,
+      "alt": 4329,
+      "altNote": { "en": "Quoted heights range from about 4,160 to 4,630 m.", "hi": "ऊँचाई लगभग 4,160 से 4,630 मीटर तक बताई जाती है।", "hl": "Height lagbhag 4,160 se 4,630 m tak batayi jaati hai." },
+      "kind": "shared",
+      "tagline": { "en": "A snow lake where Hindu and Sikh pilgrims bow", "hi": "हिम-सरोवर, जहाँ हिंदू और सिख दोनों शीश नवाते हैं", "hl": "Barfeela sarovar jahan Hindu aur Sikh dono maatha tekte hain" },
+      "story": [
+        { "tag": "lok", "text": { "en": "Locally the lake is Lokpal, where Lakshman is said to have done penance; a small temple to him stands on its shore.", "hi": "स्थानीय लोग इसे लोकपाल कहते हैं, जहाँ लक्ष्मण के तप की मान्यता है; तट पर उनका छोटा मंदिर है।", "hl": "Local log ise Lokpal kehte hain, jahan Lakshman ke tap ki maanyata hai; kinare unka chhota mandir hai." } },
+        { "tag": "shastra", "text": { "en": "In the Dasam Granth, Guru Gobind Singh tells of meditating at Hemkunt in a former life.", "hi": "दसम ग्रंथ में गुरु गोबिंद सिंह अपने पूर्वजन्म में हेमकुंट पर तप का वर्णन करते हैं।", "hl": "Dasam Granth mein Guru Gobind Singh apne pichhle janam mein Hemkunt par tap ka varnan karte hain." } }
+      ],
+      "practice": [
+        { "en": "Walk up from Govindghat via Ghangaria, resting well between stages.", "hi": "गोविंदघाट से घांघरिया होकर चढ़ें, पड़ावों पर पूरा विश्राम करें।", "hl": "Govindghat se Ghangaria hokar chadhein, padaavon par achhe se aaram karein." },
+        { "en": "Bow at the Lakshman temple and at the gurdwara, and share langar.", "hi": "लक्ष्मण मंदिर और गुरुद्वारे दोनों में शीश नवाएँ और लंगर पाएँ।", "hl": "Lakshman mandir aur gurdwara dono mein maatha tekein aur langar khaayein." }
+      ],
+      "etiquette": [
+        { "en": "Cover your head in the gurdwara; no tobacco or liquor on the route.", "hi": "गुरुद्वारे में सिर ढकें; रास्ते में तंबाकू-शराब नहीं।", "hl": "Gurdwara mein sar dhakein; raaste mein tambaku-sharab nahin." }
+      ],
+      "season": { "en": "Late May or June to early October.", "hi": "मई के अंत-जून से अक्टूबर की शुरुआत तक।", "hl": "May end-June se October ke shuru tak." },
+      "traditions": [
+        { "who": { "en": "Hindu", "hi": "हिंदू", "hl": "Hindu" }, "belief": { "en": "Lokpal, the lake of Lakshman's tapas, with his temple on the shore.", "hi": "लोकपाल: लक्ष्मण की तपस्थली, तट पर उनका मंदिर।", "hl": "Lokpal: Lakshman ki tapasthali, kinare unka mandir." } },
+        { "who": { "en": "Sikh", "hi": "सिख", "hl": "Sikh" }, "belief": { "en": "Hemkunt Sahib, linked to Guru Gobind Singh's meditation in an earlier life.", "hi": "हेमकुंट साहिब: गुरु गोबिंद सिंह के पूर्वजन्म के तप से जुड़ा।", "hl": "Hemkunt Sahib: Guru Gobind Singh ke pichhle janam ke tap se juda." } }
+      ],
+      "links": [
+        { "label": "Wikipedia: Gurdwara Hemkund Sahib", "url": "https://en.wikipedia.org/wiki/Gurdwara_Hemkund_Sahib" }
+      ]
+    },
+    {
+      "id": "kullu",
+      "name": { "en": "Kullu (Raghunath)", "hi": "कुल्लू (रघुनाथ)" },
+      "region": { "en": "Kullu, Himachal Pradesh", "hi": "कुल्लू, हिमाचल प्रदेश", "hl": "Kullu, Himachal Pradesh" },
+      "lat": 31.9640,
+      "lon": 77.1101,
+      "alt": 1279,
+      "kind": "devta",
+      "tagline": { "en": "Where the valley's gods walk to meet Raghunath", "hi": "जहाँ घाटी के देवता रघुनाथ से मिलने चलकर आते हैं", "hl": "Jahan ghaati ke devta Raghunath se milne chalkar aate hain" },
+      "story": [
+        { "tag": "itihas", "text": { "en": "In the 17th century Raja Jagat Singh set Raghunath on his throne as penance and ruled as the deity's steward.", "hi": "17वीं सदी में राजा जगत सिंह ने प्रायश्चित रूप में रघुनाथ को राजगद्दी पर बिठाया और स्वयं उनके सेवक बनकर राज किया।", "hl": "17vi sadi mein Raja Jagat Singh ne prayashchit mein Raghunath ko gaddi par bithaya aur khud unke sevak bankar raaj kiya." } },
+        { "tag": "katha", "text": { "en": "The tale says a brahmin's curse haunted the king until he drank Raghunath's charanamrit.", "hi": "कथा है कि ब्राह्मण के शाप से पीड़ित राजा रघुनाथ का चरणामृत पीकर मुक्त हुआ।", "hl": "Katha hai ki brahman ke shraap se pareshan raja Raghunath ka charanamrit peekar mukt hua." } },
+        { "tag": "lok", "text": { "en": "Village devtas arrive on palanquins at Dhalpur; Hidimba of Manali has a place no one else can fill.", "hi": "गाँव-गाँव के देवता पालकियों में ढालपुर पहुँचते हैं; मनाली की हिडिंबा का स्थान कोई और नहीं ले सकता।", "hl": "Gaon-gaon ke devta paalkiyon mein Dhalpur aate hain; Manali ki Hidimba ki jagah koi aur nahin le sakta." } }
+      ],
+      "practice": [
+        { "en": "Watch Raghunath's chariot drawn at Dhalpur on the first day of Dussehra.", "hi": "दशहरे के पहले दिन ढालपुर में रघुनाथ का रथ खिंचता देखें।", "hl": "Dussehra ke pehle din Dhalpur mein Raghunath ka rath khinchte dekhein." },
+        { "en": "Visit the Raghunath temple at Sultanpur.", "hi": "सुल्तानपुर के रघुनाथ मंदिर में दर्शन करें।", "hl": "Sultanpur ke Raghunath mandir mein darshan karein." }
+      ],
+      "etiquette": [
+        { "en": "Never touch a devta's palanquin or step into its path; follow its custodians.", "hi": "देवता की पालकी को न छुएँ, न उसके रास्ते में आएँ; कारदारों की बात मानें।", "hl": "Devta ki paalki ko na chhuyein, na raaste mein aayein; kaardaaron ki baat maanein." }
+      ],
+      "season": { "en": "All year; Dussehra in September–October.", "hi": "वर्षभर; दशहरा सितंबर-अक्टूबर में।", "hl": "Saal bhar; Dussehra September-October mein." },
+      "calendar": { "en": "Kullu Dussehra begins on Vijayadashami, as Dussehra ends elsewhere, and runs seven days.", "hi": "कुल्लू दशहरा विजयादशमी को आरंभ होता है, जब अन्यत्र दशहरा समाप्त होता है, और सात दिन चलता है।", "hl": "Kullu Dussehra Vijayadashami ko shuru hota hai, jab baaki jagah khatam hota hai, aur saat din chalta hai." },
+      "links": [
+        { "label": "Wikipedia: Kullu Dussehra", "url": "https://en.wikipedia.org/wiki/Kullu_Dussehra" },
+        { "label": "Kullu district", "url": "https://hpkullu.nic.in/" }
+      ]
+    },
+    {
+      "id": "manali-hidimba",
+      "name": { "en": "Hidimba Devi, Manali", "hi": "हिडिंबा देवी, मनाली" },
+      "region": { "en": "Manali, Kullu", "hi": "मनाली, कुल्लू", "hl": "Manali, Kullu" },
+      "lat": 32.2484,
+      "lon": 77.1810,
+      "alt": 2050,
+      "kind": "temple",
+      "tagline": { "en": "A wooden shrine in deodar shade", "hi": "देवदार की छाँव में लकड़ी का मंदिर", "hl": "Deodar ki chhaaon mein lakdi ka mandir" },
+      "story": [
+        { "tag": "shastra", "text": { "en": "The Mahabharata tells how Hidimba married Bhima and bore Ghatotkacha.", "hi": "महाभारत में हिडिंबा के भीम से विवाह और घटोत्कच के जन्म की कथा है।", "hl": "Mahabharat mein Hidimba ke Bhim se vivah aur Ghatotkach ke janm ki katha hai." } },
+        { "tag": "katha", "text": { "en": "It is said she stayed back in these woods, did tapas and became a goddess.", "hi": "कहते हैं वे इन्हीं वनों में रह गईं, तप किया और देवी बन गईं।", "hl": "Kehte hain woh inhi jungalon mein reh gayin, tap kiya aur Devi ban gayin." } },
+        { "tag": "itihas", "text": { "en": "The tiered wooden temple was built in 1553 by Raja Bahadur Singh over a rock shrine.", "hi": "शिला के ऊपर यह बहुछतों वाला काष्ठ मंदिर 1553 में राजा बहादुर सिंह ने बनवाया।", "hl": "Chattaan ke upar yeh lakdi ka kai chhaton wala mandir 1553 mein Raja Bahadur Singh ne banwaya." } },
+        { "tag": "lok", "text": { "en": "The Kullu royal family honours her as a grandmother.", "hi": "कुल्लू राजपरिवार उन्हें दादी के रूप में पूजता है।", "hl": "Kullu ka raaj-parivaar unhe dadi maanta hai." } }
+      ],
+      "practice": [
+        { "en": "Walk slowly through the Dhungri forest and bow before the rock.", "hi": "ढूँगरी वन में धीरे-धीरे चलें और शिला के सामने शीश नवाएँ।", "hl": "Dhungri van mein aaram se chalein aur shila ke saamne maatha tekein." },
+        { "en": "In May, watch the Dhungri fair gather local deities.", "hi": "मई में ढूँगरी मेले में स्थानीय देवताओं का जमावड़ा देखें।", "hl": "May mein Dhungri mele mein local devtaon ka milan dekhein." }
+      ],
+      "etiquette": [
+        { "en": "This is a living temple, not a backdrop; keep voices low.", "hi": "यह जीवित आस्था का स्थान है, पृष्ठभूमि नहीं; धीमे बोलें।", "hl": "Yeh zinda aastha ki jagah hai, photo backdrop nahin; dheere bolein." }
+      ],
+      "season": { "en": "All year; snow lies in winter.", "hi": "वर्षभर; सर्दियों में बर्फ़।", "hl": "Saal bhar; sardiyon mein barf." },
+      "links": [
+        { "label": "Wikipedia: Hidimba Devi Temple", "url": "https://en.wikipedia.org/wiki/Hidimba_Devi_Temple" }
+      ]
+    },
+    {
+      "id": "vashisht",
+      "name": { "en": "Vashisht", "hi": "वशिष्ठ" },
+      "region": { "en": "Manali, Kullu", "hi": "मनाली, कुल्लू", "hl": "Manali, Kullu" },
+      "lat": 32.2589,
+      "lon": 77.1900,
+      "alt": 2050,
+      "kind": "village",
+      "tagline": { "en": "A sage's village of hot springs", "hi": "गर्म कुंडों वाला ऋषि का गाँव", "hl": "Garm kundon wala rishi ka gaon" },
+      "story": [
+        { "tag": "shastra", "text": { "en": "The Mahabharata tells how the grieving sage Vasishtha, bound in ropes, gave himself to a river that freed him; he named it Vipasha, today's Beas.", "hi": "महाभारत में है कि पुत्र-शोक में रस्सियों से बँधे वशिष्ठ नदी में कूदे, नदी ने उन्हें पाश-मुक्त कर दिया; उसका नाम विपाशा (ब्यास) पड़ा।", "hl": "Mahabharat mein hai ki putra-shok mein rassiyon se bandhe Vashishth nadi mein koode, nadi ne unke bandhan khol diye; naam pada Vipasha, yaani Beas." } },
+        { "tag": "lok", "text": { "en": "Lakshman is said to have drawn the hot spring from the earth so the sage could bathe.", "hi": "लोक-कथा है कि ऋषि के स्नान के लिए लक्ष्मण ने धरती से गर्म जलधारा निकाली।", "hl": "Lok-katha hai ki Rishi ke snaan ke liye Lakshman ne dharti se garm paani nikala." } }
+      ],
+      "practice": [
+        { "en": "Bathe in the hot tanks, separate for men and women.", "hi": "गर्म कुंडों में स्नान करें; स्त्री-पुरुष के कुंड अलग हैं।", "hl": "Garm kund mein nahayein; mahilaon aur purushon ke kund alag hain." },
+        { "en": "Take darshan of the rishi's old stone temple and the Ram temple.", "hi": "ऋषि के प्राचीन पाषाण मंदिर और राम मंदिर के दर्शन करें।", "hl": "Rishi ke purane pathar ke mandir aur Ram mandir ke darshan karein." }
+      ],
+      "etiquette": [
+        { "en": "No soap in the sacred tank, and dress modestly.", "hi": "पवित्र कुंड में साबुन नहीं; शालीन वस्त्र रखें।", "hl": "Pavitra kund mein sabun nahin; sabhya kapde pehnein." }
+      ],
+      "season": { "en": "All year.", "hi": "वर्षभर।", "hl": "Saal bhar." },
+      "links": [
+        { "label": "Wikipedia: Vashisht", "url": "https://en.wikipedia.org/wiki/Vashisht,_Himachal_Pradesh" }
+      ]
+    },
+    {
+      "id": "malana",
+      "name": { "en": "Malana", "hi": "मलाणा" },
+      "region": { "en": "Parvati valley, Kullu", "hi": "पार्वती घाटी, कुल्लू", "hl": "Parvati valley, Kullu" },
+      "lat": 32.0628,
+      "lon": 77.2606,
+      "alt": 2652,
+      "kind": "village",
+      "tagline": { "en": "A village that lives by its devta's word", "hi": "देवता के वचन से चलने वाला गाँव", "hl": "Devta ke vachan se chalne wala gaon" },
+      "story": [
+        { "tag": "lok", "text": { "en": "Jamlu, honoured as sage Jamadagni, is lord of the village; his word, spoken through an oracle, guides its council.", "hi": "जमलू देवता (जमदग्नि ऋषि) गाँव के स्वामी माने जाते हैं; गूर के मुख से उनका वचन पंचायत को दिशा देता है।", "hl": "Jamlu devta (Jamadagni rishi) gaon ke maalik maane jaate hain; gur ke zariye unka vachan sabha ko raasta dikhata hai." } },
+        { "tag": "lok", "text": { "en": "Visitors are asked not to touch houses, shrines or people; a touch calls for purification.", "hi": "बाहरी लोगों से घर, मंदिर या व्यक्ति को न छूने को कहा जाता है; छू जाने पर शुद्धि करनी पड़ती है।", "hl": "Bahar walon se kaha jaata hai ki ghar, mandir ya logon ko na chhuyein; chhune par shuddhi karni padti hai." } },
+        { "tag": "itihas", "text": { "en": "Often called one of the oldest self-governing village polities, Malana keeps its own two-house council.", "hi": "इसे प्राचीनतम ग्राम-गणराज्यों में गिना जाता है; यहाँ अपनी द्विसदनीय परिषद चलती है।", "hl": "Ise sabse purane gaon-ganrajyon mein gina jaata hai; yahan apni do sadan wali sabha chalti hai." } }
+      ],
+      "practice": [
+        { "en": "Stay on the paths you are shown.", "hi": "जो रास्ता बताया जाए, उसी पर चलें।", "hl": "Jo raasta bataya jaaye, usi par chalein." },
+        { "en": "When buying, set money down rather than handing it over.", "hi": "ख़रीदारी में पैसे हाथ में देने के बजाय नीचे रखें।", "hl": "Khareedari mein paise haath mein dene ke bajaye neeche rakhein." }
+      ],
+      "etiquette": [
+        { "en": "Touch nothing and no one without leave; fines are real.", "hi": "बिना अनुमति किसी वस्तु या व्यक्ति को न छुएँ; जुर्माना लगता है।", "hl": "Bina permission kisi cheez ya insaan ko na chhuyein; jurmana lagta hai." },
+        { "en": "Come for the mountain, not for intoxicants; drugs are illegal.", "hi": "पहाड़ के लिए आएँ, नशे के लिए नहीं; नशीले पदार्थ ग़ैरक़ानूनी हैं।", "hl": "Pahad ke liye aayein, nashe ke liye nahin; drugs gair-kanooni hain." }
+      ],
+      "season": { "en": "April to October; a walk up from the road head.", "hi": "अप्रैल से अक्टूबर; सड़क के छोर से पैदल चढ़ाई।", "hl": "April se October; road khatam hone ke baad paidal chadhai." },
+      "links": [
+        { "label": "Wikipedia: Malana", "url": "https://en.wikipedia.org/wiki/Malana,_Himachal_Pradesh" }
+      ]
+    },
+    {
+      "id": "manikaran",
+      "name": { "en": "Manikaran", "hi": "मणिकर्ण" },
+      "region": { "en": "Parvati valley, Kullu", "hi": "पार्वती घाटी, कुल्लू", "hl": "Parvati valley, Kullu" },
+      "lat": 32.0273,
+      "lon": 77.3464,
+      "alt": 1760,
+      "kind": "shared",
+      "tagline": { "en": "Where the earth cooks the pilgrim's rice", "hi": "जहाँ धरती यात्री का भात पकाती है", "hl": "Jahan dharti yatri ka bhaat pakati hai" },
+      "story": [
+        { "tag": "katha", "text": { "en": "Parvati lost the jewel of her earring here; when the serpent Shesha returned it with a great hiss, hot springs burst forth.", "hi": "कथा है कि पार्वती के कर्णफूल की मणि यहाँ खो गई; शेषनाग ने फुफकार कर लौटाई और गर्म जलधाराएँ फूट पड़ीं।", "hl": "Katha hai ki Parvati ke kundal ki mani yahan kho gayi; Sheshnag ne phunkaar kar lautayi aur garm paani phoot pada." } },
+        { "tag": "lok", "text": { "en": "It is also told that Manu began the world of humans anew here after the flood.", "hi": "यह भी मान्यता है कि प्रलय के बाद मनु ने यहीं से मानव-सृष्टि फिर आरंभ की।", "hl": "Yeh bhi maanyata hai ki pralay ke baad Manu ne yahin se insaani duniya phir shuru ki." } }
+      ],
+      "practice": [
+        { "en": "Cook a little rice tied in cloth in the spring and share it as prasad.", "hi": "कपड़े में बँधे चावल कुंड में पकाएँ और प्रसाद रूप में बाँटें।", "hl": "Kapde mein bandhe chawal kund mein pakayein aur prasad baantein." },
+        { "en": "Bathe where permitted, and sit for the gurdwara's langar.", "hi": "निर्धारित कुंड में स्नान करें और गुरुद्वारे के लंगर में बैठें।", "hl": "Jahan allowed ho wahin nahayein aur gurdware ke langar mein baithein." }
+      ],
+      "etiquette": [
+        { "en": "Cover your head in the gurdwara; the spring water is scalding.", "hi": "गुरुद्वारे में सिर ढकें; कुंड का पानी खौलता हुआ है, सावधान रहें।", "hl": "Gurdware mein sar dhakein; kund ka paani khaulta hai, dhyan se." }
+      ],
+      "season": { "en": "All year; avoid the heaviest monsoon.", "hi": "वर्षभर; घनी बरसात में न जाएँ।", "hl": "Saal bhar; tez barsaat mein na jaayein." },
+      "traditions": [
+        { "who": { "en": "Hindu", "hi": "हिंदू", "hl": "Hindu" }, "belief": { "en": "Shiva and Parvati wandered this valley; the springs are their gift.", "hi": "शिव-पार्वती इस घाटी में विचरे; गर्म जल उन्हीं का वरदान है।", "hl": "Shiv-Parvati is ghaati mein ghoome; garm paani unhi ka vardaan hai." } },
+        { "who": { "en": "Sikh", "hi": "सिख", "hl": "Sikh" }, "belief": { "en": "Guru Nanak came here with Bhai Mardana, and the langar was cooked in the hot water.", "hi": "गुरु नानक भाई मरदाना के साथ आए और लंगर गर्म जल में पका।", "hl": "Guru Nanak Bhai Mardana ke saath aaye aur langar garm paani mein paka." } }
+      ],
+      "links": [
+        { "label": "Wikipedia: Manikaran", "url": "https://en.wikipedia.org/wiki/Manikaran" },
+        { "label": "Kullu district", "url": "https://hpkullu.nic.in/" }
+      ]
+    },
+    {
+      "id": "mandi",
+      "name": { "en": "Mandi", "hi": "मंडी" },
+      "region": { "en": "Mandi, Himachal Pradesh", "hi": "मंडी, हिमाचल प्रदेश", "hl": "Mandi, Himachal Pradesh" },
+      "lat": 31.7101,
+      "lon": 76.9316,
+      "alt": 760,
+      "kind": "temple",
+      "tagline": { "en": "A little Kashi on the Beas", "hi": "ब्यास किनारे बसी छोटी काशी", "hl": "Beas kinare basi Chhoti Kashi" },
+      "story": [
+        { "tag": "itihas", "text": { "en": "Raja Ajbar Sen founded the town and the Bhootnath temple around 1527.", "hi": "लगभग 1527 में राजा अजबर सेन ने नगर और भूतनाथ मंदिर की स्थापना की।", "hl": "Lagbhag 1527 mein Raja Ajbar Sen ne shehar aur Bhootnath mandir banaya." } },
+        { "tag": "itihas", "text": { "en": "In the 17th century Raja Suraj Sen, left without an heir, gave his kingdom to Madho Rai (Vishnu) and ruled as his steward.", "hi": "17वीं सदी में निःसंतान राजा सूरज सेन ने राज्य माधो राय (विष्णु) को सौंप दिया और स्वयं उनके दीवान बने।", "hl": "17vi sadi mein bina waris ke Raja Suraj Sen ne raaj Madho Rai (Vishnu) ko saunp diya aur khud unke diwan bane." } },
+        { "tag": "lok", "text": { "en": "At Shivratri, hundreds of village devtas are carried down to pay their respects.", "hi": "शिवरात्रि पर सैकड़ों ग्राम-देवता पालकियों में हाज़िरी देने आते हैं।", "hl": "Shivratri par saikdon gaon ke devta paalkiyon mein haazri dene aate hain." } }
+      ],
+      "practice": [
+        { "en": "Take darshan of Bhootnath at dawn.", "hi": "भोर में भूतनाथ के दर्शन करें।", "hl": "Subah Bhootnath ke darshan karein." },
+        { "en": "During the fair, watch the jaleb processions led by Madho Rai.", "hi": "मेले में माधो राय की अगुवाई वाली जलेब देखें।", "hl": "Mele mein Madho Rai ki agwai wali jaleb dekhein." }
+      ],
+      "etiquette": [
+        { "en": "Let the devta processions pass; don't block them for pictures.", "hi": "देव-यात्रा को रास्ता दें; फ़ोटो के लिए रास्ता न रोकें।", "hl": "Dev-yatra ko raasta dein; photo ke liye raasta na rokein." }
+      ],
+      "season": { "en": "All year; the Shivratri fair in February–March.", "hi": "वर्षभर; फ़रवरी-मार्च में शिवरात्रि मेला।", "hl": "Saal bhar; February-March mein Shivratri mela." },
+      "calendar": { "en": "The week-long international Shivratri fair follows Maha Shivaratri (6 March in 2027).", "hi": "सप्ताह भर का अंतरराष्ट्रीय शिवरात्रि मेला महाशिवरात्रि (2027 में 6 मार्च) के बाद लगता है।", "hl": "Hafte bhar ka international Shivratri mela Maha Shivratri (2027 mein 6 March) ke baad lagta hai." },
+      "links": [
+        { "label": "Mandi district", "url": "https://hpmandi.nic.in/" },
+        { "label": "Wikipedia: Mandi", "url": "https://en.wikipedia.org/wiki/Mandi,_Himachal_Pradesh" }
+      ]
+    },
+    {
+      "id": "jwalamukhi",
+      "name": { "en": "Jwalamukhi", "hi": "ज्वालामुखी" },
+      "region": { "en": "Kangra, Himachal Pradesh", "hi": "काँगड़ा, हिमाचल प्रदेश", "hl": "Kangra, Himachal Pradesh" },
+      "lat": 31.8755,
+      "lon": 76.3244,
+      "alt": 610,
+      "kind": "temple",
+      "tagline": { "en": "The Mother as a living flame", "hi": "ज्योति-रूप में विराजी माँ", "hl": "Jyoti roop mein viraaji Maa" },
+      "story": [
+        { "tag": "katha", "text": { "en": "It is one of the Shakti Peethas, where Sati's tongue is said to have fallen.", "hi": "यह शक्तिपीठों में है; कथा है कि यहाँ सती की जिह्वा गिरी थी।", "hl": "Yeh Shakti Peethon mein hai; katha hai ki yahan Sati ki jeebh giri thi." } },
+        { "tag": "lok", "text": { "en": "The flames rising from clefts in the rock are the goddess herself; no image is worshipped.", "hi": "शिला की दरारों से निकलती ज्योतियाँ ही देवी हैं; यहाँ कोई मूर्ति नहीं।", "hl": "Chattaan ki daraaron se nikalti jyotiyan hi Devi hain; yahan koi murti nahin." } },
+        { "tag": "katha", "text": { "en": "The story goes that Akbar tried to smother the flames, then humbly offered a golden parasol.", "hi": "कथा है कि अकबर ने ज्योति बुझाने का प्रयास किया, फिर विनम्र होकर सोने का छत्र चढ़ाया।", "hl": "Katha hai ki Akbar ne jyoti bujhane ki koshish ki, phir jhukkar sone ka chhatra chadhaya." } },
+        { "tag": "itihas", "text": { "en": "Geologists trace the flames to natural gas seeping through the rock; devotees see the Mother's light.", "hi": "भूवैज्ञानिक इन्हें चट्टान से रिसती प्राकृतिक गैस मानते हैं; भक्त इनमें माँ की ज्योति देखते हैं।", "hl": "Geologist inhe chattaan se risti natural gas maante hain; bhakt inmein Maa ki jyoti dekhte hain." } }
+      ],
+      "practice": [
+        { "en": "Take darshan of the flames and offer milk or sweets.", "hi": "ज्योति के दर्शन कर दूध या मिष्ठान्न का भोग लगाएँ।", "hl": "Jyoti ke darshan karke doodh ya mithai ka bhog lagayein." },
+        { "en": "Sit a while and watch the flame as a trataka of stillness.", "hi": "कुछ देर बैठकर लौ को स्थिर दृष्टि से निहारें, त्राटक की तरह।", "hl": "Kuch der baithkar lau ko tratak ki tarah ek-tak dekhein." }
+      ],
+      "etiquette": [
+        { "en": "Do not touch or crowd the flames.", "hi": "ज्योति को न छुएँ, न घेरकर भीड़ करें।", "hl": "Jyoti ko na chhuyein, na aas-paas bheed karein." }
+      ],
+      "season": { "en": "All year; Navratri brings big fairs.", "hi": "वर्षभर; नवरात्र में बड़े मेले।", "hl": "Saal bhar; Navratri mein bade mele." },
+      "links": [
+        { "label": "Wikipedia: Jawalamukhi", "url": "https://en.wikipedia.org/wiki/Jawalamukhi" },
+        { "label": "Himachal Tourism", "url": "https://himachaltourism.gov.in/" }
+      ]
+    },
+    {
+      "id": "prashar-lake",
+      "name": { "en": "Prashar Lake", "hi": "पराशर झील" },
+      "region": { "en": "Mandi, Himachal Pradesh", "hi": "मंडी, हिमाचल प्रदेश", "hl": "Mandi, Himachal Pradesh" },
+      "lat": 31.7543,
+      "lon": 77.1014,
+      "alt": 2730,
+      "kind": "lake",
+      "tagline": { "en": "A floating isle before the sage's temple", "hi": "ऋषि के मंदिर के आगे तैरता द्वीप", "hl": "Rishi ke mandir ke aage tairta taapu" },
+      "story": [
+        { "tag": "lok", "text": { "en": "Sage Parashara, father of Vyasa, is said to have done tapas by this water.", "hi": "मान्यता है कि व्यास के पिता ऋषि पराशर ने इसी जल के किनारे तप किया।", "hl": "Maanyata hai ki Vyas ke pita Rishi Parashar ne isi paani ke kinare tap kiya." } },
+        { "tag": "itihas", "text": { "en": "The three-tiered wooden temple was raised by a medieval ruler of Mandi.", "hi": "तीन छतों वाला काष्ठ मंदिर मंडी के एक मध्यकालीन राजा ने बनवाया।", "hl": "Teen chhaton wala lakdi ka mandir Mandi ke ek purane raja ne banwaya." } },
+        { "tag": "itihas", "text": { "en": "A small island of living plants drifts across the lake.", "hi": "झील में जीवित वनस्पति का एक छोटा द्वीप तैरता रहता है।", "hl": "Jheel mein paudhon ka ek chhota taapu tairta rehta hai." } }
+      ],
+      "practice": [
+        { "en": "Walk the grassy rim of the lake once, slowly.", "hi": "झील के घास-तट की एक धीमी परिक्रमा करें।", "hl": "Jheel ke ghaas wale kinare ki ek dheemi parikrama karein." },
+        { "en": "Light incense at the Parashara temple.", "hi": "पराशर मंदिर में धूप अर्पित करें।", "hl": "Parashar mandir mein dhoop chadhayein." }
+      ],
+      "etiquette": [
+        { "en": "Stay out of the water and off the floating island.", "hi": "जल में न उतरें, तैरते द्वीप पर पैर न रखें।", "hl": "Paani mein na utrein, tairte taapu par pair na rakhein." }
+      ],
+      "season": { "en": "April–June and September–November; snow in winter.", "hi": "अप्रैल–जून और सितंबर–नवंबर; सर्दियों में बर्फ़।", "hl": "April–June aur September–November; sardiyon mein barf." },
+      "links": [
+        { "label": "Wikipedia: Prashar Lake", "url": "https://en.wikipedia.org/wiki/Prashar_Lake" }
+      ]
+    },
+    {
+      "id": "rewalsar",
+      "name": { "en": "Rewalsar (Tso Pema)", "hi": "रिवालसर (त्सो पेमा)" },
+      "region": { "en": "Mandi, Himachal Pradesh", "hi": "मंडी, हिमाचल प्रदेश", "hl": "Mandi, Himachal Pradesh" },
+      "lat": 31.6339,
+      "lon": 76.8333,
+      "alt": 1360,
+      "kind": "shared",
+      "tagline": { "en": "A lake of drifting reeds, loved by three faiths", "hi": "तैरते सरकंडों की झील, तीन धर्मों की श्रद्धा", "hl": "Tairte sarkandon ki jheel, teen dharmon ki shraddha" },
+      "story": [
+        { "tag": "katha", "text": { "en": "The sage Lomas is said to have done penance to Shiva on this shore.", "hi": "कथा है कि लोमश ऋषि ने इस तट पर शिव की तपस्या की।", "hl": "Katha hai ki Lomash rishi ne is kinare Shiv ki tapasya ki." } },
+        { "tag": "lok", "text": { "en": "Little islands of reed drift on the water and are treated as sacred.", "hi": "जल पर तैरते सरकंडों के टापू पवित्र माने जाते हैं।", "hl": "Paani par tairte sarkandon ke taapu pavitra maane jaate hain." } },
+        { "tag": "itihas", "text": { "en": "Hindu temples, Tibetan monasteries with a great statue of Padmasambhava and a gurdwara stand around one lake.", "hi": "एक ही झील के चारों ओर हिंदू मंदिर, पद्मसंभव की विशाल प्रतिमा वाले बौद्ध मठ और गुरुद्वारा हैं।", "hl": "Ek hi jheel ke chaaron taraf Hindu mandir, Padmasambhava ki badi murti wale Bauddh math aur gurdwara hain." } }
+      ],
+      "practice": [
+        { "en": "Walk clockwise around the lake.", "hi": "झील की दक्षिणावर्त परिक्रमा करें।", "hl": "Jheel ki clockwise parikrama karein." },
+        { "en": "Visit all three kinds of shrine with equal respect.", "hi": "तीनों परंपराओं के स्थलों पर समान आदर से जाएँ।", "hl": "Teeno paramparaon ke sthalon par barabar aadar se jaayein." }
+      ],
+      "etiquette": [
+        { "en": "Don't throw junk food to the fish.", "hi": "मछलियों को तली-भुनी चीज़ें न डालें।", "hl": "Machhliyon ko junk food na daalein." }
+      ],
+      "season": { "en": "All year.", "hi": "वर्षभर।", "hl": "Saal bhar." },
+      "calendar": { "en": "Buddhists gather for Tsechu in the Tibetan first month; a Baisakhi bathing fair draws many.", "hi": "तिब्बती पहले महीने में बौद्ध त्सेचू मनाते हैं; बैसाखी पर स्नान-मेला लगता है।", "hl": "Tibetan pehle mahine mein Bauddh Tsechu manate hain; Baisakhi par snaan mela lagta hai." },
+      "traditions": [
+        { "who": { "en": "Hindu", "hi": "हिंदू", "hl": "Hindu" }, "belief": { "en": "Lomas rishi's tapas; temples to Shiva, Krishna and the sage.", "hi": "लोमश ऋषि की तपस्थली; शिव, कृष्ण और ऋषि के मंदिर।", "hl": "Lomash rishi ki tapasthali; Shiv, Krishna aur rishi ke mandir." } },
+        { "who": { "en": "Buddhist", "hi": "बौद्ध", "hl": "Bauddh" }, "belief": { "en": "Tso Pema, the Lotus Lake, of Guru Padmasambhava and Mandarava.", "hi": "त्सो पेमा, 'पद्म सरोवर', गुरु पद्मसंभव और मंदारवा से जुड़ा।", "hl": "Tso Pema, 'lotus lake', Guru Padmasambhava aur Mandarava se juda." } },
+        { "who": { "en": "Sikh", "hi": "सिख", "hl": "Sikh" }, "belief": { "en": "Guru Gobind Singh stayed here for a month; a gurdwara remembers him.", "hi": "गुरु गोबिंद सिंह यहाँ एक माह रहे; गुरुद्वारा उनकी स्मृति है।", "hl": "Guru Gobind Singh yahan ek mahina rahe; gurdwara unki yaad hai." } }
+      ],
+      "links": [
+        { "label": "Wikipedia: Rewalsar Lake", "url": "https://en.wikipedia.org/wiki/Rewalsar_Lake" }
+      ]
+    },
+    {
+      "id": "manimahesh",
+      "name": { "en": "Manimahesh", "hi": "मणिमहेश" },
+      "region": { "en": "Bharmour, Chamba", "hi": "भरमौर, चंबा", "hl": "Bharmour, Chamba" },
+      "lat": 32.3950,
+      "lon": 76.6372,
+      "alt": 4190,
+      "altNote": { "en": "4,080 m is also widely quoted.", "hi": "4,080 मीटर भी प्रायः लिखा जाता है।", "hl": "4,080 m bhi aksar likha jaata hai." },
+      "kind": "lake",
+      "tagline": { "en": "The lake of the jewel below Shiva's peak", "hi": "शिव के शिखर तले मणि का सरोवर", "hl": "Shiv ke shikhar ke neeche mani ka sarovar" },
+      "story": [
+        { "tag": "lok", "text": { "en": "Gaddi shepherds hold that Shiva lives on the peak above, Manimahesh (Chamba) Kailash, which remains unclimbed.", "hi": "गद्दी चरवाहों की मान्यता है कि ऊपर के मणिमहेश (चंबा) कैलाश पर शिव विराजते हैं; यह शिखर अब तक अविजित माना जाता है।", "hl": "Gaddi charwahon ki maanyata hai ki upar Manimahesh (Chamba) Kailash par Shiv rehte hain; yeh shikhar ab tak unclimbed maana jaata hai." } },
+        { "tag": "lok", "text": { "en": "On a rare clear full-moon night a jewel is said to gleam from the summit: the mani.", "hi": "कहते हैं किसी दुर्लभ निर्मल पूर्णिमा की रात शिखर पर मणि चमकती दिखती है।", "hl": "Kehte hain kisi durlabh saaf Purnima ki raat shikhar par mani chamakti dikhti hai." } },
+        { "tag": "itihas", "text": { "en": "The yatra is led by the sacred chhari, carried from Chamba with sadhus walking alongside.", "hi": "चंबा से उठने वाली पवित्र छड़ी, साधुओं के साथ, इस यात्रा की अगुवाई करती है।", "hl": "Chamba se uthne wali pavitra chhadi, sadhuon ke saath, yatra ki agwai karti hai." } }
+      ],
+      "practice": [
+        { "en": "Walk the 14 km from Hadsar; many go barefoot.", "hi": "हड़सर से लगभग 14 किमी पैदल चलें; बहुत-से नंगे पाँव जाते हैं।", "hl": "Hadsar se lagbhag 14 km paidal chalein; kai log nange paon jaate hain." },
+        { "en": "Take the cold dip and walk around the lake.", "hi": "शीतल जल में डुबकी लें और सरोवर की परिक्रमा करें।", "hl": "Thande paani mein dubki lagayein aur jheel ki parikrama karein." }
+      ],
+      "etiquette": [
+        { "en": "Honour Gaddi custom and the summit's sanctity; carry out all litter.", "hi": "गद्दी रीति और शिखर की पवित्रता का मान रखें; कचरा साथ लाएँ।", "hl": "Gaddi reet aur shikhar ki pavitrata ka maan rakhein; kachra saath le jaayein." }
+      ],
+      "season": { "en": "August–September, around Janmashtami to Radha Ashtami.", "hi": "अगस्त–सितंबर, जन्माष्टमी से राधाष्टमी के आसपास।", "hl": "August–September, Janmashtami se Radha Ashtami ke aas-paas." },
+      "calendar": { "en": "The holy dips run from Janmashtami (small bath) to Radha Ashtami (great bath), fifteen days later.", "hi": "जन्माष्टमी के छोटे न्हौण से पंद्रह दिन बाद राधाष्टमी के बड़े न्हौण तक स्नान होता है।", "hl": "Janmashtami ke chhote snaan se 15 din baad Radha Ashtami ke bade snaan tak." },
+      "links": [
+        { "label": "Wikipedia: Manimahesh Lake", "url": "https://en.wikipedia.org/wiki/Manimahesh_Lake" },
+        { "label": "Chamba district", "url": "https://hpchamba.nic.in/" }
+      ]
+    },
+    {
+      "id": "sarahan-bhimakali",
+      "name": { "en": "Sarahan (Bhimakali)", "hi": "सराहन (भीमाकाली)" },
+      "region": { "en": "Rampur Bushahr, Shimla", "hi": "रामपुर बुशहर, शिमला", "hl": "Rampur Bushahr, Shimla" },
+      "lat": 31.5104,
+      "lon": 77.7955,
+      "alt": 2165,
+      "kind": "temple",
+      "tagline": { "en": "Twin wooden towers of the Bushahr goddess", "hi": "बुशहर की कुलदेवी के काष्ठ शिखर", "hl": "Bushahr ki kuldevi ke lakdi ke shikhar" },
+      "story": [
+        { "tag": "lok", "text": { "en": "Bhimakali is the family goddess of the Bushahr house and guardian of the valley.", "hi": "भीमाकाली बुशहर राजवंश की कुलदेवी और घाटी की रक्षिका हैं।", "hl": "Bhimakali Bushahr rajvansh ki kuldevi aur ghaati ki rakshika hain." } },
+        { "tag": "katha", "text": { "en": "Old Sarahan is identified with Shonitpur, city of Banasura, whose daughter Usha loved Aniruddha.", "hi": "सराहन को बाणासुर की नगरी शोणितपुर माना जाता है, जिसकी पुत्री उषा अनिरुद्ध से प्रेम करती थी।", "hl": "Sarahan ko Banasur ki nagri Shonitpur maana jaata hai, jiski beti Usha Aniruddh se prem karti thi." } },
+        { "tag": "itihas", "text": { "en": "Its towers are built kath-kuni style, timber and stone layered to ride out earthquakes.", "hi": "इसके शिखर काष्ठकुणी शैली में, लकड़ी-पत्थर की परतों से बने हैं जो भूकंप सह लेती हैं।", "hl": "Iske shikhar kath-kuni style mein hain: lakdi aur pathar ki paratein jo bhookamp jhel leti hain." } }
+      ],
+      "practice": [
+        { "en": "Climb to the upper shrine and bow to the Devi.", "hi": "ऊपरी मंज़िल पर देवी के दर्शन करें।", "hl": "Upar ki manzil par Devi ke darshan karein." },
+        { "en": "Look across to Shrikhand's snows in the evening.", "hi": "साँझ को श्रीखंड के हिमशिखरों को निहारें।", "hl": "Shaam ko Shrikhand ke barfeele shikharon ko niharein." }
+      ],
+      "etiquette": [
+        { "en": "Follow temple rules on head covering, cameras and leather.", "hi": "सिर ढकने, कैमरे और चमड़े से जुड़े मंदिर-नियम मानें।", "hl": "Sar dhakne, camera aur chamde se jude mandir ke niyam maanein." }
+      ],
+      "season": { "en": "April–June and September–November.", "hi": "अप्रैल–जून और सितंबर–नवंबर।", "hl": "April–June aur September–November." },
+      "links": [
+        { "label": "Wikipedia: Bhimakali Temple", "url": "https://en.wikipedia.org/wiki/Bhimakali_Temple" }
+      ]
+    },
+    {
+      "id": "kalpa",
+      "name": { "en": "Kalpa", "hi": "कल्पा" },
+      "region": { "en": "Kinnaur, Himachal Pradesh", "hi": "किन्नौर, हिमाचल प्रदेश", "hl": "Kinnaur, Himachal Pradesh" },
+      "lat": 31.5370,
+      "lon": 78.2560,
+      "alt": 2960,
+      "kind": "village",
+      "tagline": { "en": "A village facing the Kinnaur Kailash", "hi": "किन्नर कैलाश के सम्मुख बसा गाँव", "hl": "Kinnaur Kailash ke saamne basa gaon" },
+      "story": [
+        { "tag": "lok", "text": { "en": "Kinnauris honour the snow range across the Sutlej as the dwelling of Shiva.", "hi": "किन्नौरवासी सतलुज पार की हिम-शृंखला को शिव का धाम मानते हैं।", "hl": "Kinnauri log Sutlej paar ki barfeeli range ko Shiv ka dhaam maante hain." } },
+        { "tag": "katha", "text": { "en": "Old Sanskrit lore speaks of kinnaras, celestial singers of the Himalaya, whose name the land carries.", "hi": "संस्कृत कथाओं के हिमालयी किन्नर, दिव्य गायक, इस भूमि के नाम से जुड़े हैं।", "hl": "Sanskrit kathaon ke Himalayi kinnar, divya gayak, is zameen ke naam se jude hain." } },
+        { "tag": "itihas", "text": { "en": "Temples and Buddhist gompas stand side by side here, as in much of Kinnaur.", "hi": "किन्नौर के बड़े भाग की तरह यहाँ मंदिर और बौद्ध गोम्पा साथ-साथ हैं।", "hl": "Kinnaur ke kaafi hisson ki tarah yahan mandir aur Bauddh gompa saath-saath hain." } }
+      ],
+      "practice": [
+        { "en": "Watch the first light climb the Kinnaur Kailash range.", "hi": "भोर की पहली किरण को किन्नर कैलाश की शृंखला पर चढ़ते देखें।", "hl": "Subah ki pehli kiran ko Kinnaur Kailash par chadhte dekhein." },
+        { "en": "Visit the Narayan-Nagini temple.", "hi": "नारायण-नागिनी मंदिर के दर्शन करें।", "hl": "Narayan-Nagini mandir ke darshan karein." }
+      ],
+      "etiquette": [
+        { "en": "Honour both temple and gompa; keep mani walls on your right as you pass.", "hi": "मंदिर और गोम्पा दोनों का सम्मान करें; मणि-दीवारों को दाईं ओर रखते हुए चलें।", "hl": "Mandir aur gompa dono ka samman karein; mani walls ko apne daayin taraf rakhkar chalein." }
+      ],
+      "season": { "en": "April to October.", "hi": "अप्रैल से अक्टूबर।", "hl": "April se October." },
+      "links": [
+        { "label": "Wikipedia: Kalpa", "url": "https://en.wikipedia.org/wiki/Kalpa,_Himachal_Pradesh" },
+        { "label": "Kinnaur district", "url": "https://hpkinnaur.nic.in/" }
+      ]
+    },
+    {
+      "id": "kamru",
+      "name": { "en": "Kamru", "hi": "कामरू" },
+      "region": { "en": "Sangla valley, Kinnaur", "hi": "साँगला घाटी, किन्नौर", "hl": "Sangla valley, Kinnaur" },
+      "lat": 31.4366,
+      "lon": 78.2580,
+      "alt": 2600,
+      "kind": "temple",
+      "tagline": { "en": "An old Bushahr seat above the Baspa", "hi": "बास्पा के ऊपर बुशहर की पुरानी गद्दी", "hl": "Baspa ke upar Bushahr ki purani gaddi" },
+      "story": [
+        { "tag": "itihas", "text": { "en": "Kamru was an early seat of the Bushahr kingdom; its tall timber tower still watches the valley.", "hi": "कामरू बुशहर राज्य की आरंभिक राजधानी रहा; उसका ऊँचा काष्ठ-गढ़ आज भी घाटी पर पहरा देता है।", "hl": "Kamru Bushahr raaj ki shuruati rajdhani tha; uska ooncha lakdi ka tower aaj bhi ghaati par nazar rakhta hai." } },
+        { "tag": "lok", "text": { "en": "The goddess Kamakhya is enshrined in the tower; her image is said to have come from Assam.", "hi": "गढ़ में कामाख्या देवी विराजती हैं; कहते हैं उनकी प्रतिमा असम से लाई गई।", "hl": "Tower mein Kamakhya Devi virajti hain; kehte hain unki murti Assam se laayi gayi thi." } },
+        { "tag": "lok", "text": { "en": "Bushahr rulers received their consecration at the Badrinath temple here.", "hi": "मान्यता है कि बुशहर के राजाओं का राजतिलक यहाँ के बदरीनाथ मंदिर में होता था।", "hl": "Maanyata hai ki Bushahr ke rajaon ka rajtilak yahan ke Badrinath mandir mein hota tha." } }
+      ],
+      "practice": [
+        { "en": "Walk up through the village from Sangla for darshan.", "hi": "साँगला से गाँव के बीच पैदल चढ़कर दर्शन करें।", "hl": "Sangla se gaon ke beech se paidal chadhkar darshan karein." },
+        { "en": "Sit in the courtyard and look down the Baspa.", "hi": "प्रांगण में बैठकर बास्पा घाटी निहारें।", "hl": "Aangan mein baithkar Baspa ghaati ko dekhein." }
+      ],
+      "etiquette": [
+        { "en": "Wear the Kinnauri cap and waist sash offered at the gate, and leave leather outside.", "hi": "द्वार पर मिलने वाली किन्नौरी टोपी और कमर-पट्टा पहनें; चमड़े की वस्तुएँ बाहर रखें।", "hl": "Gate par milne wali Kinnauri topi aur kamar-patti pehnein; chamde ki cheezein bahar rakhein." }
+      ],
+      "season": { "en": "April–June and September–October.", "hi": "अप्रैल–जून और सितंबर–अक्टूबर।", "hl": "April–June aur September–October." },
+      "links": [
+        { "label": "Kinnaur district", "url": "https://hpkinnaur.nic.in/" },
+        { "label": "Wikipedia: Sangla", "url": "https://en.wikipedia.org/wiki/Sangla,_India" }
+      ]
+    },
+    {
+      "id": "kinnaur-kailash",
+      "name": { "en": "Kinnaur Kailash", "hi": "किन्नर कैलाश" },
+      "region": { "en": "Kinnaur, Himachal Pradesh", "hi": "किन्नौर, हिमाचल प्रदेश", "hl": "Kinnaur, Himachal Pradesh" },
+      "lat": 31.5206,
+      "lon": 78.3636,
+      "alt": 6050,
+      "altNote": { "en": "Pilgrims walk to a rock Shivling lower down, at about 4,800 m.", "hi": "यात्री नीचे लगभग 4,800 मीटर पर स्थित शिला-शिवलिंग तक जाते हैं।", "hl": "Yatri neeche lagbhag 4,800 m par shila Shivling tak jaate hain." },
+      "kind": "peak",
+      "tagline": { "en": "A stone pillar on Kinnaur's skyline", "hi": "किन्नौर के आकाश में खड़ा शिला-स्तंभ", "hl": "Kinnaur ke aasmaan mein khada pathar ka stambh" },
+      "story": [
+        { "tag": "lok", "text": { "en": "One of the Panch Kailash, it is held to be a winter dwelling of Shiva.", "hi": "पंच कैलाश में गिना जाने वाला यह शिखर शिव का शीत-निवास माना जाता है।", "hl": "Panch Kailash mein gina jaane wala yeh shikhar Shiv ka sardiyon ka ghar maana jaata hai." } },
+        { "tag": "lok", "text": { "en": "The tall rock Shivling is said to change colour with the hours of the day.", "hi": "कहते हैं ऊँचा शिला-शिवलिंग दिन के पहरों के साथ रंग बदलता है।", "hl": "Kehte hain ooncha shila Shivling din ke pehron ke saath rang badalta hai." } }
+      ],
+      "practice": [
+        { "en": "The yatra climbs from Tangling village, with the district's permission.", "hi": "ज़िला प्रशासन की अनुमति से यात्रा तांगलिंग गाँव से चढ़ती है।", "hl": "District ki permission se yatra Tangling gaon se chadhti hai." },
+        { "en": "If you do not climb, bow to it from Kalpa at dawn.", "hi": "चढ़ न पाएँ तो भोर में कल्पा से ही प्रणाम करें।", "hl": "Chadh na paayein to subah Kalpa se hi pranam karein." }
+      ],
+      "etiquette": [
+        { "en": "Go only when the yatra is open; weather turns fast and the path is steep.", "hi": "केवल यात्रा खुली होने पर जाएँ; मौसम तेज़ी से बदलता है और चढ़ाई कठिन है।", "hl": "Sirf yatra khuli ho tab jaayein; mausam jaldi badalta hai aur chadhai mushkil hai." }
+      ],
+      "season": { "en": "A short window in July–August.", "hi": "जुलाई–अगस्त में थोड़े दिन।", "hl": "July–August mein thode din." },
+      "traditions": [
+        { "who": { "en": "Hindu", "hi": "हिंदू", "hl": "Hindu" }, "belief": { "en": "A Kailash of Shiva and Parvati, counted among the Panch Kailash.", "hi": "शिव-पार्वती का कैलाश, पंच कैलाश में एक।", "hl": "Shiv-Parvati ka Kailash, Panch Kailash mein se ek." } },
+        { "who": { "en": "Buddhist (Kinnauri)", "hi": "बौद्ध (किन्नौरी)", "hl": "Bauddh (Kinnauri)" }, "belief": { "en": "A sacred mountain revered alongside Hindu neighbours, circled on parikrama.", "hi": "हिंदू पड़ोसियों के साथ पूज्य पवित्र पर्वत, जिसकी परिक्रमा की जाती है।", "hl": "Hindu padosiyon ke saath poojya pavitra parvat, jiski parikrama ki jaati hai." } }
+      ],
+      "links": [
+        { "label": "Wikipedia: Kinnaur Kailash", "url": "https://en.wikipedia.org/wiki/Kinnaur_Kailash" },
+        { "label": "Kinnaur district", "url": "https://hpkinnaur.nic.in/" }
+      ]
+    },
+    {
+      "id": "triloknath",
+      "name": { "en": "Triloknath", "hi": "त्रिलोकनाथ" },
+      "region": { "en": "Pattan valley, Lahaul", "hi": "पट्टन घाटी, लाहौल", "hl": "Pattan valley, Lahaul" },
+      "lat": 32.6845,
+      "lon": 76.6956,
+      "alt": 2760,
+      "kind": "shared",
+      "tagline": { "en": "One white image, two names for compassion", "hi": "एक श्वेत प्रतिमा, करुणा के दो नाम", "hl": "Ek safed pratima, karuna ke do naam" },
+      "story": [
+        { "tag": "lok", "text": { "en": "Hindus worship the six-armed white marble image as Shiva, Trilokinath, lord of the three worlds.", "hi": "हिंदू इस छह भुजाओं वाली श्वेत संगमरमर प्रतिमा को तीनों लोकों के स्वामी त्रिलोकीनाथ शिव मानते हैं।", "hl": "Hindu is chhe baazuon wali safed marble murti ko teeno lokon ke swami Trilokinath Shiv maante hain." } },
+        { "tag": "lok", "text": { "en": "Buddhists revere the very same image as Arya Avalokiteshvara, bodhisattva of compassion.", "hi": "बौद्ध इसी प्रतिमा को करुणा के बोधिसत्व आर्य अवलोकितेश्वर के रूप में पूजते हैं।", "hl": "Bauddh isi murti ko karuna ke bodhisattva Arya Avalokiteshvara maante hain." } },
+        { "tag": "itihas", "text": { "en": "The stone temple in the Chandrabhaga valley keeps a shikhara and a wooden hall hung with prayer flags.", "hi": "चंद्रभागा घाटी के इस पाषाण मंदिर में शिखर है और प्रार्थना-ध्वजों से सजा काष्ठ मंडप।", "hl": "Chandrabhaga ghaati ke is pathar ke mandir mein shikhar hai aur prayer flags se saja lakdi ka mandap." } }
+      ],
+      "practice": [
+        { "en": "Light a butter lamp and walk the circumambulation.", "hi": "घी-मक्खन का दीप जलाकर परिक्रमा करें।", "hl": "Makkhan ka diya jalakar parikrama karein." },
+        { "en": "In August, join the Pori (Pauri) festival both communities share.", "hi": "अगस्त में दोनों समुदायों के साझे पोरी उत्सव में शामिल हों।", "hl": "August mein dono samudayon ke saajhe Pori utsav mein shaamil hon." }
+      ],
+      "etiquette": [
+        { "en": "It is a shared shrine; honour both ways of worship.", "hi": "यह साझा तीर्थ है; दोनों पूजा-पद्धतियों का आदर करें।", "hl": "Yeh saajha teerth hai; dono puja-paddhatiyon ka aadar karein." }
+      ],
+      "season": { "en": "May to October; the Atal Tunnel has made Lahaul far easier to reach.", "hi": "मई से अक्टूबर; अटल टनल से लाहौल पहुँचना आसान हुआ है।", "hl": "May se October; Atal Tunnel se Lahaul pahunchna aasaan ho gaya hai." },
+      "traditions": [
+        { "who": { "en": "Hindu", "hi": "हिंदू", "hl": "Hindu" }, "belief": { "en": "Shiva as Trilokinath, lord of the three worlds.", "hi": "तीनों लोकों के नाथ, त्रिलोकीनाथ शिव।", "hl": "Teeno lokon ke nath, Trilokinath Shiv." } },
+        { "who": { "en": "Buddhist", "hi": "बौद्ध", "hl": "Bauddh" }, "belief": { "en": "Arya Avalokiteshvara, the compassionate bodhisattva.", "hi": "करुणामय आर्य अवलोकितेश्वर।", "hl": "Karunamay Arya Avalokiteshvara." } }
+      ],
+      "links": [
+        { "label": "Lahaul-Spiti district", "url": "https://hplahaulspiti.nic.in/" }
+      ]
+    },
+    {
+      "id": "chandratal",
+      "name": { "en": "Chandratal", "hi": "चंद्रताल" },
+      "region": { "en": "Lahaul-Spiti", "hi": "लाहौल-स्पीति", "hl": "Lahaul-Spiti" },
+      "lat": 32.4752,
+      "lon": 77.6171,
+      "alt": 4250,
+      "altNote": { "en": "About 4,250–4,300 m.", "hi": "लगभग 4,250–4,300 मीटर।", "hl": "Lagbhag 4,250–4,300 m." },
+      "kind": "lake",
+      "tagline": { "en": "The moon lake of Lahaul", "hi": "लाहौल की चाँद-झील", "hl": "Lahaul ki chaand wali jheel" },
+      "story": [
+        { "tag": "lok", "text": { "en": "Its crescent shape gives it the name Chandratal, the Moon Lake.", "hi": "अर्धचंद्र जैसे आकार के कारण इसका नाम चंद्रताल पड़ा।", "hl": "Aadhe chaand jaisi shakal ki wajah se naam Chandratal pada." } },
+        { "tag": "lok", "text": { "en": "Local belief holds that Indra's chariot came here to carry Yudhishthira to heaven.", "hi": "लोक-मान्यता है कि युधिष्ठिर को स्वर्ग ले जाने इंद्र का रथ यहीं उतरा।", "hl": "Lok-maanyata hai ki Yudhishthir ko swarg le jaane Indra ka rath yahin utra tha." } },
+        { "tag": "itihas", "text": { "en": "It is listed as a Ramsar wetland of international importance.", "hi": "इसे अंतरराष्ट्रीय महत्व की रामसर आर्द्रभूमि घोषित किया गया है।", "hl": "Ise international importance wali Ramsar wetland ghoshit kiya gaya hai." } }
+      ],
+      "practice": [
+        { "en": "Walk the shore at dawn and watch the peaks settle into the water.", "hi": "भोर में तट पर चलें और जल में उतरते शिखरों को देखें।", "hl": "Subah kinare tahlein aur paani mein utarte shikharon ko dekhein." },
+        { "en": "Keep a long silence; the lake answers it.", "hi": "देर तक मौन रहें; झील उसी भाषा में उत्तर देती है।", "hl": "Der tak maun rahein; jheel usi bhasha mein jawab deti hai." }
+      ],
+      "etiquette": [
+        { "en": "No camping or washing at the water's edge; carry all waste out.", "hi": "जल-तट पर न डेरा डालें, न धोएँ; सारा कचरा साथ ले जाएँ।", "hl": "Kinare par na camp karein, na kuch dhoyein; saara kachra saath le jaayein." }
+      ],
+      "season": { "en": "June to September, while the high road is open.", "hi": "जून से सितंबर, जब ऊँचा रास्ता खुला रहता है।", "hl": "June se September, jab upar ka raasta khula ho." },
+      "links": [
+        { "label": "Wikipedia: Chandra Taal", "url": "https://en.wikipedia.org/wiki/Chandra_Taal" },
+        { "label": "Lahaul-Spiti district", "url": "https://hplahaulspiti.nic.in/" }
+      ]
+    },
+    {
+      "id": "baijnath",
+      "name": { "en": "Baijnath", "hi": "बैजनाथ" },
+      "region": { "en": "Kangra, Himachal Pradesh", "hi": "काँगड़ा, हिमाचल प्रदेश", "hl": "Kangra, Himachal Pradesh" },
+      "lat": 32.0508,
+      "lon": 76.6457,
+      "alt": 1000,
+      "kind": "temple",
+      "tagline": { "en": "Shiva as lord of healers, under the Dhauladhar", "hi": "धौलाधार की छाया में वैद्यनाथ शिव", "hl": "Dhauladhar ki chhaaon mein Vaidyanath Shiv" },
+      "story": [
+        { "tag": "itihas", "text": { "en": "Inscriptions date the present Nagara temple to 1204 CE and two merchant brothers, Ahuka and Manyuka.", "hi": "शिलालेख वर्तमान नागर शैली के मंदिर को 1204 ईस्वी और आहुक-मन्युक नामक दो वणिक भाइयों से जोड़ते हैं।", "hl": "Shilalekh is Nagar style mandir ko 1204 CE aur Ahuk-Manyuk naam ke do vyapari bhaiyon se jodte hain." } },
+        { "tag": "katha", "text": { "en": "Ravana is said to have offered his heads to Shiva here and been healed: hence Vaidyanath.", "hi": "कथा है कि रावण ने यहाँ शिव को अपने शीश अर्पित किए और शिव ने उसे स्वस्थ किया: इसी से वैद्यनाथ।", "hl": "Katha hai ki Ravan ne yahan Shiv ko apne sheesh chadhaye aur Shiv ne use theek kiya: isiliye Vaidyanath." } },
+        { "tag": "lok", "text": { "en": "In honour of Ravana's devotion, Dussehra is not celebrated in Baijnath.", "hi": "रावण की भक्ति के सम्मान में बैजनाथ में दशहरा नहीं मनाया जाता।", "hl": "Ravan ki bhakti ke samman mein Baijnath mein Dussehra nahin manaya jaata." } }
+      ],
+      "practice": [
+        { "en": "Offer water and bilva leaves at the linga.", "hi": "शिवलिंग पर जल और बिल्वपत्र अर्पित करें।", "hl": "Shivling par jal aur belpatra chadhayein." },
+        { "en": "Circle the temple and read its carvings slowly.", "hi": "मंदिर की परिक्रमा करते हुए नक्काशी को धीरे-धीरे निहारें।", "hl": "Parikrama karte hue nakkashi ko aaram se dekhein." }
+      ],
+      "etiquette": [
+        { "en": "A protected monument: do not touch the carvings.", "hi": "यह संरक्षित स्मारक है: शिल्प को न छुएँ।", "hl": "Yeh protected monument hai: nakkashi ko na chhuyein." }
+      ],
+      "season": { "en": "All year; busy on Shivratri and in Shravan.", "hi": "वर्षभर; शिवरात्रि और श्रावण में भीड़।", "hl": "Saal bhar; Shivratri aur Sawan mein bheed." },
+      "links": [
+        { "label": "Wikipedia: Baijnath Temple", "url": "https://en.wikipedia.org/wiki/Baijnath_Temple" }
+      ]
+    },
+    {
+      "id": "shrikhand-mahadev",
+      "name": { "en": "Shrikhand Mahadev", "hi": "श्रीखंड महादेव" },
+      "region": { "en": "Nirmand, Kullu", "hi": "निरमंड, कुल्लू", "hl": "Nirmand, Kullu" },
+      "lat": 31.6589,
+      "lon": 77.6466,
+      "alt": 5227,
+      "altNote": { "en": "Figures up to about 5,660 m are also quoted.", "hi": "कुछ स्रोत लगभग 5,660 मीटर तक बताते हैं।", "hl": "Kuch sources lagbhag 5,660 m tak batate hain." },
+      "kind": "peak",
+      "tagline": { "en": "A rock Shivling at the end of a hard road", "hi": "कठिन पथ के अंत में शिला-शिवलिंग", "hl": "Mushkil raaste ke aakhir mein shila Shivling" },
+      "story": [
+        { "tag": "katha", "text": { "en": "Shiva is said to have sheltered in these heights from Bhasmasura, whose touch turned all to ash.", "hi": "कथा है कि स्पर्श से भस्म करने वाले भस्मासुर से बचने शिव इन ऊँचाइयों में छिपे।", "hl": "Katha hai ki chhoo kar bhasm karne wale Bhasmasur se bachne Shiv in oonchaiyon mein chhupe." } },
+        { "tag": "lok", "text": { "en": "A great rock pillar on the crest is worshipped as Shiva; it is counted among the Panch Kailash.", "hi": "शिखर की विशाल शिला को शिवरूप पूजा जाता है; यह पंच कैलाश में गिना जाता है।", "hl": "Choti ki badi chattaan ko Shiv roop pooja jaata hai; yeh Panch Kailash mein gina jaata hai." } }
+      ],
+      "practice": [
+        { "en": "Go only in the short July yatra, registered and medically fit.", "hi": "केवल जुलाई की छोटी यात्रा में, पंजीकरण और स्वास्थ्य-जाँच के साथ जाएँ।", "hl": "Sirf July ki chhoti yatra mein, registration aur medical check ke saath jaayein." },
+        { "en": "Walk from Jaon and share the langar at Singhad.", "hi": "जाँव से पैदल चलें और सिंहगाड़ के लंगर में प्रसाद पाएँ।", "hl": "Jaon se paidal chalein aur Singhad ke langar mein prasad lein." }
+      ],
+      "etiquette": [
+        { "en": "Among the hardest pilgrimages; turn back if weather or your body says so.", "hi": "यह सबसे कठिन यात्राओं में है; मौसम या शरीर कहे तो लौट आएँ।", "hl": "Yeh sabse mushkil yatraon mein hai; mausam ya sharir bole to laut aayein." }
+      ],
+      "season": { "en": "July.", "hi": "जुलाई।", "hl": "July." },
+      "links": [
+        { "label": "Wikipedia: Shrikhand Mahadev", "url": "https://en.wikipedia.org/wiki/Shrikhand_Mahadev" }
+      ]
+    },
+    {
+      "id": "vaishno-devi",
+      "name": { "en": "Vaishno Devi", "hi": "वैष्णो देवी" },
+      "region": { "en": "Trikuta hills, Jammu", "hi": "त्रिकूट पर्वत, जम्मू", "hl": "Trikuta pahadiyan, Jammu" },
+      "lat": 33.0299,
+      "lon": 74.9482,
+      "alt": 1585,
+      "kind": "temple",
+      "tagline": { "en": "The Mother calls, and the pilgrim climbs", "hi": "माँ बुलाती है, यात्री चढ़ चलता है", "hl": "Maa bulati hai, yatri chadh padta hai" },
+      "story": [
+        { "tag": "lok", "text": { "en": "In the cave the Mother is worshipped as three natural rock forms, the pindis of Maha Kali, Maha Lakshmi and Maha Saraswati.", "hi": "गुफ़ा में माँ तीन प्राकृतिक पिंडियों, महाकाली, महालक्ष्मी और महासरस्वती, के रूप में पूजी जाती हैं।", "hl": "Gufa mein Maa teen qudrati pindiyon ke roop mein pooji jaati hain: Maha Kali, Maha Lakshmi aur Maha Saraswati." } },
+        { "tag": "katha", "text": { "en": "Vaishnavi did tapas in these hills; pursued by Bhairon Nath, she sheltered at Ardhkuwari and at last beheaded him, then forgave him.", "hi": "कथा है कि वैष्णवी ने यहाँ तप किया; भैरवनाथ के पीछा करने पर अर्धकुँवारी में रहीं, अंत में उसका शीश काटा और फिर क्षमा दी।", "hl": "Katha hai ki Vaishnavi ne yahan tap kiya; Bhairon Nath peeche pada to Ardhkuwari mein rahin, aakhir mein uska sheesh kaata aur phir maaf kiya." } },
+        { "tag": "itihas", "text": { "en": "The Shri Mata Vaishno Devi Shrine Board has managed the yatra since 1986.", "hi": "1986 से श्री माता वैष्णो देवी श्राइन बोर्ड यात्रा का प्रबंधन करता है।", "hl": "1986 se Shri Mata Vaishno Devi Shrine Board yatra sambhalta hai." } }
+      ],
+      "practice": [
+        { "en": "Climb from Katra, stopping at Banganga, Charan Paduka and Ardhkuwari.", "hi": "कटरा से बाणगंगा, चरण पादुका और अर्धकुँवारी होते हुए चढ़ें।", "hl": "Katra se Banganga, Charan Paduka aur Ardhkuwari hote hue chadhein." },
+        { "en": "After the pindis, climb on to Bhairon's shrine.", "hi": "पिंडी दर्शन के बाद भैरव मंदिर भी जाएँ।", "hl": "Pindi darshan ke baad Bhairon mandir bhi jaayein." }
+      ],
+      "etiquette": [
+        { "en": "Carry the yatra registration card; phones and leather stay outside the cave.", "hi": "यात्रा पंजीकरण कार्ड साथ रखें; गुफ़ा में फ़ोन और चमड़ा न ले जाएँ।", "hl": "Yatra registration card saath rakhein; gufa mein phone aur chamda nahin le jaate." }
+      ],
+      "season": { "en": "All year; Navratri is crowded, winters are cold.", "hi": "वर्षभर; नवरात्र में भीड़, सर्दियाँ ठंडी।", "hl": "Saal bhar; Navratri mein bheed, sardiyan thandi." },
+      "links": [
+        { "label": "Shri Mata Vaishno Devi Shrine Board", "url": "https://www.maavaishnodevi.org/" },
+        { "label": "Wikipedia: Vaishno Devi Temple", "url": "https://en.wikipedia.org/wiki/Vaishno_Devi_Temple" }
+      ]
+    },
+    {
+      "id": "kheer-bhawani",
+      "name": { "en": "Kheer Bhawani", "hi": "खीर भवानी" },
+      "region": { "en": "Tulmulla, Ganderbal, Kashmir", "hi": "तुलमुल, गांदरबल, कश्मीर", "hl": "Tulmulla, Ganderbal, Kashmir" },
+      "lat": 34.2211,
+      "lon": 74.7300,
+      "alt": 1590,
+      "kind": "temple",
+      "tagline": { "en": "A goddess in a spring that changes colour", "hi": "रंग बदलते जलकुंड में विराजी माँ", "hl": "Rang badalte kund mein viraaji Maa" },
+      "story": [
+        { "tag": "lok", "text": { "en": "Ragnya Devi, beloved of Kashmiri Pandits, is worshipped at a seven-sided spring around her small shrine.", "hi": "कश्मीरी पंडितों की प्रिय राज्ञा देवी सात कोनों वाले जलकुंड के बीच पूजी जाती हैं।", "hl": "Kashmiri Panditon ki pyari Ragnya Devi saat kono wale kund ke beech pooji jaati hain." } },
+        { "tag": "lok", "text": { "en": "The colour of the water is read as a sign; black is taken as a warning.", "hi": "कुंड के जल का रंग संकेत माना जाता है; काला रंग अशुभ चेतावनी।", "hl": "Kund ke paani ka rang sanket maana jaata hai; kaala rang ashubh." } },
+        { "tag": "itihas", "text": { "en": "Swami Vivekananda worshipped here in 1898.", "hi": "1898 में स्वामी विवेकानंद ने यहाँ आराधना की।", "hl": "1898 mein Swami Vivekananda ne yahan puja ki." } },
+        { "tag": "lok", "text": { "en": "Muslim neighbours of Tulmulla welcome pilgrims and have long supplied milk and flowers.", "hi": "तुलमुल के मुस्लिम पड़ोसी यात्रियों का स्वागत करते हैं और दूध-फूल पहुँचाते आए हैं।", "hl": "Tulmulla ke Muslim padosi yatriyon ka swagat karte hain aur doodh-phool dete aaye hain." } }
+      ],
+      "practice": [
+        { "en": "Offer milk and kheer at the spring.", "hi": "कुंड पर दूध और खीर अर्पित करें।", "hl": "Kund par doodh aur kheer chadhayein." },
+        { "en": "Light a lamp and sit by the water.", "hi": "दीप जलाकर जल के पास बैठें।", "hl": "Diya jalakar paani ke paas baithein." }
+      ],
+      "etiquette": [
+        { "en": "Keep the spring pure: nothing but clean offerings, no plastic.", "hi": "कुंड को पवित्र रखें: केवल शुद्ध सामग्री, प्लास्टिक नहीं।", "hl": "Kund saaf rakhein: sirf shuddh saamagri, plastic nahin." }
+      ],
+      "season": { "en": "May to October.", "hi": "मई से अक्टूबर।", "hl": "May se October." },
+      "calendar": { "en": "The great mela falls on Jyeshtha Ashtami (May–June).", "hi": "बड़ा मेला ज्येष्ठ अष्टमी (मई–जून) को लगता है।", "hl": "Bada mela Jyeshtha Ashtami (May–June) ko lagta hai." },
+      "links": [
+        { "label": "Wikipedia: Kheer Bhawani Temple", "url": "https://en.wikipedia.org/wiki/Kheer_Bhawani_Temple" }
+      ]
+    },
+    {
+      "id": "amarnath",
+      "name": { "en": "Amarnath", "hi": "अमरनाथ" },
+      "region": { "en": "Lidder valley, Kashmir", "hi": "लिद्दर घाटी, कश्मीर", "hl": "Lidder valley, Kashmir" },
+      "lat": 34.2149,
+      "lon": 75.5008,
+      "alt": 3888,
+      "kind": "cave",
+      "tagline": { "en": "A lingam of ice in a cave of the snows", "hi": "हिम-गुफ़ा में बर्फ़ का शिवलिंग", "hl": "Barfeeli gufa mein barf ka Shivling" },
+      "story": [
+        { "tag": "katha", "text": { "en": "Here Shiva is said to have told Parvati the secret of immortality, the Amar Katha; a pair of pigeons who overheard it are said to live on.", "hi": "कथा है कि यहाँ शिव ने पार्वती को अमर कथा सुनाई; सुन लेने वाला कबूतरों का जोड़ा अमर हो गया माना जाता है।", "hl": "Katha hai ki yahan Shiv ne Parvati ko Amar Katha sunayi; sunne wale kabootaron ka joda amar maana jaata hai." } },
+        { "tag": "itihas", "text": { "en": "The ice lingam is a natural stalagmite of frozen drips that waxes and wanes through the season.", "hi": "हिम-लिंग टपकते जल के जमने से बनता प्राकृतिक स्तंभ है, जो मौसम के साथ घटता-बढ़ता है।", "hl": "Barf ka ling tapakte paani ke jamne se banta hai aur season ke saath ghatta-badhta hai." } },
+        { "tag": "itihas", "text": { "en": "Kalhana's 12th-century Rajatarangini already speaks of Amareshvara.", "hi": "कल्हण की 12वीं सदी की राजतरंगिणी में अमरेश्वर का उल्लेख है।", "hl": "Kalhana ki 12vi sadi ki Rajatarangini mein Amareshwar ka zikr hai." } },
+        { "tag": "lok", "text": { "en": "Kashmiri memory credits a Muslim shepherd, Buta Malik, with finding the cave again; his family long shared in serving the yatra.", "hi": "कश्मीरी स्मृति के अनुसार मुस्लिम गड़रिये बूटा मलिक ने गुफ़ा को फिर खोजा; उनका परिवार लंबे समय तक यात्रा-सेवा से जुड़ा रहा।", "hl": "Kashmiri yaadon ke mutabik Muslim charwahe Buta Malik ne gufa phir khoji; unka parivaar saalon yatra seva se juda raha." } }
+      ],
+      "practice": [
+        { "en": "Walk by Pahalgam, the traditional way past Sheshnag, or by the shorter Baltal path.", "hi": "शेषनाग होकर पारंपरिक पहलगाम मार्ग से, या छोटे बालटाल मार्ग से जाएँ।", "hl": "Sheshnag wale paramparik Pahalgam raaste se, ya chhote Baltal raaste se jaayein." },
+        { "en": "Keep 'Om Namah Shivaya' with your steps.", "hi": "हर क़दम के साथ 'ॐ नमः शिवाय' चलने दें।", "hl": "Har qadam ke saath 'Om Namah Shivaya' chalne dein." }
+      ],
+      "etiquette": [
+        { "en": "Register and carry the health certificate; obey weather and security calls.", "hi": "पंजीकरण और स्वास्थ्य प्रमाणपत्र साथ रखें; मौसम व सुरक्षा निर्देश मानें।", "hl": "Registration aur health certificate saath rakhein; mausam aur security ki baat maanein." },
+        { "en": "Do not touch the ice or leave plastic on the path.", "hi": "हिम-लिंग को न छुएँ, रास्ते में प्लास्टिक न छोड़ें।", "hl": "Barf ko na chhuyein, raaste mein plastic na chhodein." }
+      ],
+      "season": { "en": "Only during the annual yatra, about July–August.", "hi": "केवल वार्षिक यात्रा में, लगभग जुलाई–अगस्त।", "hl": "Sirf saalana yatra mein, lagbhag July–August." },
+      "calendar": { "en": "The Shrine Board announces the yatra dates each year; it closes on Shravan Purnima, when the Chhari Mubarak reaches the cave.", "hi": "यात्रा की तिथियाँ श्राइन बोर्ड हर वर्ष घोषित करता है; श्रावण पूर्णिमा पर छड़ी मुबारक के गुफ़ा पहुँचने के साथ समापन होता है।", "hl": "Yatra ki tareekhein Shrine Board har saal announce karta hai; Shravan Purnima par Chhari Mubarak ke gufa pahunchne ke saath samapan." },
+      "links": [
+        { "label": "Shri Amarnathji Shrine Board", "url": "https://jksasb.nic.in/" },
+        { "label": "Wikipedia: Amarnath Temple", "url": "https://en.wikipedia.org/wiki/Amarnath_Temple" }
+      ]
+    },
+    {
+      "id": "mansarovar",
+      "name": { "en": "Lake Mansarovar", "hi": "मानसरोवर" },
+      "region": { "en": "Ngari, Tibet", "hi": "ङारी, तिब्बत", "hl": "Ngari, Tibet" },
+      "lat": 30.6500,
+      "lon": 81.4500,
+      "alt": 4590,
+      "kind": "lake",
+      "tagline": { "en": "The lake born of the mind", "hi": "मन से उपजा सरोवर", "hl": "Man se upja sarovar" },
+      "story": [
+        { "tag": "shastra", "text": { "en": "In the Valmiki Ramayana, Vishvamitra tells Rama that Brahma shaped this lake on Kailasa from his mind, so it is called Manasa, and the Sarayu flows from it.", "hi": "वाल्मीकि रामायण में विश्वामित्र राम से कहते हैं कि ब्रह्मा ने मन से कैलास पर यह सरोवर रचा, इसलिए मानस कहलाया, और इसी से सरयू निकली।", "hl": "Valmiki Ramayan mein Vishwamitra Ram se kehte hain ki Brahma ne man se Kailash par yeh sarovar racha, isliye Manas, aur isi se Sarayu nikli." } },
+        { "tag": "lok", "text": { "en": "A dip in its water is believed to wash away the faults of many lifetimes.", "hi": "मान्यता है कि इसमें स्नान से जन्म-जन्मांतर के पाप धुलते हैं।", "hl": "Maanyata hai ki ismein snaan se kai janmon ke paap dhul jaate hain." } },
+        { "tag": "itihas", "text": { "en": "Beside it lies the darker, saltier Rakshas Tal; the two lakes sit almost under Kailash.", "hi": "पास ही खारा राक्षस ताल है; दोनों झीलें लगभग कैलास की छाया में हैं।", "hl": "Paas hi khara Rakshas Tal hai; dono jheelein Kailash ke lagbhag neeche hain." } }
+      ],
+      "practice": [
+        { "en": "Walk or drive the parikrama of the lake, about 88 km.", "hi": "सरोवर की लगभग 88 किमी की परिक्रमा करें।", "hl": "Jheel ki lagbhag 88 km ki parikrama karein." },
+        { "en": "Remember your ancestors with water and silence.", "hi": "जल अर्पित कर मौन में पितरों का स्मरण करें।", "hl": "Jal chadhakar maun mein pitron ko yaad karein." }
+      ],
+      "etiquette": [
+        { "en": "No soap or plastic in the water; keep to the permitted bathing spots.", "hi": "जल में साबुन-प्लास्टिक नहीं; निर्धारित स्थान पर ही स्नान करें।", "hl": "Paani mein sabun-plastic nahin; allowed jagah par hi snaan karein." }
+      ],
+      "season": { "en": "June to September, with permits.", "hi": "जून से सितंबर, अनुमति के साथ।", "hl": "June se September, permit ke saath." },
+      "traditions": [
+        { "who": { "en": "Hindu", "hi": "हिंदू", "hl": "Hindu" }, "belief": { "en": "Brahma's mind-born lake at the foot of Shiva's Kailash.", "hi": "शिव के कैलास के चरणों में ब्रह्मा का मानस सरोवर।", "hl": "Shiv ke Kailash ke charnon mein Brahma ka maanas sarovar." } },
+        { "who": { "en": "Buddhist", "hi": "बौद्ध", "hl": "Bauddh" }, "belief": { "en": "Linked with Anavatapta, the cool lake of Buddhist cosmology, and with Queen Maya's dream.", "hi": "बौद्ध ब्रह्मांड के अनवतप्त सरोवर और रानी माया के स्वप्न से जुड़ा।", "hl": "Bauddh cosmology ke Anavatapta sarovar aur Rani Maya ke sapne se juda." } },
+        { "who": { "en": "Jain", "hi": "जैन", "hl": "Jain" }, "belief": { "en": "A holy water near Ashtapada, in the land of Rishabhadeva's liberation.", "hi": "ऋषभदेव की निर्वाण-भूमि अष्टापद के समीप का पवित्र जल।", "hl": "Rishabhdev ki nirvana-bhoomi Ashtapad ke paas ka pavitra jal." } },
+        { "who": { "en": "Bon", "hi": "बोन", "hl": "Bon" }, "belief": { "en": "A sacred lake of the old Zhang Zhung land.", "hi": "प्राचीन झांग-झुंग भूमि का पवित्र सरोवर।", "hl": "Purani Zhang Zhung zameen ka pavitra sarovar." } }
+      ],
+      "links": [
+        { "label": "Wikipedia: Lake Manasarovar", "url": "https://en.wikipedia.org/wiki/Lake_Manasarovar" },
+        { "label": "MEA Kailash Manasarovar Yatra", "url": "https://kmy.gov.in/" }
+      ]
+    },
+    {
+      "id": "pashupatinath",
+      "name": { "en": "Pashupatinath", "hi": "पशुपतिनाथ" },
+      "region": { "en": "Kathmandu, Nepal", "hi": "काठमांडू, नेपाल", "hl": "Kathmandu, Nepal" },
+      "lat": 27.7105,
+      "lon": 85.3487,
+      "alt": 1315,
+      "kind": "temple",
+      "tagline": { "en": "Lord of all creatures on the Bagmati", "hi": "बागमती तट पर सब प्राणियों के नाथ", "hl": "Bagmati kinare sab praaniyon ke nath" },
+      "story": [
+        { "tag": "katha", "text": { "en": "Shiva is said to have roamed here as a deer; a cow later poured milk on the ground where his linga lay hidden.", "hi": "कथा है कि शिव यहाँ मृग रूप में विचरे; बाद में एक गाय के दूध-अर्पण से छिपा शिवलिंग प्रकट हुआ।", "hl": "Katha hai ki Shiv yahan hiran ke roop mein ghoome; baad mein ek gaay ke doodh se chhupa Shivling mila." } },
+        { "tag": "katha", "text": { "en": "In some Panch Kedar tellings, the head of the bull rose in Nepal.", "hi": "पंच केदार की कुछ कथाओं में बैल-रूप शिव का शीश नेपाल में प्रकट हुआ।", "hl": "Panch Kedar ki kuch kathaon mein bail-roop Shiv ka sheesh Nepal mein nikla." } },
+        { "tag": "itihas", "text": { "en": "The temple belongs to the Kathmandu Valley World Heritage site; its head priests have traditionally come from South India.", "hi": "यह मंदिर काठमांडू घाटी विश्व धरोहर का भाग है; यहाँ के मुख्य पुजारी परंपरा से दक्षिण भारत से आते रहे हैं।", "hl": "Yeh Kathmandu Valley World Heritage ka hissa hai; yahan ke mukhya pujari parampara se South India se aate rahe hain." } }
+      ],
+      "practice": [
+        { "en": "Watch the evening aarti on the Bagmati from the far bank.", "hi": "सामने के तट से बागमती की संध्या आरती देखें।", "hl": "Doosre kinare se Bagmati ki shaam ki aarti dekhein." },
+        { "en": "On Maha Shivaratri, sadhus gather from across the subcontinent; sit and listen.", "hi": "महाशिवरात्रि पर दूर-दूर के साधु जुटते हैं; बैठकर सुनें।", "hl": "Maha Shivratri par door-door ke sadhu aate hain; baithkar sunein." }
+      ],
+      "etiquette": [
+        { "en": "Only Hindus enter the main temple; others view it from across the river.", "hi": "मुख्य मंदिर में केवल हिंदू प्रवेश करते हैं; अन्य लोग नदी पार से दर्शन करते हैं।", "hl": "Main mandir mein sirf Hindu jaate hain; baaki log nadi paar se dekhte hain." },
+        { "en": "The cremation ghats are solemn: be still, and do not photograph mourners.", "hi": "श्मशान घाट शोक का स्थान है: शांत रहें, शोकाकुल लोगों की तस्वीर न लें।", "hl": "Shamshan ghaat shok ki jagah hai: shaant rahein, dukhi logon ki photo na lein." }
+      ],
+      "season": { "en": "All year; Maha Shivaratri is immense.", "hi": "वर्षभर; महाशिवरात्रि पर अपार भीड़।", "hl": "Saal bhar; Maha Shivratri par bahut bheed." },
+      "links": [
+        { "label": "Pashupati Area Development Trust", "url": "https://pashupati.gov.np/" },
+        { "label": "UNESCO: Kathmandu Valley", "url": "https://whc.unesco.org/en/list/121/" }
+      ]
+    },
+    {
+      "id": "muktinath",
+      "name": { "en": "Muktinath", "hi": "मुक्तिनाथ" },
+      "region": { "en": "Mustang, Nepal", "hi": "मुस्तांग, नेपाल", "hl": "Mustang, Nepal" },
+      "lat": 28.8171,
+      "lon": 83.8717,
+      "alt": 3762,
+      "kind": "shared",
+      "tagline": { "en": "108 cold spouts and a flame by water", "hi": "108 शीतल धाराएँ और जल के संग जलती लौ", "hl": "108 thandi dhaarayein aur paani ke saath jalti lau" },
+      "story": [
+        { "tag": "shastra", "text": { "en": "The Alvar Thirumangai sang of Salagrama; Muktinath is counted among the 108 Divya Desams of Vishnu.", "hi": "तिरुमंगै आलवार ने शालग्राम की स्तुति गाई; मुक्तिनाथ विष्णु के 108 दिव्य देशों में गिना जाता है।", "hl": "Tirumangai Alvar ne Shaligram ki stuti gaayi; Muktinath Vishnu ke 108 Divya Desam mein gina jaata hai." } },
+        { "tag": "lok", "text": { "en": "Bathing under its 108 spouts is believed to bring mukti, release.", "hi": "मान्यता है कि 108 धाराओं में स्नान से मुक्ति मिलती है।", "hl": "Maanyata hai ki 108 dhaaraon mein snaan se mukti milti hai." } },
+        { "tag": "itihas", "text": { "en": "Nearby a small flame of natural gas burns beside flowing water.", "hi": "पास ही बहते जल के साथ प्राकृतिक गैस की एक छोटी लौ जलती है।", "hl": "Paas hi behte paani ke saath natural gas ki chhoti si lau jalti hai." } },
+        { "tag": "lok", "text": { "en": "The black Shaligram stones of the Kali Gandaki below are revered as Vishnu himself.", "hi": "नीचे काली गंडकी के काले शालग्राम साक्षात विष्णु माने जाते हैं।", "hl": "Neeche Kali Gandaki ke kaale Shaligram khud Vishnu maane jaate hain." } }
+      ],
+      "practice": [
+        { "en": "Pass under the 108 spouts, or simply touch the icy water to your brow.", "hi": "108 धाराओं के नीचे से निकलें, या शीतल जल माथे से लगा लें।", "hl": "108 dhaaraon ke neeche se guzrein, ya thanda jal maathe se lagayein." },
+        { "en": "Take darshan of Muktinarayan, then of the flame.", "hi": "पहले मुक्तिनारायण के, फिर ज्वाला के दर्शन करें।", "hl": "Pehle Muktinarayan ke, phir jwala ke darshan karein." }
+      ],
+      "etiquette": [
+        { "en": "Honour both temple and gompa; walk clockwise, and go gently at altitude.", "hi": "मंदिर और गोम्पा दोनों का आदर करें; दक्षिणावर्त चलें, ऊँचाई पर धीरे रहें।", "hl": "Mandir aur gompa dono ka aadar karein; clockwise chalein, height par aaram se." }
+      ],
+      "season": { "en": "March–June and September–November.", "hi": "मार्च–जून और सितंबर–नवंबर।", "hl": "March–June aur September–November." },
+      "traditions": [
+        { "who": { "en": "Hindu", "hi": "हिंदू", "hl": "Hindu" }, "belief": { "en": "Muktinarayan, Vishnu who grants liberation.", "hi": "मुक्ति देने वाले विष्णु, मुक्तिनारायण।", "hl": "Mukti dene wale Vishnu, Muktinarayan." } },
+        { "who": { "en": "Buddhist", "hi": "बौद्ध", "hl": "Bauddh" }, "belief": { "en": "Chumig Gyatsa, the Hundred Waters, a place of dakinis; the image honoured as Avalokiteshvara.", "hi": "चुमिग ग्यात्सा, 'सौ जलधाराएँ', डाकिनियों का स्थान; मूर्ति अवलोकितेश्वर रूप में पूज्य।", "hl": "Chumig Gyatsa, 'sau dhaarayein', dakiniyon ki jagah; murti Avalokiteshvara roop mein poojya." } }
+      ],
+      "links": [
+        { "label": "Wikipedia: Muktinath", "url": "https://en.wikipedia.org/wiki/Muktinath" }
+      ]
+    },
+    {
+      "id": "gosaikunda",
+      "name": { "en": "Gosaikunda", "hi": "गोसाईंकुंड" },
+      "region": { "en": "Rasuwa, Nepal", "hi": "रसुवा, नेपाल", "hl": "Rasuwa, Nepal" },
+      "lat": 28.0833,
+      "lon": 85.4167,
+      "alt": 4380,
+      "kind": "shared",
+      "tagline": { "en": "The lake Shiva struck open to cool his throat", "hi": "कंठ की जलन बुझाने को शिव के त्रिशूल से बना सरोवर", "hl": "Kanth ki jalan bujhane ko Shiv ke trishul se bana sarovar" },
+      "story": [
+        { "tag": "katha", "text": { "en": "After swallowing the poison of the churning, Shiva drove his trident into the mountain for cool water, and the lake was born.", "hi": "कथा है कि समुद्र-मंथन का विष पीकर शिव ने शीतल जल के लिए त्रिशूल पर्वत में मारा और यह सरोवर बना।", "hl": "Katha hai ki samudra manthan ka vish peekar Shiv ne thande paani ke liye trishul pahad mein maara aur jheel ban gayi." } },
+        { "tag": "lok", "text": { "en": "Its waters are believed to reach the pool of the Kumbheshwar temple in Patan.", "hi": "मान्यता है कि इसका जल पाटन के कुंभेश्वर मंदिर के कुंड तक पहुँचता है।", "hl": "Maanyata hai ki iska paani Patan ke Kumbheshwar mandir ke kund tak pahunchta hai." } },
+        { "tag": "itihas", "text": { "en": "The lake lies frozen for about half the year.", "hi": "वर्ष के लगभग आधे भाग में झील जमी रहती है।", "hl": "Saal ke lagbhag aadhe hisse mein jheel jami rehti hai." } }
+      ],
+      "practice": [
+        { "en": "On Janai Purnima, bathe and receive a new sacred thread.", "hi": "जनै पूर्णिमा पर स्नान कर नया यज्ञोपवीत धारण करें।", "hl": "Janai Purnima par snaan karke naya janeu dhaaran karein." },
+        { "en": "Walk quietly round the shore.", "hi": "तट की शांत परिक्रमा करें।", "hl": "Kinare ki shaant parikrama karein." }
+      ],
+      "etiquette": [
+        { "en": "Gain height slowly, and keep soap out of the lake.", "hi": "धीरे-धीरे ऊँचाई चढ़ें; झील में साबुन न डालें।", "hl": "Dheere-dheere height lein; jheel mein sabun na daalein." }
+      ],
+      "season": { "en": "April–May and September–October; Janai Purnima in the monsoon.", "hi": "अप्रैल–मई और सितंबर–अक्टूबर; जनै पूर्णिमा बरसात में।", "hl": "April–May aur September–October; Janai Purnima barsaat mein." },
+      "calendar": { "en": "The great pilgrimage is at Janai Purnima, the Shravan full moon (August).", "hi": "बड़ी यात्रा श्रावण पूर्णिमा, जनै पूर्णिमा (अगस्त), को होती है।", "hl": "Badi yatra Janai Purnima, yaani Shravan Purnima (August) ko." },
+      "traditions": [
+        { "who": { "en": "Hindu", "hi": "हिंदू", "hl": "Hindu" }, "belief": { "en": "Shiva's trident lake, place of the Janai Purnima bath.", "hi": "शिव के त्रिशूल से बना सरोवर, जनै पूर्णिमा स्नान का तीर्थ।", "hl": "Shiv ke trishul se bani jheel, Janai Purnima snaan ka teerth." } },
+        { "who": { "en": "Buddhist", "hi": "बौद्ध", "hl": "Bauddh" }, "belief": { "en": "Also held sacred by Buddhists of the surrounding hills.", "hi": "आसपास के पहाड़ों के बौद्ध भी इसे पवित्र मानते हैं।", "hl": "Aas-paas ke pahadon ke Bauddh bhi ise pavitra maante hain." } }
+      ],
+      "links": [
+        { "label": "Wikipedia: Gosaikunda", "url": "https://en.wikipedia.org/wiki/Gosaikunda" }
+      ]
+    },
+    {
+      "id": "gorkha",
+      "name": { "en": "Gorkha (Gorakhnath)", "hi": "गोरखा (गोरखनाथ)" },
+      "region": { "en": "Gorkha, Nepal", "hi": "गोरखा, नेपाल", "hl": "Gorkha, Nepal" },
+      "lat": 28.0045,
+      "lon": 84.6285,
+      "alt": 1340,
+      "kind": "cave",
+      "tagline": { "en": "The hill that bears a yogi's name", "hi": "योगी के नाम वाली पहाड़ी", "hl": "Yogi ke naam wali pahadi" },
+      "story": [
+        { "tag": "lok", "text": { "en": "The town takes its name from the Nath yogi Gorakhnath, honoured in a cave below the old palace.", "hi": "नगर का नाम नाथ योगी गोरखनाथ से माना जाता है, जिनकी गुफ़ा पुराने महल के नीचे पूजी जाती है।", "hl": "Shehar ka naam Nath yogi Gorakhnath se maana jaata hai, jinki gufa purane mahal ke neeche pooji jaati hai." } },
+        { "tag": "katha", "text": { "en": "A folk tale says a yogi offered curd to the boy Prithvi Narayan, who let it spill on his feet: every land he walked would be his.", "hi": "लोककथा है कि एक योगी ने बालक पृथ्वीनारायण को दही दिया, जो उसके पैरों पर गिर गया: अब जहाँ वह क़दम रखेगा, वह भूमि उसकी होगी।", "hl": "Lok-katha hai ki ek yogi ne bachche Prithvi Narayan ko dahi diya, jo uske pairon par gir gaya: ab jahan woh qadam rakhega, woh zameen uski hogi." } },
+        { "tag": "itihas", "text": { "en": "Prithvi Narayan Shah, born here in 1723, went on to unify Nepal.", "hi": "1723 में यहीं जन्मे पृथ्वीनारायण शाह ने आगे चलकर नेपाल का एकीकरण किया।", "hl": "1723 mein yahin janme Prithvi Narayan Shah ne baad mein Nepal ko ek kiya." } }
+      ],
+      "practice": [
+        { "en": "Climb the long stone stairway without hurry.", "hi": "पत्थर की लंबी सीढ़ियाँ बिना हड़बड़ी चढ़ें।", "hl": "Pathar ki lambi seedhiyan aaram se chadhein." },
+        { "en": "Sit a while by the Gorakhnath cave and take darshan of Gorakhkali.", "hi": "गोरखनाथ गुफ़ा के पास कुछ देर बैठें और गोरखकाली के दर्शन करें।", "hl": "Gorakhnath gufa ke paas kuch der baithein aur Gorakhkali ke darshan karein." }
+      ],
+      "etiquette": [
+        { "en": "Respect those who tend the cave; leave shoes and leather where asked.", "hi": "गुफ़ा के सेवकों का आदर करें; जहाँ कहा जाए, जूते-चमड़ा बाहर रखें।", "hl": "Gufa ke sevakon ka aadar karein; jahan kaha jaaye joote-chamda bahar rakhein." }
+      ],
+      "season": { "en": "October to April for clear views of Manaslu.", "hi": "अक्टूबर से अप्रैल, मनास्लु के साफ़ दर्शन के लिए।", "hl": "October se April, Manaslu ke saaf nazaare ke liye." },
+      "links": [
+        { "label": "Wikipedia: Gorkha Palace", "url": "https://en.wikipedia.org/wiki/Gorkha_Palace" }
+      ]
+    },
+    {
+      "id": "machapuchare",
+      "name": { "en": "Machapuchare", "hi": "माछापुच्छ्रे" },
+      "region": { "en": "Annapurna range, Nepal", "hi": "अन्नपूर्णा श्रेणी, नेपाल", "hl": "Annapurna range, Nepal" },
+      "lat": 28.4950,
+      "lon": 83.9492,
+      "alt": 6993,
+      "kind": "peak",
+      "tagline": { "en": "The fishtail peak left untrodden", "hi": "वह मत्स्य-पुच्छ शिखर, जिस पर पाँव नहीं पड़े", "hl": "Woh machhli-poonch wala shikhar jis par pair nahin pade" },
+      "story": [
+        { "tag": "lok", "text": { "en": "Its twin summit looks like a fish's tail, which gives the mountain its name.", "hi": "दो चोटियाँ मछली की पूँछ-सी दिखती हैं, इसी से नाम पड़ा।", "hl": "Do chotiyan machhli ki poonch jaisi dikhti hain, isi se naam pada." } },
+        { "tag": "lok", "text": { "en": "It is held sacred as a home of Shiva.", "hi": "इसे शिव का निवास मानकर पवित्र माना जाता है।", "hl": "Ise Shiv ka ghar maan kar pavitra maana jaata hai." } },
+        { "tag": "itihas", "text": { "en": "In 1957 a British party turned back short of the summit; Nepal has granted no climbing permit since.", "hi": "1957 में एक ब्रिटिश दल शिखर से पहले लौट आया; उसके बाद नेपाल ने आरोहण की अनुमति नहीं दी।", "hl": "1957 mein ek British team summit se pehle laut aayi; uske baad Nepal ne climbing permit nahin diya." } }
+      ],
+      "practice": [
+        { "en": "Watch it turn rose at dawn from the lakeside at Pokhara.", "hi": "पोखरा की झील से भोर में इसे गुलाबी होते देखें।", "hl": "Pokhara lakeside se subah ise gulaabi hote dekhein." },
+        { "en": "Walk toward the Annapurna sanctuary and bow from below.", "hi": "अन्नपूर्णा अभयारण्य की ओर चलें और नीचे से ही प्रणाम करें।", "hl": "Annapurna Sanctuary ki taraf chalein aur neeche se hi pranam karein." }
+      ],
+      "etiquette": [
+        { "en": "Admire from afar; this is not a mountain to climb.", "hi": "दूर से ही निहारें; यह चढ़ने का पर्वत नहीं।", "hl": "Door se hi niharein; yeh chadhne wala pahad nahin." }
+      ],
+      "season": { "en": "October to December is clearest.", "hi": "अक्टूबर से दिसंबर सबसे साफ़।", "hl": "October se December sabse saaf." },
+      "links": [
+        { "label": "Wikipedia: Machapuchare", "url": "https://en.wikipedia.org/wiki/Machapuchare" }
+      ]
+    },
+    {
+      "id": "kangchenjunga",
+      "name": { "en": "Kangchenjunga", "hi": "कंचनजंगा" },
+      "region": { "en": "Sikkim–Nepal", "hi": "सिक्किम–नेपाल", "hl": "Sikkim–Nepal" },
+      "lat": 27.7025,
+      "lon": 88.1467,
+      "alt": 8586,
+      "kind": "peak",
+      "tagline": { "en": "Five treasures of the great snow", "hi": "महान हिम के पाँच कोष", "hl": "Mahaan barf ke paanch khazaane" },
+      "story": [
+        { "tag": "lok", "text": { "en": "Its Tibetan name is read as 'Five Treasuries of the Great Snow', for its five summits.", "hi": "तिब्बती नाम का अर्थ है 'महान हिम के पाँच कोष', पाँच शिखरों के कारण।", "hl": "Tibetan naam ka matlab hai 'mahaan barf ke paanch khazaane', paanch chotiyon ki wajah se." } },
+        { "tag": "lok", "text": { "en": "Sikkim honours it as a guardian deity, celebrated at Pang Lhabsol.", "hi": "सिक्किम इसे रक्षक देवता मानता है और पांग ल्हाबसोल पर पूजता है।", "hl": "Sikkim ise rakshak devta maanta hai aur Pang Lhabsol par poojta hai." } },
+        { "tag": "itihas", "text": { "en": "Joe Brown and George Band first climbed it in 1955 and stopped just short of the top, keeping their word to the Chogyal of Sikkim.", "hi": "1955 में जो ब्राउन और जॉर्ज बैंड पहली बार चढ़े और सिक्किम के चोग्याल को दिए वचन के अनुसार शिखर से ठीक पहले रुक गए।", "hl": "1955 mein Joe Brown aur George Band pehli baar chadhe aur Sikkim ke Chogyal se waada nibhate hue summit se thoda pehle ruk gaye." } },
+        { "tag": "itihas", "text": { "en": "Climbing from the Sikkim side has been closed since 2000, though expeditions go up from Nepal.", "hi": "2000 से सिक्किम की ओर से आरोहण बंद है, यद्यपि नेपाल की ओर से अभियान होते हैं।", "hl": "2000 se Sikkim ki taraf se climbing band hai, haalaanki Nepal se expeditions jaate hain." } }
+      ],
+      "practice": [
+        { "en": "Greet it at sunrise from Pelling or Gangtok.", "hi": "पेलिंग या गंगटोक से सूर्योदय में प्रणाम करें।", "hl": "Pelling ya Gangtok se sunrise par pranam karein." },
+        { "en": "Join Sikkim's Pang Lhabsol celebrations in late summer.", "hi": "गर्मियों के अंत में सिक्किम के पांग ल्हाबसोल में शामिल हों।", "hl": "Garmiyon ke aakhir mein Sikkim ke Pang Lhabsol mein shaamil hon." }
+      ],
+      "etiquette": [
+        { "en": "Honour the local wish that the summit remain untouched.", "hi": "शिखर को अछूता रखने की स्थानीय भावना का मान रखें।", "hl": "Summit ko achhoota rakhne ki local bhavna ka maan rakhein." }
+      ],
+      "season": { "en": "Clearest October–December and March–May.", "hi": "अक्टूबर–दिसंबर और मार्च–मई में सबसे साफ़।", "hl": "October–December aur March–May mein sabse saaf." },
+      "traditions": [
+        { "who": { "en": "Sikkimese Buddhist", "hi": "सिक्किमी बौद्ध", "hl": "Sikkimese Bauddh" }, "belief": { "en": "Dzönga, guardian of the land and keeper of hidden treasures.", "hi": "ज़ोंगा, भूमि के रक्षक और गुप्त निधियों के स्वामी।", "hl": "Dzonga, zameen ke rakshak aur chhupe khazaanon ke swami." } },
+        { "who": { "en": "Lepcha", "hi": "लेप्चा", "hl": "Lepcha" }, "belief": { "en": "A sacred mountain of the Lepcha people, tied to their stories of origin.", "hi": "लेप्चा समुदाय का पवित्र पर्वत, उनकी उत्पत्ति-कथाओं से जुड़ा।", "hl": "Lepcha samudaay ka pavitra parvat, unki utpatti ki kathaon se juda." } }
+      ],
+      "links": [
+        { "label": "UNESCO: Khangchendzonga National Park", "url": "https://whc.unesco.org/en/list/1513/" },
+        { "label": "Wikipedia: Kangchenjunga", "url": "https://en.wikipedia.org/wiki/Kangchenjunga" }
+      ]
+    },
+    {
+      "id": "manimahesh-kailash",
+      "name": { "en": "Manimahesh Kailash", "hi": "मणिमहेश कैलाश" },
+      "region": { "en": "Bharmour, Chamba", "hi": "भरमौर, चंबा", "hl": "Bharmour, Chamba" },
+      "lat": 32.4017,
+      "lon": 76.6692,
+      "alt": 5653,
+      "kind": "peak",
+      "tagline": { "en": "The Kailash of Chamba, still untrodden", "hi": "चंबा का कैलाश, आज भी अनछुआ", "hl": "Chamba ka Kailash, aaj bhi anchhua" },
+      "story": [
+        { "tag": "lok", "text": { "en": "Gaddi people honour it as the home of Shiva, standing above the sacred Manimahesh lake.", "hi": "गद्दी लोग इसे पवित्र मणिमहेश झील के ऊपर खड़ा शिव का धाम मानते हैं।", "hl": "Gaddi log ise Manimahesh jheel ke upar khada Shiv ka ghar maante hain." } },
+        { "tag": "katha", "text": { "en": "A tale tells of a shepherd who tried to climb with his flock and was turned to stone.", "hi": "कथा है कि एक गड़रिया भेड़ों के साथ चढ़ने लगा और पत्थर बन गया।", "hl": "Katha hai ki ek gadariya apni bhedon ke saath chadhne laga aur pathar ban gaya." } },
+        { "tag": "itihas", "text": { "en": "No summit has been recorded; a 1968 Indo-Japanese attempt was abandoned.", "hi": "शिखर पर पहुँचने का कोई अभिलेख नहीं; 1968 का भारत-जापान अभियान बीच में छोड़ा गया।", "hl": "Summit tak pahunchne ka koi record nahin; 1968 ka Indo-Japanese expedition beech mein chhodna pada." } }
+      ],
+      "practice": [
+        { "en": "Bow to the peak from the Manimahesh lake during the yatra.", "hi": "यात्रा में मणिमहेश झील से शिखर को प्रणाम करें।", "hl": "Yatra mein Manimahesh jheel se shikhar ko pranam karein." },
+        { "en": "Watch the first sun touch the summit in silence.", "hi": "मौन रहकर शिखर पर पड़ती पहली धूप देखें।", "hl": "Chup rehkar shikhar par padti pehli dhoop dekhein." }
+      ],
+      "etiquette": [
+        { "en": "Treat the peak as sacred: do not attempt to climb it.", "hi": "शिखर को पवित्र मानें: चढ़ने का प्रयास न करें।", "hl": "Shikhar ko pavitra maanein: chadhne ki koshish na karein." }
+      ],
+      "season": { "en": "Seen on the August–September yatra.", "hi": "अगस्त–सितंबर की यात्रा में दर्शन।", "hl": "August–September ki yatra mein darshan." },
+      "links": [
+        { "label": "Wikipedia: Manimahesh Kailash Peak", "url": "https://en.wikipedia.org/wiki/Manimahesh_Kailash_Peak" }
+      ]
+    }
+  ]
+}

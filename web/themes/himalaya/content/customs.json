@@ -1,0 +1,1121 @@
+{
+  "customs": [
+    {
+      "id": "devta-parampara",
+      "name": { "en": "Devta Parampara", "hi": "देवता परंपरा" },
+      "region": { "en": "Kullu and Mandi, Himachal; Garhwal", "hi": "कुल्लू और मंडी (हिमाचल); गढ़वाल", "hl": "Kullu aur Mandi (Himachal); Garhwal" },
+      "group": "devta",
+      "months": [],
+      "when": { "en": "All year; each deity keeps its own calendar", "hi": "पूरे साल; हर देवता का अपना पंचांग", "hl": "Poore saal; har devta ka apna panchang" },
+      "tag": "lok",
+      "belief": {
+        "en": "For the valley, the village deity is no distant god but a living guardian who protects, settles quarrels and speaks through a chosen voice, the gur.",
+        "hi": "घाटी के लिए ग्राम-देवता कोई दूर का ईश्वर नहीं, जीते-जागते रक्षक हैं, जो झगड़े सुलझाते हैं और अपने गूर के मुख से बोलते हैं।",
+        "hl": "Ghaati ke liye gram devta koi door ka bhagwan nahin, jeete-jaagte rakhwale hain; jhagde suljhate hain aur apne gur ke mukh se bolte hain."
+      },
+      "practice": {
+        "en": "Priest, gur, temple stewards and drummers serve the deity together. Families ask the devta before a wedding, a new house or a long journey.",
+        "hi": "पुजारी, गूर, कारदार और बजंतरी मिलकर देवता की सेवा करते हैं। ब्याह, नया घर या लंबी यात्रा से पहले परिवार देवता से पूछते हैं।",
+        "hl": "Pujari, gur, kardar aur bajantari milkar devta ki seva karte hain. Shaadi, naya ghar ya lambi yatra se pehle parivaar devta se poochte hain."
+      },
+      "etiquette": {
+        "en": "Speak of the deity with respect. Do not touch the rath, masks or ritual objects unless invited.",
+        "hi": "देवता का नाम आदर से लें। बिना बुलाए रथ, मोहरे या पूजा-सामग्री न छुएँ।",
+        "hl": "Devta ka naam aadar se lein. Bina bulaye rath, mohre ya pooja ka saaman na chhuein."
+      },
+      "links": [
+        { "label": "Himachal Tourism · Kullu", "url": "https://himachaltourism.gov.in/destination/kullu-2/" },
+        { "label": "Kullu Dussehra · devta directory", "url": "https://kulludussehra.hp.gov.in/" }
+      ]
+    },
+    {
+      "id": "devta-doli",
+      "name": { "en": "Devta Doli and Rath", "hi": "देव डोली और रथ" },
+      "region": { "en": "Garhwal, Kumaon, Kullu and Mandi", "hi": "गढ़वाल, कुमाऊँ, कुल्लू और मंडी", "hl": "Garhwal, Kumaon, Kullu aur Mandi" },
+      "group": "devta",
+      "months": [],
+      "when": { "en": "Fairs, yatras and seasonal journeys", "hi": "मेले, यात्राएँ और ऋतु के साथ देवयात्राएँ", "hl": "Mele, yatrayein aur mausam ke saath devyatrayein" },
+      "tag": "lok",
+      "belief": {
+        "en": "To devotees the palanquin is the deity present, not a vehicle; they believe it leans, dances and chooses its own way.",
+        "hi": "डोली केवल पालकी नहीं, देवता की साक्षात उपस्थिति है। भक्त मानते हैं कि वह झुकती, नाचती और अपनी राह खुद चुनती है।",
+        "hl": "Doli sirf paalki nahin, devta ki saakshat upasthiti hai. Bhakt maante hain ki woh jhukti, naachti aur apni raah khud chunti hai."
+      },
+      "practice": {
+        "en": "Bearers carry the doli or rath on long poles while drums lead the way; villages come out with flowers and incense to receive it.",
+        "hi": "कहार लंबे डंडों पर डोली या रथ उठाते हैं, आगे ढोल चलते हैं; गाँव फूल और धूप लेकर स्वागत को निकलते हैं।",
+        "hl": "Kahaar lambe dandon par doli ya rath uthate hain, aage dhol chalte hain; gaon phool aur dhoop lekar swagat ko nikalte hain."
+      },
+      "etiquette": {
+        "en": "Clear the path and stand aside with folded hands. Never touch or pass under the poles.",
+        "hi": "रास्ता छोड़कर हाथ जोड़े एक ओर खड़े हों। डंडों को न छुएँ, न उनके नीचे से निकलें।",
+        "hl": "Raasta chhodkar haath jode ek taraf khade hon. Dandon ko na chhuein, na unke neeche se niklein."
+      },
+      "links": [
+        { "label": "Himachal Tourism · Kullu", "url": "https://himachaltourism.gov.in/destination/kullu-2/" },
+        { "label": "Dehradun district · fairs", "url": "https://dehradun.nic.in/fair-festivals/" }
+      ]
+    },
+    {
+      "id": "golu-devta",
+      "name": { "en": "Golu Devta: petitions and bells", "hi": "गोलू देवता: अर्ज़ी और घंटियाँ" },
+      "region": { "en": "Chitai (Almora) and across Kumaon", "hi": "चितई (अल्मोड़ा) और पूरा कुमाऊँ", "hl": "Chitai (Almora) aur poora Kumaon" },
+      "group": "devta",
+      "months": [],
+      "when": { "en": "All year", "hi": "पूरे साल", "hl": "Poore saal" },
+      "tag": "lok",
+      "belief": {
+        "en": "Golu is worshipped as the god of justice. Those who find no hearing elsewhere lay their case before him.",
+        "hi": "गोलू देवता को न्याय का देवता माना जाता है। जिनकी कहीं सुनवाई नहीं, वे अपनी फ़रियाद उनके दरबार में रखते हैं।",
+        "hl": "Golu ko nyay ka devta maana jaata hai. Jinki kahin sunwaai nahin, woh apni fariyaad unke darbar mein rakhte hain."
+      },
+      "practice": {
+        "en": "Written petitions (arji) hang in the temple; when the prayer is answered, devotees return with a bell. Rows upon rows of bells line Chitai.",
+        "hi": "मंदिर में लिखी अर्ज़ियाँ टँगी रहती हैं; मनोकामना पूरी होने पर भक्त घंटी चढ़ाने लौटते हैं। चितई में घंटियों की कतारें ही कतारें हैं।",
+        "hl": "Mandir mein likhi arziyan tangi rehti hain; manokamna poori hone par bhakt ghanti chadhane lautte hain. Chitai mein ghantiyon ki qatarein hi qatarein hain."
+      },
+      "etiquette": {
+        "en": "Never read, photograph or move another person’s petition.",
+        "hi": "किसी और की अर्ज़ी न पढ़ें, न उसकी तस्वीर लें, न उसे हटाएँ।",
+        "hl": "Kisi aur ki arji na padhein, na photo lein, na hataayein."
+      },
+      "food": {
+        "en": "Puri and halwa are among the offerings.",
+        "hi": "भोग में पूरी और हलवा भी चढ़ता है।",
+        "hl": "Bhog mein puri aur halwa bhi chadhta hai."
+      },
+      "place": "chitai-golu",
+      "links": [
+        { "label": "Sahapedia · Goludev of Chitai", "url": "https://www.sahapedia.org/goludev-of-chitai" }
+      ]
+    },
+    {
+      "id": "mahasu-devta",
+      "name": { "en": "Mahasu Devta", "hi": "महासू देवता" },
+      "region": { "en": "Jaunsar-Bawar (Dehradun) and adjoining Himachal", "hi": "जौनसार-बावर (देहरादून) और सटा हिमाचल", "hl": "Jaunsar-Bawar (Dehradun) aur saath ka Himachal" },
+      "group": "devta",
+      "months": [8, 9],
+      "when": { "en": "Main fair at Hanol in Bhadrapada (Aug–Sep)", "hi": "हनोल का मुख्य मेला भाद्रपद में (अगस्त–सितंबर)", "hl": "Hanol ka mukhya mela Bhadrapad mein (Aug–Sep)" },
+      "tag": "lok",
+      "belief": {
+        "en": "Mahasu is worshipped as four divine brothers; Chalda Mahasu, the wanderer, keeps moving among his people.",
+        "hi": "महासू चार देव-भाइयों के रूप में पूजे जाते हैं; घुमक्कड़ चालदा महासू अपने लोगों के बीच चलते रहते हैं।",
+        "hl": "Mahasu chaar dev-bhaiyon ke roop mein pooje jaate hain; ghumakkad Chalda Mahasu apne logon ke beech chalte rehte hain."
+      },
+      "practice": {
+        "en": "Hanol is the great seat. The travelling deity stays in far villages by turn, binding the hills of Uttarakhand and Himachal.",
+        "hi": "हनोल प्रमुख धाम है। चालदा देवता बारी-बारी से दूर के गाँवों में विराजते हैं और उत्तराखंड-हिमाचल के पहाड़ों को जोड़ते हैं।",
+        "hl": "Hanol pramukh dham hai. Chalda devta baari-baari se door ke gaon mein virajte hain aur Uttarakhand-Himachal ke pahadon ko jodte hain."
+      },
+      "etiquette": {
+        "en": "Follow the temple’s access rules and ask before photographing any ceremony.",
+        "hi": "मंदिर के प्रवेश-नियम मानें और किसी अनुष्ठान की तस्वीर से पहले पूछें।",
+        "hl": "Mandir ke pravesh niyam maanein aur kisi anushthan ki photo se pehle poochein."
+      },
+      "place": "hanol-mahasu",
+      "links": [
+        { "label": "Dehradun district · fairs", "url": "https://dehradun.nic.in/fair-festivals/" }
+      ]
+    },
+    {
+      "id": "jamlu-malana",
+      "name": { "en": "Jamlu Devta of Malana", "hi": "मलाणा के जमलू देवता" },
+      "region": { "en": "Malana, Parvati valley, Kullu", "hi": "मलाणा, पार्वती घाटी, कुल्लू", "hl": "Malana, Parvati ghaati, Kullu" },
+      "group": "devta",
+      "months": [],
+      "when": { "en": "All year; village fairs in February and August", "hi": "पूरे साल; गाँव के मेले फ़रवरी और अगस्त में", "hl": "Poore saal; gaon ke mele February aur August mein" },
+      "tag": "lok",
+      "belief": {
+        "en": "Jamlu, identified locally with the rishi Jamadagni, is the village’s highest authority.",
+        "hi": "जमलू, जिन्हें स्थानीय लोग ऋषि जमदग्नि मानते हैं, गाँव की सर्वोच्च सत्ता हैं।",
+        "hl": "Jamlu, jinhe yahan ke log Rishi Jamadagni maante hain, gaon ki sabse badi satta hain."
+      },
+      "practice": {
+        "en": "Village matters are settled in his name, and his gur conveys his word.",
+        "hi": "गाँव के फ़ैसले उनके नाम पर होते हैं और गूर उनका आदेश सुनाता है।",
+        "hl": "Gaon ke faisle unke naam par hote hain aur gur unka aadesh sunata hai."
+      },
+      "etiquette": {
+        "en": "Outsiders must not enter or touch the temple. Ask where you may walk, and obey every marked boundary.",
+        "hi": "बाहरी लोग मंदिर में न जाएँ, न उसे छुएँ। कहाँ चलना ठीक है, पूछ लें और हर सीमा का मान रखें।",
+        "hl": "Bahar ke log mandir mein na jaayein, na use chhuein. Kahan chalna theek hai, pooch lein aur har seema ka maan rakhein."
+      },
+      "place": "malana",
+      "links": [
+        { "label": "Kullu Dussehra · Jamdagni Rishi", "url": "https://kulludussehra.hp.gov.in/devtas-of-bhuntar/jamdagni-rishi/" },
+        { "label": "IGNCA · Malana", "url": "https://ignca.gov.in/malana-a-lost-utopia-in-the-himalayas/" }
+      ]
+    },
+    {
+      "id": "phool-dei",
+      "name": { "en": "Phool Dei", "hi": "फूलदेई" },
+      "region": { "en": "Garhwal and Kumaon", "hi": "गढ़वाल और कुमाऊँ", "hl": "Garhwal aur Kumaon" },
+      "group": "parv",
+      "months": [3],
+      "when": { "en": "First day of Chaitra (Meen Sankranti, mid-March)", "hi": "चैत्र की संक्रांति (मीन संक्रांति, मध्य मार्च)", "hl": "Chaitra ki sankranti (Meen Sankranti, March ke beech)" },
+      "tag": "lok",
+      "belief": {
+        "en": "The first blossoms on the threshold invite spring and plenty into the home.",
+        "hi": "देहरी पर रखे पहले फूल घर में वसंत और बरकत को न्योता देते हैं।",
+        "hl": "Dehri par rakhe pehle phool ghar mein vasant aur barkat ko nyota dete hain."
+      },
+      "practice": {
+        "en": "Children go from door to door with baskets of blossoms, scattering them on thresholds and singing “Phool dei, chhamma dei”; elders give rice, jaggery and sweets.",
+        "hi": "बच्चे फूलों की टोकरियाँ लेकर घर-घर जाते हैं, देहरियों पर फूल बिखेरते हुए “फूल देई, छम्मा देई” गाते हैं; बड़े उन्हें चावल, गुड़ और मिठाई देते हैं।",
+        "hl": "Bachche phoolon ki tokriyan lekar ghar-ghar jaate hain, dehri par phool bikherte hue “Phool dei, chhamma dei” gaate hain; bade unhe chawal, gud aur mithai dete hain."
+      },
+      "etiquette": {
+        "en": "Step around the flowers on the threshold, and ask before photographing children.",
+        "hi": "देहरी के फूलों पर पैर न रखें, और बच्चों की तस्वीर से पहले पूछें।",
+        "hl": "Dehri ke phoolon par pair na rakhein, aur bachchon ki photo se pehle poochein."
+      },
+      "food": {
+        "en": "In many homes the gathered rice becomes sai, a rice-flour halwa with jaggery.",
+        "hi": "कई घरों में बच्चों को मिले चावल और गुड़ से ‘साई’, चावल के आटे का हलवा, बनता है।",
+        "hl": "Kai gharon mein bachchon ko mile chawal aur gud se ‘sai’, chawal ke aate ka halwa, banta hai."
+      },
+      "links": [
+        { "label": "Dharmayana · Phool Dei", "url": "https://dharmayana.in/articles/phool-dei-festival-why-uttarakhands-children-scatter-flowers-on-thresholds-37f70" },
+        { "label": "विकिपीडिया · फूलदेई", "url": "https://hi.wikipedia.org/wiki/%E0%A4%AB%E0%A5%82%E0%A4%B2%E0%A4%A6%E0%A5%87%E0%A4%88" }
+      ]
+    },
+    {
+      "id": "kumaoni-holi",
+      "name": { "en": "Kumaoni Holi: baithki and khadi", "hi": "कुमाऊँनी होली: बैठकी और खड़ी" },
+      "region": { "en": "Almora, Nainital and across Kumaon", "hi": "अल्मोड़ा, नैनीताल और पूरा कुमाऊँ", "hl": "Almora, Nainital aur poora Kumaon" },
+      "group": "parv",
+      "months": [12, 1, 2, 3],
+      "when": { "en": "From the first Sunday of Paush (Dec) to Holi in spring", "hi": "पूस के पहले इतवार (दिसंबर) से फागुन की होली तक", "hl": "Paush ke pehle itwaar (December) se Phagun ki Holi tak" },
+      "tag": "lok",
+      "belief": {
+        "en": "Holi here begins as prayer: first devotion and longing, from Basant the play of love, and at last colour.",
+        "hi": "यहाँ होली प्रार्थना से शुरू होती है: पहले भक्ति और विरह, वसंत से श्रृंगार, और अंत में रंग।",
+        "hl": "Yahan Holi prarthana se shuru hoti hai: pehle bhakti aur virah, Basant se shringar, aur aakhir mein rang."
+      },
+      "practice": {
+        "en": "Singers sit with harmonium and tabla through winter evenings, singing Holi in classical ragas; near Phalguna Ekadashi, khadi Holi rises into circles in the courtyards.",
+        "hi": "जाड़े की शामों में होल्यार हारमोनियम-तबले के साथ बैठकर रागों में होली गाते हैं; फागुन की एकादशी के आसपास आँगनों में खड़ी होली के घेरे उठते हैं।",
+        "hl": "Jaade ki shaamon mein holyaar harmonium-tabla ke saath baithkar raagon mein Holi gaate hain; Phagun ki Ekadashi ke aas-paas aangan mein khadi Holi ke ghere uthte hain."
+      },
+      "etiquette": {
+        "en": "Sit and listen first; join in when invited.",
+        "hi": "पहले बैठकर सुनें; बुलाने पर ही सुर मिलाएँ।",
+        "hl": "Pehle baithkar sunein; bulane par hi sur milaayein."
+      },
+      "links": [
+        { "label": "News18 हिंदी · कुमाऊँ की होली", "url": "https://hindi.news18.com/news/uttarakhand/nainital-kumaon-holi-three-months-celebration-paush-sunday-tradition-local18-11084223.html" }
+      ]
+    },
+    {
+      "id": "igas-budhi-diwali",
+      "name": { "en": "Igas and Budhi Diwali", "hi": "इगास और बूढ़ी दीवाली" },
+      "region": { "en": "Garhwal; Jaunsar-Bawar, Sirmaur and Nirmand", "hi": "गढ़वाल; जौनसार-बावर, सिरमौर और निरमंड", "hl": "Garhwal; Jaunsar-Bawar, Sirmaur aur Nirmand" },
+      "group": "parv",
+      "months": [11, 12],
+      "when": { "en": "Igas on Kartik Shukla Ekadashi; Budhi Diwali a month after Deepawali (Margashirsha Amavasya)", "hi": "इगास कार्तिक शुक्ल एकादशी को; बूढ़ी दीवाली दीपावली के एक महीने बाद (मार्गशीर्ष अमावस्या)", "hl": "Igas Kartik Shukla Ekadashi ko; Budhi Diwali Deepawali ke ek mahine baad (Margashirsha Amavasya)" },
+      "tag": "katha",
+      "belief": {
+        "en": "Tales say news of Rama’s return reached the high villages late; Garhwal also remembers the warrior Madho Singh Bhandari’s homecoming.",
+        "hi": "कथाएँ कहती हैं कि राम के लौटने की ख़बर पहाड़ों तक देर से पहुँची; गढ़वाल वीर माधो सिंह भंडारी की घर-वापसी को भी याद करता है।",
+        "hl": "Kathayein kehti hain ki Ram ke lautne ki khabar pahadon tak der se pahunchi; Garhwal veer Madho Singh Bhandari ki ghar-wapsi ko bhi yaad karta hai."
+      },
+      "practice": {
+        "en": "Burning bhailo torches swing on ropes in the dark, followed by folk dances, songs and feasting.",
+        "hi": "अँधेरी रात में रस्सी से बँधे भैलो (जलती मशालें) घुमाए जाते हैं, फिर लोकनृत्य, गीत और पकवान।",
+        "hl": "Andheri raat mein rassi se bandhe bhailo (jalti mashaalein) ghumaaye jaate hain, phir lok-nritya, geet aur pakwaan."
+      },
+      "etiquette": {
+        "en": "Watch the fire play from a safe distance and keep flames away from dry forest.",
+        "hi": "आग का खेल सुरक्षित दूरी से देखें और लपटें सूखे जंगल से दूर रखें।",
+        "hl": "Aag ka khel surakshit doori se dekhein aur lapatein sookhe jungle se door rakhein."
+      },
+      "links": [
+        { "label": "Times of India · Igas", "url": "https://timesofindia.indiatimes.com/city/dehradun/ukhand-celebrates-igas-11-days-after-diwali/articleshow/136035897.cms" },
+        { "label": "Hindustan Times · Budhi Diwali", "url": "https://www.hindustantimes.com/lifestyle/spiritual/budhi-diwali-in-himachal-and-uttarakhand-the-festival-of-lights-celebrated-a-month-later-because-news-of-lord-ramas-return-from-exile-arrived-late-101793895923288.html" }
+      ]
+    },
+    {
+      "id": "harela",
+      "name": { "en": "Harela", "hi": "हरेला" },
+      "region": { "en": "Kumaon and parts of Garhwal", "hi": "कुमाऊँ और गढ़वाल के कुछ हिस्से", "hl": "Kumaon aur Garhwal ke kuch hisse" },
+      "group": "parv",
+      "months": [7],
+      "when": { "en": "Kark Sankranti (mid-July); grain is sown some ten days before", "hi": "कर्क संक्रांति (मध्य जुलाई); करीब दस दिन पहले बीज बोए जाते हैं", "hl": "Kark Sankranti (July ke beech); kareeb das din pehle beej boye jaate hain" },
+      "tag": "lok",
+      "belief": {
+        "en": "The green shoots carry a blessing of life and growth, as the hills remember Shiva and Parvati.",
+        "hi": "हरे अंकुर जीवन और बढ़ोतरी का आशीष लाते हैं; पहाड़ इस दिन शिव-पार्वती को याद करता है।",
+        "hl": "Hare ankur jeevan aur badhoti ka aashirwad laate hain; pahad is din Shiv-Parvati ko yaad karta hai."
+      },
+      "practice": {
+        "en": "Mixed grains sprout indoors; on the day, elders offer the shoots and set them on each head or ear with the blessing “Ji raya, jagi raya” (live long, stay awake). Many now plant trees.",
+        "hi": "घर के भीतर मिले-जुले अनाज अंकुरित होते हैं; पर्व पर बड़े इन्हें अर्पित कर सिर या कान पर रखते हुए आशीष देते हैं, “जी रया, जागि रया”। अब पेड़ भी लगाए जाते हैं।",
+        "hl": "Ghar ke andar mile-jule anaaj ankurit hote hain; parv par bade inhe arpan karke sir ya kaan par rakhte hue aashirwad dete hain, “Ji raya, jaagi raya”. Ab ped bhi lagaye jaate hain."
+      },
+      "etiquette": {
+        "en": "Receive harela from an elder with a bowed head; join a family rite only when invited.",
+        "hi": "बड़ों से हरेला सिर झुकाकर लें; पारिवारिक पूजा में बुलाने पर ही शामिल हों।",
+        "hl": "Badon se harela sir jhukakar lein; parivaar ki pooja mein bulane par hi shaamil hon."
+      },
+      "food": {
+        "en": "Puri, pua and other festive dishes are shared.",
+        "hi": "पूरी, पुए और त्योहारी पकवान बाँटे जाते हैं।",
+        "hl": "Puri, pue aur tyohari pakwaan baante jaate hain."
+      },
+      "links": [
+        { "label": "Harela · festival account", "url": "https://www.unseenuttarakhand.com/harela-festival-uttarakhands-timeless-celebration-of-nature-agriculture-and-new-beginnings/" }
+      ]
+    },
+    {
+      "id": "ghee-sankranti",
+      "name": { "en": "Ghee Sankranti (Olgia)", "hi": "घी संक्रांति (ओलगिया)" },
+      "region": { "en": "Kumaon and Garhwal", "hi": "कुमाऊँ और गढ़वाल", "hl": "Kumaon aur Garhwal" },
+      "group": "parv",
+      "months": [8],
+      "when": { "en": "First day of solar Bhadon (mid-August)", "hi": "भादों की संक्रांति (मध्य अगस्त)", "hl": "Bhadon ki sankranti (August ke beech)" },
+      "tag": "lok",
+      "belief": {
+        "en": "A thanksgiving for cattle, crops and milk. A hill saying warns that whoever skips ghee today is reborn as a slow snail.",
+        "hi": "पशुधन, फ़सल और दूध-घी का आभार-पर्व। पहाड़ी कहावत है कि इस दिन घी न खाने वाला अगले जन्म में गनेल (घोंघा) बनता है।",
+        "hl": "Pashudhan, fasal aur doodh-ghee ka aabhaar parv. Pahadi kahawat hai ki is din ghee na khane wala agle janam mein ganel (ghongha) banta hai."
+      },
+      "practice": {
+        "en": "Families eat ghee, send fresh produce and dairy as gifts, and dab a little ghee on children’s heads.",
+        "hi": "घरों में घी खाया जाता है, ताज़ी सब्ज़ियाँ और दूध-दही भेंट में भेजे जाते हैं, और बच्चों के सिर पर थोड़ा घी लगाया जाता है।",
+        "hl": "Gharon mein ghee khaya jaata hai, taazi sabziyan aur doodh-dahi bhent mein bheje jaate hain, aur bachchon ke sir par thoda ghee lagaya jaata hai."
+      },
+      "etiquette": {
+        "en": "Offer or apply anything to another person only with their consent.",
+        "hi": "किसी को कुछ लगाना या देना हो तो उनकी सहमति से ही करें।",
+        "hl": "Kisi ko kuch lagana ya dena ho to unki marzi se hi karein."
+      },
+      "food": {
+        "en": "Bedu roti, stuffed with urad dal and eaten with ghee.",
+        "hi": "उड़द की पिट्ठी भरी बेड़ू रोटी, घी के साथ।",
+        "hl": "Urad ki pitthi wali bedu roti, ghee ke saath."
+      },
+      "links": [
+        { "label": "Down To Earth · घी संक्रांति", "url": "https://hindi.downtoearth.org.in/food/a-celebration-of-folk-tradition-ghee-sankranti-91209" }
+      ]
+    },
+    {
+      "id": "uttarayani",
+      "name": { "en": "Uttarayani · Ghughutiya", "hi": "उत्तरायणी · घुघुतिया" },
+      "region": { "en": "Kumaon, especially Bageshwar and Almora", "hi": "कुमाऊँ, ख़ासकर बागेश्वर और अल्मोड़ा", "hl": "Kumaon, khaaskar Bageshwar aur Almora" },
+      "group": "parv",
+      "months": [1],
+      "when": { "en": "Makar Sankranti (mid-January)", "hi": "मकर संक्रांति (मध्य जनवरी)", "hl": "Makar Sankranti (January ke beech)" },
+      "tag": "katha",
+      "belief": {
+        "en": "A Kumaoni tale tells of crows that saved a little prince called Ghughuti; children have fed them ever since.",
+        "hi": "कुमाऊँ की एक कथा में कौवों ने घुघुति नाम के नन्हे राजकुमार की जान बचाई थी; तभी से बच्चे कौवों को खिलाते हैं।",
+        "hl": "Kumaon ki ek katha mein kauvon ne Ghughuti naam ke nanhe rajkumar ki jaan bachaayi thi; tabhi se bachche kauvon ko khilaate hain."
+      },
+      "practice": {
+        "en": "Children wear garlands of sweet ghughute and call, “Kale kauwa kale, ghughuti mala khale”. At Bageshwar, where Saryu meets Gomti, pilgrims bathe; here in 1921 villagers threw the forced-labour (coolie begar) registers into the river.",
+        "hi": "बच्चे मीठे घुघुतों की माला पहनकर पुकारते हैं, “काले कौवा काले, घुघुती माला खाले”। बागेश्वर में सरयू-गोमती संगम पर स्नान होता है; यहीं 1921 में ग्रामीणों ने कुली बेगार के रजिस्टर नदी में बहा दिए थे।",
+        "hl": "Bachche meethe ghughuton ki mala pehenkar pukarte hain, “Kaale kauwa kaale, ghughuti mala khale”. Bageshwar mein Saryu-Gomti sangam par snan hota hai; yahin 1921 mein gaon walon ne coolie begar ke register nadi mein baha diye the."
+      },
+      "etiquette": {
+        "en": "Give space to those bathing and praying at the sangam; ask before photographing children.",
+        "hi": "संगम पर स्नान-पूजा करने वालों को एकांत दें; बच्चों की तस्वीर से पहले पूछें।",
+        "hl": "Sangam par snan-pooja karne walon ko ekaant dein; bachchon ki photo se pehle poochein."
+      },
+      "food": {
+        "en": "Ghughute of flour and jaggery; khichdi is eaten and given away.",
+        "hi": "आटे-गुड़ के घुघुते; खिचड़ी खाई और दान की जाती है।",
+        "hl": "Aate-gud ke ghughute; khichdi khaayi aur daan ki jaati hai."
+      },
+      "place": "bageshwar",
+      "links": [
+        { "label": "Dharmayana · Ghughuti and Uttarayani", "url": "https://dharmayana.in/articles/ghughuti-and-uttarayani-kumaons-sankranti-fair-and-bird-festival-0c7c0" },
+        { "label": "दैनिक जागरण · घुघुतिया कथा", "url": "https://www.jagran.com/uttarakhand/nainital-the-story-of-ghughutia-of-kumaon-folk-festival-and-the-belief-behind-it-22383143.html" }
+      ]
+    },
+    {
+      "id": "nandashtami",
+      "name": { "en": "Nandashtami (Nanda–Sunanda)", "hi": "नंदाष्टमी (नंदा-सुनंदा)" },
+      "region": { "en": "Almora, Nainital and Chamoli", "hi": "अल्मोड़ा, नैनीताल और चमोली", "hl": "Almora, Nainital aur Chamoli" },
+      "group": "parv",
+      "months": [8, 9],
+      "when": { "en": "Bhadrapada Shukla Ashtami (Aug–Sep)", "hi": "भाद्रपद शुक्ल अष्टमी (अगस्त–सितंबर)", "hl": "Bhadrapad Shukla Ashtami (Aug–Sep)" },
+      "tag": "lok",
+      "belief": {
+        "en": "Many in the hills love Nanda as a daughter come home for a few days; her farewell brings tears, like a bride’s.",
+        "hi": "पहाड़ के लोग नंदा को कुछ दिनों के लिए मायके आई बेटी मानते हैं; उसकी विदाई पर आँखें भीग जाती हैं, जैसे किसी दुल्हन की विदा हो।",
+        "hl": "Pahad ke log Nanda ko kuch din ke liye maayke aayi beti maante hain; uski vidai par aankhein bheeg jaati hain, jaise kisi dulhan ki vida ho."
+      },
+      "practice": {
+        "en": "In Almora and Nainital, artisans shape Nanda and Sunanda from banana stems; after worship a dola procession carries them to farewell.",
+        "hi": "अल्मोड़ा और नैनीताल में कारीगर कदली (केले) के तनों से नंदा-सुनंदा की प्रतिमाएँ गढ़ते हैं; पूजा के बाद डोला यात्रा उन्हें विदा करती है।",
+        "hl": "Almora aur Nainital mein kaarigar kele ke tanon se Nanda-Sunanda ki moortiyan gadhte hain; pooja ke baad dola yatra unhe vida karti hai."
+      },
+      "etiquette": {
+        "en": "Ask before photographing worshippers or artisans; keep the procession path clear.",
+        "hi": "भक्तों या कारीगरों की तस्वीर से पहले पूछें; यात्रा का रास्ता खुला रखें।",
+        "hl": "Bhakton ya kaarigaron ki photo se pehle poochein; yatra ka raasta khula rakhein."
+      },
+      "place": "nanda-devi",
+      "links": [
+        { "label": "ETV Bharat · नंदा-सुनंदा", "url": "https://www.etvbharat.com/hi/!state/idols-of-maa-nanda-sunanda-pran-pratishtha-in-nainital-and-almora-uttarakhand-news-uts25083101656" }
+      ]
+    },
+    {
+      "id": "nanda-raj-jat",
+      "name": { "en": "Nanda Devi Raj Jat", "hi": "नंदा देवी राजजात" },
+      "region": { "en": "Nauti to Homkund, Chamoli", "hi": "नौटी से होमकुंड, चमोली", "hl": "Nauti se Homkund, Chamoli" },
+      "group": "parv",
+      "months": [8, 9],
+      "when": { "en": "About once in twelve years; announced for 2027, detailed programme awaited (expected around Vasant Panchami, Feb 2027)", "hi": "लगभग बारह वर्ष में एक बार; 2027 की घोषणा हो चुकी है, विस्तृत कार्यक्रम बाक़ी है (वसंत पंचमी, फ़रवरी 2027 के आसपास अपेक्षित)", "hl": "Lagbhag baarah saal mein ek baar; 2027 ka elaan ho chuka hai, poora karyakram abhi aana hai (Vasant Panchami, Feb 2027 ke aas-paas ummeed)" },
+      "tag": "lok",
+      "belief": {
+        "en": "The hills escort their daughter Nanda back to Shiva’s home, led, it is believed, by a four-horned ram.",
+        "hi": "पहाड़ अपनी बेटी नंदा को शिव के धाम विदा करने जाता है; मान्यता है कि चार सींगों वाला मेढ़ा (चौसिंग्या खाडू) आगे-आगे चलता है।",
+        "hl": "Pahad apni beti Nanda ko Shiv ke dham vida karne jaata hai; maanyata hai ki chaar seengon wala medha (chausingya khadu) aage-aage chalta hai."
+      },
+      "practice": {
+        "en": "A long walk of some three weeks from Nauti, over high meadows, to Homkund below the snows. The last Raj Jat was in 2014.",
+        "hi": "नौटी से ऊँचे बुग्यालों को पार करते हुए हिम-शिखरों के नीचे होमकुंड तक लगभग तीन हफ़्ते की पदयात्रा। पिछली राजजात 2014 में हुई थी।",
+        "hl": "Nauti se unche bugyalon ko paar karte hue Homkund tak lagbhag teen hafte ki padyatra. Pichhli Raj Jat 2014 mein hui thi."
+      },
+      "etiquette": {
+        "en": "Follow permits, altitude advice and the order of the procession; leave no trace on the meadows.",
+        "hi": "अनुमति, ऊँचाई की सावधानियाँ और यात्रा का क्रम मानें; बुग्यालों पर कोई निशान या कचरा न छोड़ें।",
+        "hl": "Permit, unchai ki saavdhaniyan aur yatra ka kram maanein; bugyalon par koi kachra ya nishaan na chhodein."
+      },
+      "place": "nauti",
+      "links": [
+        { "label": "Garhwal administration · Raj Jat", "url": "https://garhwal.uk.gov.in/nanda-devi-raj-jat/" },
+        { "label": "ETV Bharat · 2027 announcement", "url": "https://www.etvbharat.com/hi/bharat/nanda-devi-raj-jat-yatra-or-badi-nanda-jat-yatra-date-announced-on-vasant-panchami-in-chamoli-hindi-news-utn26012306171" }
+      ]
+    },
+    {
+      "id": "kullu-dussehra",
+      "name": { "en": "Kullu Dussehra", "hi": "कुल्लू दशहरा" },
+      "region": { "en": "Dhalpur, Kullu", "hi": "ढालपुर, कुल्लू", "hl": "Dhalpur, Kullu" },
+      "group": "parv",
+      "months": [9, 10],
+      "when": { "en": "Begins on Vijayadashami and lasts seven days (Sep–Oct)", "hi": "विजयादशमी से सात दिन (सितंबर–अक्तूबर)", "hl": "Vijayadashami se saat din (Sep–Oct)" },
+      "tag": "itihas",
+      "belief": {
+        "en": "In the 17th century Raja Jagat Singh enthroned Raghunath as Kullu’s true king and ruled as his steward; the valley still honours that bond.",
+        "hi": "सत्रहवीं सदी में राजा जगत सिंह ने रघुनाथ जी को कुल्लू का असली राजा मानकर उनके सेवक के रूप में राज किया; घाटी आज भी यह रिश्ता निभाती है।",
+        "hl": "17vi sadi mein Raja Jagat Singh ne Raghunath ji ko Kullu ka asli raja maanaa aur unke sevak banke raaj kiya; ghaati aaj bhi yeh rishta nibhaati hai."
+      },
+      "practice": {
+        "en": "When Dussehra ends elsewhere, it begins here: village devtas gather at Dhalpur and thousands pull Raghunath’s chariot. Hidimba of Manali is awaited first.",
+        "hi": "जहाँ देश का दशहरा ख़त्म होता है, कुल्लू का वहीं से शुरू होता है: ढालपुर में गाँव-गाँव के देवता जुटते हैं और हज़ारों हाथ रघुनाथ का रथ खींचते हैं। सबसे पहले मनाली से हिडिंबा माता की प्रतीक्षा होती है।",
+        "hl": "Jahan desh ka Dussehra khatam hota hai, Kullu ka wahin se shuru hota hai: Dhalpur mein gaon-gaon ke devta jutte hain aur hazaaron haath Raghunath ka rath kheenchte hain. Sabse pehle Manali se Hidimba mata ka intezaar hota hai."
+      },
+      "etiquette": {
+        "en": "Follow marshals and keep clear of the deity bearers and ropes. Courts have restricted animal sacrifice at religious places.",
+        "hi": "व्यवस्थापकों की बात मानें, देव-रथ उठाने वालों और रस्सियों से दूर रहें। धार्मिक स्थलों पर पशुबलि पर न्यायालय ने रोक लगाई है।",
+        "hl": "Vyavastha walon ki baat maanein, dev-rath uthane walon aur rassiyon se door rahein. Dharmik sthalon par pashu-bali par adalat ne rok lagaayi hai."
+      },
+      "place": "kullu",
+      "links": [
+        { "label": "Kullu Dussehra · official", "url": "https://kulludussehra.hp.gov.in/" },
+        { "label": "Tribune · devtas at Kullu Dussehra", "url": "https://www.tribuneindia.com/news/himachal/kullu-dasehra-begins-on-vijayadashami-brings-300-deities-together-for-dev-mahakumbh/" }
+      ]
+    },
+    {
+      "id": "mandi-shivratri",
+      "name": { "en": "Mandi Shivratri", "hi": "मंडी शिवरात्रि" },
+      "region": { "en": "Mandi, Himachal", "hi": "मंडी, हिमाचल", "hl": "Mandi, Himachal" },
+      "group": "parv",
+      "months": [2, 3],
+      "when": { "en": "A week-long fair around Mahashivratri (Feb–Mar)", "hi": "महाशिवरात्रि के आसपास सप्ताह भर का मेला (फ़रवरी–मार्च)", "hl": "Mahashivratri ke aas-paas hafte bhar ka mela (Feb–Mar)" },
+      "tag": "lok",
+      "belief": {
+        "en": "Madho Rai, a form of Vishnu, is honoured as Mandi’s king, and the devtas of the hills come to pay their respects while Shiva is worshipped at Bhootnath.",
+        "hi": "विष्णु-स्वरूप माधो राय को मंडी का राजा माना जाता है; पहाड़ के देवता उन्हें हाज़िरी देने आते हैं और भूतनाथ में शिव-पूजन होता है।",
+        "hl": "Vishnu-swaroop Madho Rai ko Mandi ka raja maana jaata hai; pahad ke devta unhe haazri dene aate hain aur Bhootnath mein Shiv-poojan hota hai."
+      },
+      "practice": {
+        "en": "Deities arrive on their raths, join the jaleb processions and gather at Paddal ground; the nights fill with drums and folk song.",
+        "hi": "देवता अपने रथों पर आते हैं, जलेब में शामिल होते हैं और पड्डल मैदान में विराजते हैं; रातें ढोल-नगाड़ों और लोकगीतों से भर जाती हैं।",
+        "hl": "Devta apne rathon par aate hain, jaleb mein shaamil hote hain aur Paddal maidan mein virajte hain; raatein dhol-nagadon aur lokgeeton se bhar jaati hain."
+      },
+      "etiquette": {
+        "en": "Give the palanquins right of way and ask before close photographs.",
+        "hi": "देव-रथों को पहले रास्ता दें और पास से तस्वीर लेने से पहले पूछें।",
+        "hl": "Dev-rathon ko pehle raasta dein aur paas se photo lene se pehle poochein."
+      },
+      "food": {
+        "en": "Mandi’s festive dham, known for sepu vadi.",
+        "hi": "मंडी की धाम, जिसकी पहचान सेपू बड़ी है।",
+        "hl": "Mandi ki dham, jiski pehchaan sepu badi hai."
+      },
+      "place": "mandi",
+      "links": [
+        { "label": "Mandi district · Shivratri", "url": "https://hpmandi.nic.in/gallery/shivratri/" }
+      ]
+    },
+    {
+      "id": "bagwal-devidhura",
+      "name": { "en": "Bagwal of Devidhura", "hi": "देवीधुरा की बग्वाल" },
+      "region": { "en": "Devidhura, Champawat", "hi": "देवीधुरा, चंपावत", "hl": "Devidhura, Champawat" },
+      "group": "parv",
+      "months": [8],
+      "when": { "en": "Raksha Bandhan (Shravan Purnima, usually August)", "hi": "रक्षाबंधन (श्रावण पूर्णिमा, प्रायः अगस्त)", "hl": "Raksha Bandhan (Shravan Purnima, aksar August)" },
+      "tag": "katha",
+      "belief": {
+        "en": "Legend says this contest of clans, offered to Barahi Devi, took the place of an older human sacrifice.",
+        "hi": "कथा है कि माँ बाराही को अर्पित यह कुलों का खेल किसी पुरानी नरबलि की जगह आया।",
+        "hl": "Katha hai ki Maa Barahi ko arpit yeh kulon ka khel kisi purani nar-bali ki jagah aaya."
+      },
+      "practice": {
+        "en": "Four clans meet with shields. A court directed that fruit and flowers be thrown instead of stones, though injuries are still reported.",
+        "hi": "चार खाम ढालें लेकर आमने-सामने होते हैं। न्यायालय ने पत्थरों की जगह फल-फूल बरसाने का निर्देश दिया है, फिर भी चोट की ख़बरें आती हैं।",
+        "hl": "Chaar khaam dhaal lekar aamne-saamne hote hain. Adalat ne patthar ki jagah phal-phool barsane ka nirdesh diya hai, phir bhi chot ki khabrein aati hain."
+      },
+      "etiquette": {
+        "en": "Watch only from marked safe areas and throw nothing.",
+        "hi": "केवल सुरक्षित घेरे से देखें और कुछ न फेंकें।",
+        "hl": "Sirf surakshit ghere se dekhein aur kuch na phenkein."
+      },
+      "place": "devidhura",
+      "links": [
+        { "label": "Navbharat Times · Bagwal", "url": "https://navbharattimes.indiatimes.com/state/uttarakhand/other-cities/more-than-75-people-suffered-injuries-at-devidhura-temple-in-uttarakhand-in-bagwal-festival/articleshow/85553720.cms" }
+      ]
+    },
+    {
+      "id": "jagar",
+      "name": { "en": "Jagar", "hi": "जागर" },
+      "region": { "en": "Garhwal and Kumaon", "hi": "गढ़वाल और कुमाऊँ", "hl": "Garhwal aur Kumaon" },
+      "group": "jagar",
+      "months": [],
+      "when": { "en": "Night vigils, whenever a family or village calls", "hi": "जब भी कोई परिवार या गाँव बुलाए; रात भर का जागरण", "hl": "Jab bhi koi parivaar ya gaon bulaye; raat bhar ka jaagran" },
+      "tag": "lok",
+      "belief": {
+        "en": "Jagar means to awaken. Sung into presence, the deity is believed to descend into a dancer to counsel, heal and set things right.",
+        "hi": "जागर यानी जगाना। गाथा से आह्वान होने पर देवता पश्वा में अवतरित होकर राह दिखाते, कष्ट हरते और न्याय करते माने जाते हैं।",
+        "hl": "Jagar yaani jagaana. Gaatha se bulane par maana jaata hai ki devta pashwa mein utarte hain, raah dikhate hain, kasht harte hain aur nyay karte hain."
+      },
+      "practice": {
+        "en": "A jagariya sings the deity’s story to the hurka or dhol, often with a bronze plate, while the medium (pashwa, or dangariya in Kumaon) dances beside the fire.",
+        "hi": "जगरिया हुड़के या ढोल की थाप पर, अक्सर काँसे की थाली के साथ, देवगाथा गाता है और पश्वा (कुमाऊँ में डंगरिया) अग्नि के पास नाचता है।",
+        "hl": "Jagariya hudke ya dhol ki thaap par, aksar kaanse ki thali ke saath, devgaatha gaata hai aur pashwa (Kumaon mein dangariya) aag ke paas naachta hai."
+      },
+      "etiquette": {
+        "en": "It is worship, not a show: attend by invitation, sit where asked and ask before recording.",
+        "hi": "यह पूजा है, तमाशा नहीं: न्योते पर ही जाएँ, जहाँ कहें वहाँ बैठें और रिकॉर्ड करने से पहले पूछें।",
+        "hl": "Yeh pooja hai, tamasha nahin: nyote par hi jaayein, jahan kahein wahin baithein aur record karne se pehle poochein."
+      },
+      "links": [
+        { "label": "Sahapedia · jagar singer interview", "url": "https://www.sahapedia.org/jaagara-gaayaka-sajajana-sainha-raavata-kaa-saakasaatakaara" },
+        { "label": "Cahiers d’ethnomusicologie · study", "url": "https://journals.openedition.org/ethnomusicologie/562" }
+      ]
+    },
+    {
+      "id": "dhol-damau",
+      "name": { "en": "Dhol–Damau", "hi": "ढोल-दमाऊँ" },
+      "region": { "en": "Garhwal and Kumaon", "hi": "गढ़वाल और कुमाऊँ", "hl": "Garhwal aur Kumaon" },
+      "group": "jagar",
+      "months": [],
+      "when": { "en": "Weddings, processions, fairs and jagars", "hi": "ब्याह, देवयात्रा, मेले और जागर", "hl": "Shaadi, devyatra, mele aur jagar" },
+      "tag": "lok",
+      "belief": {
+        "en": "These two drums are said to speak with the gods; their lore, the Dhol Sagar, is remembered as Shiva’s teaching to Parvati.",
+        "hi": "माना जाता है कि ये दो वाद्य देवताओं से बात करते हैं; इनकी विद्या ‘ढोल सागर’ को शिव-पार्वती संवाद के रूप में याद किया जाता है।",
+        "hl": "Maana jaata hai ki yeh do baaje devtaon se baat karte hain; inki vidya ‘Dhol Sagar’ ko Shiv-Parvati samvaad ke roop mein yaad kiya jaata hai."
+      },
+      "practice": {
+        "en": "Hereditary drummers hold distinct taals for each moment, to welcome, to invoke, to bid farewell, passed on by ear and by manuscript.",
+        "hi": "वंश-परंपरा के वादक हर अवसर की अलग ताल रखते हैं: स्वागत, आह्वान और विदाई की; यह ज्ञान सुनकर और पांडुलिपियों से आगे बढ़ता है।",
+        "hl": "Peedhiyon se bajane wale har mauke ki alag taal rakhte hain: swagat, aahvan aur vidai ki; yeh gyaan sunkar aur paandulipiyon se aage badhta hai."
+      },
+      "etiquette": {
+        "en": "Honour the drummers as keepers of knowledge; ask before recording and pay them fairly.",
+        "hi": "वादकों को ज्ञान का संरक्षक मानकर सम्मान दें; रिकॉर्डिंग से पहले पूछें और उचित दक्षिणा दें।",
+        "hl": "Vaadakon ko gyaan ke rakhwale maankar samman dein; recording se pehle poochein aur uchit dakshina dein."
+      },
+      "links": [
+        { "label": "University of New England · research", "url": "https://rune.une.edu.au/entities/publication/a3ee0ff2-1cc9-4f90-9b69-d48db92a2e99" }
+      ]
+    },
+    {
+      "id": "pandav-nritya",
+      "name": { "en": "Pandav Nritya (Pandav Lila)", "hi": "पांडव नृत्य (पांडव लीला)" },
+      "region": { "en": "Garhwal, especially Rudraprayag and Chamoli", "hi": "गढ़वाल, ख़ासकर रुद्रप्रयाग और चमोली", "hl": "Garhwal, khaaskar Rudraprayag aur Chamoli" },
+      "group": "jagar",
+      "months": [11, 12, 1],
+      "when": { "en": "After the harvest, mostly November–December", "hi": "फ़सल कटने के बाद, प्रायः नवंबर–दिसंबर", "hl": "Fasal katne ke baad, aksar November–December" },
+      "tag": "lok",
+      "belief": {
+        "en": "The Pandavas, said to have walked these valleys towards heaven, are believed to return for these days and dance through chosen villagers, the pashwas.",
+        "hi": "मान्यता है कि इन घाटियों से स्वर्ग की ओर गए पांडव इन दिनों लौटते हैं और अपने पश्वाओं में अवतरित होकर नाचते हैं।",
+        "hl": "Maanyata hai ki in ghaatiyon se swarg ki ore gaye Pandav in dino lautte hain aur apne pashwaon mein utarkar naachte hain."
+      },
+      "practice": {
+        "en": "Dhol–damau calls them; the pashwas dance with bows and maces as scenes of the Mahabharata unfold over many days. Married daughters come home for it.",
+        "hi": "ढोल-दमाऊँ की थाप पर पश्वा धनुष-गदा लेकर नाचते हैं और कई दिनों तक महाभारत के प्रसंग जीवंत होते हैं। ब्याही बेटियाँ मायके लौटती हैं।",
+        "hl": "Dhol-damau ki thaap par pashwa dhanush-gada lekar naachte hain aur kai dino tak Mahabharata ke prasang jee uthte hain. Byaahi betiyan maayke lautti hain."
+      },
+      "etiquette": {
+        "en": "Stay outside the dancing ground and never touch the sacred weapons.",
+        "hi": "नृत्य-स्थल के बाहर रहें और पूजित अस्त्र-शस्त्रों को न छुएँ।",
+        "hl": "Nritya-sthal ke bahar rahein aur poojit astra-shastron ko na chhuein."
+      },
+      "links": [
+        { "label": "India Daily · पांडव नृत्य", "url": "https://www.theindiadaily.com/state/uttarakhand/pandav-folk-dance-keeps-mahabharata-tradition-alive-in-garhwal-nritya-reflects-rich-cultural-heritage-news-127198" }
+      ]
+    },
+    {
+      "id": "ramman",
+      "name": { "en": "Ramman of Saloor-Dungra", "hi": "सलूड़-डुंग्रा का रम्माण" },
+      "region": { "en": "Saloor-Dungra, Chamoli", "hi": "सलूड़-डुंग्रा, चमोली", "hl": "Saloor-Dungra, Chamoli" },
+      "group": "jagar",
+      "months": [4],
+      "when": { "en": "Late April, after Baisakhi", "hi": "अप्रैल के आख़िर में, बैसाखी के बाद", "hl": "April ke aakhir mein, Baisakhi ke baad" },
+      "tag": "itihas",
+      "belief": {
+        "en": "Through masked sacred theatre, the village thanks Bhumiyal Devta, guardian of its land.",
+        "hi": "भूमि के रक्षक भूमियाल देवता को अर्पित यह मुखौटा-नाट्य गाँव का आभार है।",
+        "hl": "Bhoomi ke rakshak Bhumiyal Devta ko arpit yeh mukhaute wala natya gaon ka aabhaar hai."
+      },
+      "practice": {
+        "en": "Episodes of the Ramayana and local legends are sung and danced; UNESCO listed it as intangible heritage in 2009.",
+        "hi": "रामायण के प्रसंग और लोककथाएँ गीत-नृत्य में जीवंत होती हैं; यूनेस्को ने 2009 में इसे अमूर्त धरोहर की सूची में रखा।",
+        "hl": "Ramayan ke prasang aur lok-kathayein geet-nritya mein jee uthti hain; UNESCO ne 2009 mein ise amoort dharohar ki suchi mein rakha."
+      },
+      "etiquette": {
+        "en": "Sit as a guest of the village; the masks are sacred and not to be handled.",
+        "hi": "गाँव के अतिथि की तरह बैठें; मुखौटे पूज्य हैं, उन्हें न छुएँ।",
+        "hl": "Gaon ke mehmaan ki tarah baithein; mukhaute poojya hain, unhe na chhuein."
+      },
+      "links": [
+        { "label": "UNESCO · Ramman", "url": "https://ich.unesco.org/en/RL/ramman-religious-festival-and-ritual-theatre-of-the-garhwal-himalayas-india-00281" }
+      ]
+    },
+    {
+      "id": "village-ways",
+      "name": { "en": "Village ways", "hi": "गाँव की मर्यादा" },
+      "region": { "en": "Uttarakhand and Himachal", "hi": "उत्तराखंड और हिमाचल", "hl": "Uttarakhand aur Himachal" },
+      "group": "jeevan",
+      "months": [],
+      "when": { "en": "Every day", "hi": "हर दिन", "hl": "Har din" },
+      "tag": "lok",
+      "belief": {
+        "en": "Home, field, forest, spring and shrine are one household, watched over by the village deity.",
+        "hi": "घर, खेत, जंगल, धारा और थान एक ही परिवार हैं, जिस पर ग्राम-देवता की दृष्टि रहती है।",
+        "hl": "Ghar, khet, jungle, dhara aur thaan ek hi parivaar hain, jis par gram devta ki nazar rehti hai."
+      },
+      "practice": {
+        "en": "Elders are greeted first and guests are fed. Many homes give the day’s first lamp to the family deity.",
+        "hi": "पहले बड़ों को प्रणाम, फिर अतिथि को भोजन। कई घरों में दिन का पहला दीया कुलदेवता के नाम होता है।",
+        "hl": "Pehle badon ko pranaam, phir mehmaan ko bhojan. Kai gharon mein din ka pehla diya kuldevta ke naam hota hai."
+      },
+      "etiquette": {
+        "en": "Ask before entering homes, shrines or groves; leave shoes at the threshold; one village’s rule may not be the next one’s.",
+        "hi": "घर, थान या देववन में जाने से पहले पूछें; जूते देहरी पर छोड़ें; एक गाँव का नियम दूसरे का हो, ज़रूरी नहीं।",
+        "hl": "Ghar, thaan ya dev-van mein jaane se pehle poochein; joote dehri par chhodein; ek gaon ka niyam doosre ka ho, zaroori nahin."
+      },
+      "links": [
+        { "label": "IGNCA · Malana", "url": "https://ignca.gov.in/malana-a-lost-utopia-in-the-himalayas/" }
+      ]
+    },
+    {
+      "id": "pahadi-rasoi",
+      "name": { "en": "The pahadi kitchen", "hi": "पहाड़ी रसोई" },
+      "region": { "en": "Uttarakhand and Himachal", "hi": "उत्तराखंड और हिमाचल", "hl": "Uttarakhand aur Himachal" },
+      "group": "jeevan",
+      "months": [],
+      "when": { "en": "Every day; feasts at weddings and festivals", "hi": "रोज़; ब्याह और त्योहार पर सामूहिक भोज", "hl": "Roz; shaadi aur tyohar par saamoohik bhoj" },
+      "tag": "lok",
+      "belief": {
+        "en": "Food is received as prasad; the grain of one’s own terraces is eaten with gratitude.",
+        "hi": "अन्न को प्रसाद की तरह लिया जाता है; अपने सीढ़ीदार खेतों का अनाज आभार के साथ खाया जाता है।",
+        "hl": "Ann ko prasad ki tarah liya jaata hai; apne seedhidaar kheton ka anaaj aabhaar ke saath khaya jaata hai."
+      },
+      "practice": {
+        "en": "Mandua and jhangora, gahat and bhatt, greens and iron-pot cooking; in Himachal the dham is cooked by hereditary botis and served on leaf plates to everyone seated in rows.",
+        "hi": "मंडुआ-झंगोरा, गहत-भट्ट, साग और लोहे की कढ़ाही; हिमाचल में पुश्तैनी बोटी धाम पकाते हैं और पंगत में बैठे सबको पत्तलों पर परोसी जाती है।",
+        "hl": "Mandua-jhangora, gahat-bhatt, saag aur lohe ki kadhai; Himachal mein pushtaini boti dham pakaate hain aur pangat mein baithe sabko pattal par parosi jaati hai."
+      },
+      "etiquette": {
+        "en": "Eat what you take, waste nothing, and receive prasad in the right hand.",
+        "hi": "जितना लें उतना खाएँ, अन्न न फेंकें और प्रसाद दाहिने हाथ से लें।",
+        "hl": "Jitna lein utna khaayein, ann na phenkein aur prasad daahine haath se lein."
+      },
+      "food": {
+        "en": "Bhatt ki churkani, kafuli, jhangora kheer; Kullu sidu; Mandi’s sepu vadi.",
+        "hi": "भट्ट की चुड़कानी, काफली, झंगोरे की खीर; कुल्लू का सिड्डू; मंडी की सेपू बड़ी।",
+        "hl": "Bhatt ki chudkani, kafuli, jhangore ki kheer; Kullu ka siddu; Mandi ki sepu badi."
+      },
+      "links": [
+        { "label": "Himachali dham", "url": "https://himachali.com/entries/dham/" },
+        { "label": "Mandi district · culture", "url": "https://hpmandi.nic.in/culture-heritage/" }
+      ]
+    },
+    {
+      "id": "gaddi-ways",
+      "name": { "en": "Gaddi shepherd ways", "hi": "गद्दी चरवाहों की रीत" },
+      "region": { "en": "Bharmour (Chamba) and the Dhauladhar (Kangra)", "hi": "भरमौर (चंबा) और धौलाधार (कांगड़ा)", "hl": "Bharmour (Chamba) aur Dhauladhar (Kangra)" },
+      "group": "jeevan",
+      "months": [],
+      "when": { "en": "High pastures in summer, lower valleys in winter", "hi": "गर्मियों में ऊँचे चरागाह, सर्दियों में निचली घाटियाँ", "hl": "Garmiyon mein unche charaagah, sardiyon mein nichli ghaatiyan" },
+      "tag": "lok",
+      "belief": {
+        "en": "For many Gaddi families Shiva is their own; Bharmour and Manimahesh are his land, and the flock walks under his care.",
+        "hi": "कई गद्दी परिवारों के लिए शिव अपने घर के हैं; भरमौर और मणिमहेश उनकी भूमि है और रेवड़ उन्हीं की छाँव में चलता है।",
+        "hl": "Kai Gaddi parivaaron ke liye Shiv apne ghar ke hain; Bharmour aur Manimahesh unki bhoomi hai aur rewad unhi ki chhaanv mein chalta hai."
+      },
+      "practice": {
+        "en": "Flocks climb towards Chamba and Lahaul in summer and come down before the snow. Men wear the undyed woollen chola bound by a long black dora; women the flowing luanchari.",
+        "hi": "रेवड़ गर्मियों में चंबा-लाहौल की ओर चढ़ते और बर्फ़ से पहले उतरते हैं। पुरुष सफ़ेद ऊनी चोले पर लंबा काला डोरा बाँधते हैं, महिलाएँ घेरदार लुआंचड़ी पहनती हैं।",
+        "hl": "Rewad garmiyon mein Chamba-Lahaul ki ore chadhte aur barf se pehle utarte hain. Purush safed ooni chole par lamba kaala dora baandhte hain, mahilayein gherdaar luanchadi pehenti hain."
+      },
+      "etiquette": {
+        "en": "Give flocks and their dogs room on the trail, leave pastures clean and ask before photographs.",
+        "hi": "रास्ते में रेवड़ और उनके कुत्तों को जगह दें, चरागाह साफ़ छोड़ें और तस्वीर से पहले पूछें।",
+        "hl": "Raaste mein rewad aur unke kutton ko jagah dein, charaagah saaf chhodein aur photo se pehle poochein."
+      },
+      "links": [
+        { "label": "Gaddi shepherds · overview", "url": "https://himalayasdigital.com/blog/gaddi-shepherds-himachal-dhauladhar" },
+        { "label": "Chamba district · Manimahesh yatra", "url": "https://hpchamba.nic.in/manimahesh-yatra/" }
+      ]
+    },
+    {
+      "id": "dev-van",
+      "name": { "en": "Dev Van, the deity’s forest", "hi": "देव वन" },
+      "region": { "en": "Kumaon and across the hills", "hi": "कुमाऊँ और पूरा पहाड़", "hl": "Kumaon aur poora pahad" },
+      "group": "jeevan",
+      "months": [],
+      "when": { "en": "All year; some vows run five or ten years", "hi": "पूरे साल; कुछ संकल्प पाँच-दस साल के", "hl": "Poore saal; kuch sankalp paanch-das saal ke" },
+      "tag": "lok",
+      "belief": {
+        "en": "A grove given to a devta belongs to the devta; to cut it is to offend him.",
+        "hi": "देवता को सौंपा गया वन देवता का है; उसे काटना उन्हें रुष्ट करना है।",
+        "hl": "Devta ko saunpa gaya van devta ka hai; use kaatna unhe naaraaz karna hai."
+      },
+      "practice": {
+        "en": "In Kumaon, village forest councils have placed tired forests in a goddess’s care, often Kokila Devi, for five or ten years so they can heal.",
+        "hi": "कुमाऊँ में वन पंचायतें थके जंगलों को पाँच-दस साल के लिए देवी (अक्सर कोकिला देवी) को सौंप देती हैं, ताकि वे फिर हरे हो सकें।",
+        "hl": "Kumaon mein van panchayatein thake jungle ko paanch-das saal ke liye Devi (aksar Kokila Devi) ko saunp deti hain, taaki woh phir hare ho sakein."
+      },
+      "etiquette": {
+        "en": "Do not cut, pluck or light fires, and ask before entering.",
+        "hi": "न काटें, न तोड़ें, न आग जलाएँ; भीतर जाने से पहले पूछें।",
+        "hl": "Na kaatein, na todein, na aag jalaayein; andar jaane se pehle poochein."
+      },
+      "links": [
+        { "label": "Down To Earth · Divine protection", "url": "https://www.downtoearth.org.in/environment/divine-protection-15353" },
+        { "label": "Times of India · forests to deities", "url": "https://timesofindia.indiatimes.com/city/dehradun/kumaon-villagers-revive-centuries-old-practice-to-protect-forests/articleshow/125988166.cms" }
+      ]
+    },
+    {
+      "id": "naula-dhara",
+      "name": { "en": "Naula and Dhara, sacred springs", "hi": "नौला और धारा" },
+      "region": { "en": "Kumaon and Garhwal", "hi": "कुमाऊँ और गढ़वाल", "hl": "Kumaon aur Garhwal" },
+      "group": "jeevan",
+      "months": [],
+      "when": { "en": "Daily water, and rites of welcome", "hi": "रोज़ का पानी और स्वागत के संस्कार", "hl": "Roz ka paani aur swagat ke sanskar" },
+      "tag": "lok",
+      "belief": {
+        "en": "A spring is sacred; an image of Vishnu often watches over the stepped naula to keep it pure.",
+        "hi": "जल-स्रोत पवित्र है; सीढ़ीदार नौले में अक्सर विष्णु की मूर्ति उसकी शुद्धता की रक्षा करती है।",
+        "hl": "Jal-srot pavitra hai; seedhidaar naule mein aksar Vishnu ki moorti uski shuddhata ki raksha karti hai."
+      },
+      "practice": {
+        "en": "Old stone naulas still give water. In Kumaon a new bride offers her first prayer there when she reaches her husband’s village.",
+        "hi": "पुराने पत्थर के नौले आज भी पानी देते हैं। कुमाऊँ में नई दुल्हन ससुराल पहुँचकर पहली पूजा गाँव के नौले या धारे पर करती है।",
+        "hl": "Purane patthar ke naule aaj bhi paani dete hain. Kumaon mein nayi dulhan sasural pahunchkar pehli pooja gaon ke naule ya dhare par karti hai."
+      },
+      "etiquette": {
+        "en": "No footwear, soap or washing inside; fill only with a clean vessel.",
+        "hi": "भीतर जूते, साबुन या धुलाई नहीं; साफ़ बर्तन से ही पानी भरें।",
+        "hl": "Andar joote, sabun ya dhulai nahin; saaf bartan se hi paani bharein."
+      },
+      "links": [
+        { "label": "Down To Earth · naula and dhara", "url": "https://www.downtoearth.org.in/water/saving-traditional-water-harvesting-systems-in-uttarakhand-61480" }
+      ]
+    },
+    {
+      "id": "pahadi-dress",
+      "name": { "en": "Dress of the Hills", "hi": "पहाड़ी वेशभूषा" },
+      "region": { "en": "Kumaon, Jaunsar, Kullu and Kinnaur", "hi": "कुमाऊँ, जौनसार, कुल्लू और किन्नौर", "hl": "Kumaon, Jaunsar, Kullu aur Kinnaur" },
+      "group": "jeevan",
+      "months": [],
+      "when": { "en": "Weddings, festivals and everyday life", "hi": "ब्याह, त्योहार और रोज़ का जीवन", "hl": "Shaadi, tyohar aur roz ki zindagi" },
+      "tag": "lok",
+      "belief": {
+        "en": "Cloth and ornament carry family, place and blessing; in Kumaon the pichhora marks an auspicious day.",
+        "hi": "वस्त्र और गहने कुल, स्थान और मंगल की पहचान हैं; कुमाऊँ में पिछौड़ा शुभ घड़ी का प्रतीक है।",
+        "hl": "Kapde aur gehne kul, jagah aur mangal ki pehchaan hain; Kumaon mein pichhora shubh ghadi ka prateek hai."
+      },
+      "practice": {
+        "en": "Kumaoni women drape the yellow-and-red rangwali pichhora; Jaunsari dress has the dhantu scarf; in Kullu a woollen pattu is clasped with silver bumni brooches; Kinnauri caps wear a green velvet band.",
+        "hi": "कुमाऊँनी महिलाएँ पीला-लाल रंगवाली पिछौड़ा ओढ़ती हैं; जौनसारी पहनावे में ढांटू होता है; कुल्लू में ऊनी पट्टू चाँदी की बूमणी से बँधता है; किन्नौरी टोपी पर हरी मख़मली पट्टी होती है।",
+        "hl": "Kumaoni mahilayein peela-laal rangwali pichhora odhti hain; Jaunsari pehnave mein dhantu hota hai; Kullu mein ooni pattu chaandi ki boomni se bandhta hai; Kinnauri topi par hari makhmali patti hoti hai."
+      },
+      "etiquette": {
+        "en": "Ask before a portrait, and do not treat dress as costume.",
+        "hi": "तस्वीर से पहले पूछें, और वेशभूषा को ‘कॉस्ट्यूम’ न समझें।",
+        "hl": "Photo se pehle poochein, aur veshbhusha ko ‘costume’ na samjhein."
+      },
+      "links": [
+        { "label": "Kumaoni pichhora", "url": "https://www.buranshtales.com/blogs/kumaoni-pichhora-traditional-attire" },
+        { "label": "Sahapedia · Kullu pattu weaving", "url": "https://www.sahapedia.org/taana-baana-narratives-pattu-weaving-kullu" }
+      ]
+    },
+    {
+      "id": "shauka-ways",
+      "name": { "en": "Shauka (Bhotiya) Ways", "hi": "शौका (भोटिया) जीवन" },
+      "region": { "en": "Johar and neighbouring high valleys", "hi": "जोहार और पड़ोसी ऊँची घाटियाँ", "hl": "Johar aur aas-paas ki unchi ghaatiyan" },
+      "group": "jeevan",
+      "months": [],
+      "when": { "en": "Seasonal moves between summer and winter homes", "hi": "ऋतु के साथ ऊपर-नीचे के घरों के बीच प्रवास", "hl": "Mausam ke saath upar-neeche ke gharon ke beech pravas" },
+      "tag": "itihas",
+      "belief": {
+        "en": "For many Johari Shaukas, Nanda Devi is the guardian of home and road.",
+        "hi": "कई जोहारी शौका परिवारों के लिए नंदा देवी घर और राह दोनों की रक्षक हैं।",
+        "hl": "Kai Johari Shauka parivaaron ke liye Nanda Devi ghar aur raah dono ki rakshak hain."
+      },
+      "practice": {
+        "en": "Communities traded salt, wool and grain across high passes until 1962; weaving and, for some, seasonal migration continue.",
+        "hi": "1962 तक ये समुदाय ऊँचे दर्रों के पार नमक, ऊन और अनाज का व्यापार करते थे; बुनाई और कुछ परिवारों का मौसमी प्रवास आज भी जारी है।",
+        "hl": "1962 tak yeh samudaay unche darron ke paar namak, oon aur anaaj ka vyapaar karte the; bunaai aur kuch parivaaron ka mausami pravas aaj bhi jaari hai."
+      },
+      "etiquette": {
+        "en": "These are border valleys: carry permits, ask before photographs and buy crafts fairly.",
+        "hi": "ये सीमांत घाटियाँ हैं: अनुमति-पत्र साथ रखें, तस्वीर से पहले पूछें और हस्तशिल्प का उचित दाम दें।",
+        "hl": "Yeh seemant ghaatiyan hain: permit saath rakhein, photo se pehle poochein aur hastshilp ka sahi daam dein."
+      },
+      "links": [
+        { "label": "Johar valley · account", "url": "https://en-academic.com/dic.nsf/enwiki/2599087" }
+      ]
+    },
+    {
+      "id": "dhuni",
+      "name": { "en": "Dhuni, the ascetic’s fire", "hi": "धूनी" },
+      "region": { "en": "Ashrams and sadhu camps across the Himalaya", "hi": "हिमालय के आश्रम और साधु-डेरे", "hl": "Himalaya ke ashram aur sadhu dere" },
+      "group": "tapas",
+      "months": [],
+      "when": { "en": "Day and night, all year", "hi": "दिन-रात, पूरे साल", "hl": "Din-raat, poore saal" },
+      "tag": "lok",
+      "belief": {
+        "en": "The dhuni is the sadhu’s living temple; its ash, bhabhut, recalls that all returns to ash.",
+        "hi": "धूनी साधु का जीता-जागता मंदिर है; उसकी भभूत याद दिलाती है कि सब कुछ अंत में भस्म हो जाता है।",
+        "hl": "Dhuni sadhu ka jeeta-jaagta mandir hai; uski bhabhoot yaad dilaati hai ki sab kuch aakhir mein bhasm ho jaata hai."
+      },
+      "practice": {
+        "en": "Some sadhus and Nath yogis tend it unbroken, sitting by it to meditate, serve tea and give blessing.",
+        "hi": "कई साधु और नाथ योगी इसे अखंड जलाए रखते हैं, इसके पास ध्यान करते, चाय पिलाते और आशीर्वाद देते हैं।",
+        "hl": "Kai sadhu aur Nath yogi ise akhand jalaye rakhte hain, iske paas dhyaan karte, chai pilate aur aashirwad dete hain."
+      },
+      "etiquette": {
+        "en": "Approach when welcomed and sit lower than the sadhu; never step over, poke or feed the fire uninvited.",
+        "hi": "बुलाने पर ही पास जाएँ और साधु से नीचे बैठें; धूनी को न लाँघें, और बिना कहे न उसे कुरेदें, न उसमें कुछ डालें।",
+        "hl": "Bulane par hi paas jaayein aur sadhu se neeche baithein; dhuni ko na laanghein, aur bina kahe na use kuredein, na usme kuch daalein."
+      },
+      "links": [
+        { "label": "Dhuni · overview", "url": "https://kumbhmela.org.in/sacred-fires-at-kumbh-meaning-spiritual-symbolism" }
+      ]
+    },
+    {
+      "id": "maun",
+      "name": { "en": "Maun, the vow of silence", "hi": "मौन व्रत" },
+      "region": { "en": "Wherever one walks", "hi": "जहाँ भी राह ले जाए", "hl": "Jahan bhi raah le jaaye" },
+      "group": "tapas",
+      "months": [],
+      "when": { "en": "Any day; especially Mauni Amavasya (Magha, Jan–Feb)", "hi": "किसी भी दिन; विशेषकर मौनी अमावस्या (माघ, जनवरी–फ़रवरी)", "hl": "Kisi bhi din; khaaskar Mauni Amavasya (Magh, Jan–Feb)" },
+      "tag": "shastra",
+      "belief": {
+        "en": "The Gita names silence (maunam), with serenity and self-restraint, among the austerities of the mind.",
+        "hi": "गीता मन के तप में प्रसन्नता और आत्म-संयम के साथ मौन को भी गिनती है।",
+        "hl": "Gita mann ke tap mein prasannata aur aatm-sanyam ke saath maun ko bhi ginti hai."
+      },
+      "practice": {
+        "en": "Keep silence for an hour or a day. On Mauni Amavasya many bathe at a sangam without a word.",
+        "hi": "घड़ी भर या दिन भर मौन रहें। मौनी अमावस्या पर कई लोग बिना बोले संगम-स्नान करते हैं।",
+        "hl": "Ek ghante ya ek din maun rakhein. Mauni Amavasya par kai log bina bole sangam snan karte hain."
+      },
+      "etiquette": {
+        "en": "Honour another’s silence: answer a silent sadhu with a gesture, not questions.",
+        "hi": "दूसरे के मौन का सम्मान करें: मौनी साधु को सवालों से नहीं, भाव से उत्तर दें।",
+        "hl": "Doosre ke maun ka samman karein: mauni sadhu ko sawaalon se nahin, ishaare se jawab dein."
+      },
+      "links": [
+        { "label": "Bhagavad Gita 17.16", "url": "https://www.holy-bhagavad-gita.org/chapter/17/verse/16/" }
+      ]
+    },
+    {
+      "id": "parikrama",
+      "name": { "en": "Parikrama", "hi": "परिक्रमा" },
+      "region": { "en": "Temples, lakes and whole mountains", "hi": "मंदिर, सरोवर और पूरे पर्वत", "hl": "Mandir, sarovar aur poore parvat" },
+      "group": "tapas",
+      "months": [],
+      "when": { "en": "After darshan, or as a journey of its own", "hi": "दर्शन के बाद, या अपने-आप में एक यात्रा", "hl": "Darshan ke baad, ya apne aap mein ek yatra" },
+      "tag": "lok",
+      "belief": {
+        "en": "To circle is to keep the sacred at the centre of one’s steps.",
+        "hi": "परिक्रमा यानी अपने हर कदम के केंद्र में देव को रखना।",
+        "hl": "Parikrama yaani apne har kadam ke kendra mein Ishwar ko rakhna."
+      },
+      "practice": {
+        "en": "Hindus walk clockwise, with the shrine on the right: around a temple, a lake like Manimahesh, or a peak like Kailash.",
+        "hi": "हिंदू परंपरा में देव को दाहिनी ओर रखकर दक्षिणावर्त चलते हैं: मंदिर, मणिमहेश जैसे सरोवर या कैलाश जैसे पर्वत के चारों ओर।",
+        "hl": "Hindu parampara mein devta ko daahine rakhkar ghadi ki disha mein chalte hain: mandir, Manimahesh jaise sarovar ya Kailash jaise parvat ke chaaron taraf."
+      },
+      "etiquette": {
+        "en": "At Shiva shrines many turn back at the abhisheka water-spout instead of crossing it. Some traditions, like Bön, circle the other way.",
+        "hi": "शिव मंदिरों में कई भक्त जलहरी (अभिषेक-जल की नाली) को लाँघे बिना लौट आते हैं। बोन जैसी कुछ परंपराएँ उलटी दिशा में चलती हैं।",
+        "hl": "Shiv mandiron mein kai bhakt jalhari (abhishek jal ki naali) ko bina laanghe laut aate hain. Bon jaisi kuch paramparayein ulti disha mein chalti hain."
+      },
+      "links": [
+        { "label": "Britannica · pradakshina", "url": "https://www.britannica.com/topic/pradakshina" }
+      ]
+    },
+    {
+      "id": "padyatra",
+      "name": { "en": "Padyatra, the walking pilgrimage", "hi": "पदयात्रा" },
+      "region": { "en": "Old pilgrim paths of the Himalaya", "hi": "हिमालय के पुराने यात्रा-मार्ग", "hl": "Himalaya ke purane yatra raaste" },
+      "group": "tapas",
+      "months": [],
+      "when": { "en": "Whenever the path is open", "hi": "जब भी रास्ता खुला हो", "hl": "Jab bhi raasta khula ho" },
+      "tag": "shastra",
+      "belief": {
+        "en": "In the Aitareya Brahmana, Indra urges young Rohita: “Charaiveti, keep walking.” For the pilgrim, the walk itself becomes tapas.",
+        "hi": "ऐतरेय ब्राह्मण में इंद्र युवा रोहित से कहते हैं, “चरैवेति”, चलते रहो। पदयात्री के लिए चलना ही तप बन जाता है।",
+        "hl": "Aitareya Brahmana mein Indra yuva Rohit se kehte hain, “charaiveti”, chalte raho. Padyatri ke liye chalna hi tap ban jaata hai."
+      },
+      "practice": {
+        "en": "Old routes link chattis, the halting places where walkers rested. Sadhus and some yatris still go on foot from dham to dham.",
+        "hi": "पुराने रास्ते चट्टियों को जोड़ते हैं, जहाँ यात्री विश्राम करते थे। साधु और कुछ यात्री आज भी पैदल धाम-धाम जाते हैं।",
+        "hl": "Purane raaste chattiyon ko jodte hain, jahan yatri rukte the. Sadhu aur kuch yatri aaj bhi paidal dham-dham jaate hain."
+      },
+      "etiquette": {
+        "en": "Greet fellow walkers, share water, give way to the slow and the old, and never mock anyone’s pace.",
+        "hi": "साथी यात्रियों को प्रणाम करें, पानी बाँटें, बुज़ुर्गों और धीमे चलने वालों को रास्ता दें, किसी की चाल का मज़ाक न उड़ाएँ।",
+        "hl": "Saathi yatriyon ko pranaam karein, paani baantein, buzurgon aur dheere chalne walon ko raasta dein, kisi ki chaal ka mazaak na udayein."
+      },
+      "links": [
+        { "label": "Aitareya Brahmana · panchika 7", "url": "https://sa.wikisource.org/wiki/%E0%A4%90%E0%A4%A4%E0%A4%B0%E0%A5%87%E0%A4%AF_%E0%A4%AC%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%B9%E0%A5%8D%E0%A4%AE%E0%A4%A3%E0%A4%AE%E0%A5%8D/%E0%A4%AA%E0%A4%9E%E0%A5%8D%E0%A4%9A%E0%A4%BF%E0%A4%95%E0%A4%BE_%E0%A5%AD_%28%E0%A4%B8%E0%A4%AA%E0%A5%8D%E0%A4%A4%E0%A4%AE_%E0%A4%AA%E0%A4%9E%E0%A5%8D%E0%A4%9A%E0%A4%BF%E0%A4%95%E0%A4%BE%29" }
+      ]
+    },
+    {
+      "id": "sadhu-sang",
+      "name": { "en": "In the company of sadhus", "hi": "साधु-संग" },
+      "region": { "en": "Ghats, caves and pilgrim roads", "hi": "घाट, गुफाएँ और यात्रा-पथ", "hl": "Ghat, gufayein aur yatra ke raaste" },
+      "group": "tapas",
+      "months": [],
+      "when": { "en": "Whenever paths cross", "hi": "जब भी राह में मिलें", "hl": "Jab bhi raah mein milein" },
+      "tag": "lok",
+      "belief": {
+        "en": "The wanderer carries little and belongs nowhere; time spent in such company is called satsang, the company of truth.",
+        "hi": "रमता जोगी थोड़ा सामान रखता है और किसी एक ठौर का नहीं होता; ऐसे संग को सत्संग, सत्य का साथ, कहते हैं।",
+        "hl": "Ramta jogi thoda saamaan rakhta hai aur kisi ek jagah ka nahin hota; aise saath ko satsang, satya ka saath, kehte hain."
+      },
+      "practice": {
+        "en": "Fold your hands. Dashanami sannyasis are often greeted “Om Namo Narayana”, Nath yogis “Adesh”. Offer food or warm clothing quietly.",
+        "hi": "हाथ जोड़ें। दशनामी संन्यासियों से प्रायः “ॐ नमो नारायण” और नाथ योगियों से “आदेश” कहा जाता है। भोजन या गर्म कपड़े चुपचाप भेंट करें।",
+        "hl": "Haath jodein. Dashnami sanyasiyon se aksar “Om Namo Narayan” aur Nath yogiyon se “Aadesh” kaha jaata hai. Bhojan ya garam kapde chupchaap bhent karein."
+      },
+      "etiquette": {
+        "en": "Ask before photographs, do not pry into their past, and be wary of anyone who demands money.",
+        "hi": "तस्वीर से पहले पूछें, पूर्वाश्रम के बारे में न कुरेदें, और पैसे ऐंठने वालों से सावधान रहें।",
+        "hl": "Photo se pehle poochein, unke purane jeevan ko na kuredein, aur paise maangne par zid karne walon se saavdhaan rahein."
+      },
+      "links": [
+        { "label": "Adesh, the Nath greeting", "url": "https://www.bhairavaaradhyaa.com/shiv/orders/yogisampraday-adesh-the-nath-greeting-and-its-meaning" },
+        { "label": "अभिवादन-परंपरा", "url": "https://jaigishya.wordpress.com/2025/05/25/%e0%a4%85%e0%a4%ad%e0%a4%bf%e0%a4%b5%e0%a4%be%e0%a4%a6%e0%a4%a8-%e0%a4%b6%e0%a4%ac%e0%a5%8d%e0%a4%a6-%e0%a4%b8%e0%a4%82%e0%a4%9c%e0%a5%8d%e0%a4%9e%e0%a4%be%e0%a4%a8/" }
+      ]
+    },
+    {
+      "id": "darshan-maryada",
+      "name": { "en": "The way of darshan", "hi": "दर्शन की मर्यादा" },
+      "region": { "en": "Temples of the Himalaya", "hi": "हिमालय के मंदिर", "hl": "Himalaya ke mandir" },
+      "group": "yatra",
+      "months": [],
+      "when": { "en": "Every darshan", "hi": "हर दर्शन पर", "hl": "Har darshan par" },
+      "tag": "lok",
+      "belief": {
+        "en": "Darshan is a seeing both ways: you behold the deity and are beheld.",
+        "hi": "दर्शन दो-तरफ़ा है: आप देव को देखते हैं और देव आपको।",
+        "hl": "Darshan do-tarfa hai: aap bhagwan ko dekhte hain aur bhagwan aapko."
+      },
+      "practice": {
+        "en": "Wash, dress modestly, leave shoes and leather outside, ring the bell gently and receive prasad and charanamrit in the right hand.",
+        "hi": "हाथ-मुँह धोकर, सादे वस्त्रों में जाएँ, जूते और चमड़े की चीज़ें बाहर रखें, घंटी धीरे बजाएँ, और प्रसाद-चरणामृत दाहिने हाथ से लें।",
+        "hl": "Haath-munh dhokar saade kapdon mein jaayein, joote aur chamde ki cheezein bahar rakhein, ghanti dheere bajayein, aur prasad-charanamrit daahine haath se lein."
+      },
+      "etiquette": {
+        "en": "Never photograph the sanctum; follow each shrine’s own queue and dress rules.",
+        "hi": "गर्भगृह की तस्वीर कभी न लें; हर धाम के अपने कतार और वेश के नियम मानें।",
+        "hl": "Garbhgrih ki photo kabhi na lein; har dham ke apne line aur kapdon ke niyam maanein."
+      },
+      "links": [
+        { "label": "Badrinath–Kedarnath Temple Committee", "url": "https://badrinath-kedarnath.gov.in/" }
+      ]
+    },
+    {
+      "id": "yatra-ways",
+      "name": { "en": "What pilgrims keep and leave", "hi": "यात्री के नियम" },
+      "region": { "en": "High-altitude yatras", "hi": "ऊँचाई की यात्राएँ", "hl": "Unchai wali yatrayein" },
+      "group": "yatra",
+      "months": [4, 5, 6, 7, 8, 9, 10, 11],
+      "when": { "en": "The yatra season, Apr–Nov", "hi": "यात्रा का मौसम, अप्रैल–नवंबर", "hl": "Yatra ka season, April–November" },
+      "tag": "lok",
+      "belief": {
+        "en": "This is devbhumi: walk light, clean and unhurried, and let patience be part of devotion.",
+        "hi": "यह देवभूमि है: हल्के, स्वच्छ और धैर्य से चलें; धीरज भी भक्ति का हिस्सा है।",
+        "hl": "Yeh devbhoomi hai: halke, saaf aur sabr se chalein; dheeraj bhi bhakti ka hissa hai."
+      },
+      "practice": {
+        "en": "Many give up meat, alcohol and tobacco on yatra. Register where required, acclimatise, and carry every scrap of waste back down.",
+        "hi": "कई यात्री यात्रा में मांस, मदिरा और तंबाकू छोड़ देते हैं। जहाँ ज़रूरी हो पंजीकरण करें, ऊँचाई के साथ ढलें, और अपना हर कचरा नीचे वापस लाएँ।",
+        "hl": "Kai yatri yatra mein maas, sharaab aur tambaaku chhod dete hain. Jahan zaroori ho registration karein, unchai ke saath dhalein, aur apna har kachra neeche wapas laayein."
+      },
+      "etiquette": {
+        "en": "Breathless, confused or unsteady? Descend and seek help; no vow is worth a life.",
+        "hi": "साँस फूले, मन भटके या कदम लड़खड़ाएँ तो नीचे उतरें और मदद लें; कोई व्रत जान से बड़ा नहीं।",
+        "hl": "Saans phoole, uljhan ho ya kadam ladkhadayein to neeche utrein aur madad lein; koi vrat jaan se bada nahin."
+      },
+      "links": [
+        { "label": "Uttarakhand yatra registration", "url": "https://registrationandtouristcare.uk.gov.in/" }
+      ]
+    },
+    {
+      "id": "sangam-snan",
+      "name": { "en": "Snan and tarpan at the sangam", "hi": "संगम-स्नान और तर्पण" },
+      "region": { "en": "Panch Prayag, Bageshwar and Badrinath", "hi": "पंच प्रयाग, बागेश्वर और बदरीनाथ", "hl": "Panch Prayag, Bageshwar aur Badrinath" },
+      "group": "yatra",
+      "months": [],
+      "when": { "en": "On yatra, on Amavasya and in the fortnight of the ancestors", "hi": "यात्रा में, अमावस्या पर और पितृपक्ष में", "hl": "Yatra mein, Amavasya par aur Pitru Paksha mein" },
+      "tag": "lok",
+      "belief": {
+        "en": "Where rivers meet, the water is believed to cleanse, and offerings made there to reach the ancestors.",
+        "hi": "जहाँ नदियाँ मिलती हैं, वहाँ का जल पावन माना जाता है और वहाँ दिया तर्पण पितरों तक पहुँचता है, ऐसी आस्था है।",
+        "hl": "Jahan nadiyan milti hain, wahan ka jal paavan maana jaata hai; aastha hai ki wahan diya tarpan pitron tak pahunchta hai."
+      },
+      "practice": {
+        "en": "Pilgrims bathe or sprinkle water at the confluence; at Brahma Kapal near Badrinath many offer pind daan.",
+        "hi": "यात्री संगम पर स्नान करते या जल छिड़कते हैं; बदरीनाथ के पास ब्रह्मकपाल में कई लोग पिंडदान करते हैं।",
+        "hl": "Yatri sangam par snan karte ya jal chhidakte hain; Badrinath ke paas Brahma Kapal mein kai log pind daan karte hain."
+      },
+      "etiquette": {
+        "en": "Use safe ghats with chains, never enter a strong current, and leave families to their rites.",
+        "hi": "जंजीर वाले सुरक्षित घाट पर ही उतरें, तेज़ धारा में न जाएँ, और कर्म करते परिवारों को एकांत दें।",
+        "hl": "Zanjeer wale surakshit ghat par hi utrein, tez dhaara mein na jaayein, aur karm karte parivaaron ko ekaant dein."
+      },
+      "links": [
+        { "label": "Panch Prayag · overview", "url": "https://en.wikipedia.org/wiki/Panch_Prayag" },
+        { "label": "BKTC · Badrinath", "url": "https://badrinath-kedarnath.gov.in/AboutUs/shri-badrinath.aspx" }
+      ]
+    },
+    {
+      "id": "manimahesh-yatra",
+      "name": { "en": "Manimahesh Yatra", "hi": "मणिमहेश यात्रा" },
+      "region": { "en": "Bharmour, Chamba", "hi": "भरमौर, चंबा", "hl": "Bharmour, Chamba" },
+      "group": "yatra",
+      "months": [8, 9],
+      "when": { "en": "From Janmashtami to Radha Ashtami (Aug–Sep)", "hi": "जन्माष्टमी से राधाष्टमी तक (अगस्त–सितंबर)", "hl": "Janmashtami se Radha Ashtami tak (Aug–Sep)" },
+      "tag": "lok",
+      "belief": {
+        "en": "The peak above the lake is revered as Shiva’s own Kailash; a glint on it at daybreak is greeted as his mani, the jewel.",
+        "hi": "झील के ऊपर का शिखर शिव का कैलाश माना जाता है; भोर में उस पर चमकती किरण को शिव की मणि मानकर प्रणाम करते हैं।",
+        "hl": "Jheel ke upar ka shikhar Shiv ka Kailash maana jaata hai; bhor mein us par chamakti kiran ko Shiv ki mani maankar pranaam karte hain."
+      },
+      "practice": {
+        "en": "Pilgrims climb from Hadsar to bathe and circle the lake; many Gaddi families walk with special devotion.",
+        "hi": "यात्री हड़सर से चढ़कर झील में स्नान और उसकी परिक्रमा करते हैं; कई गद्दी परिवार विशेष श्रद्धा से चलते हैं।",
+        "hl": "Yatri Hadsar se chadhkar jheel mein snan aur parikrama karte hain; kai Gaddi parivaar khaas shraddha se chalte hain."
+      },
+      "etiquette": {
+        "en": "Register, acclimatise, keep the lake clean, and leave the sacred peak unclimbed.",
+        "hi": "पंजीकरण करें, ऊँचाई के साथ ढलें, झील को स्वच्छ रखें और पावन शिखर पर न चढ़ें।",
+        "hl": "Registration karein, unchai ke saath dhalein, jheel saaf rakhein aur pavitra shikhar par na chadhein."
+      },
+      "place": "manimahesh",
+      "links": [
+        { "label": "Chamba district · Manimahesh yatra", "url": "https://hpchamba.nic.in/manimahesh-yatra/" }
+      ]
+    },
+    {
+      "id": "triyuginarayan-katha",
+      "name": { "en": "The wedding at Triyuginarayan", "hi": "त्रियुगीनारायण में शिव-विवाह" },
+      "region": { "en": "Rudraprayag", "hi": "रुद्रप्रयाग", "hl": "Rudraprayag" },
+      "group": "katha",
+      "months": [],
+      "when": { "en": "A story told all year", "hi": "बारहों महीने कही जाने वाली कथा", "hl": "Saal bhar kahi jaane wali katha" },
+      "tag": "katha",
+      "belief": {
+        "en": "Here, it is told, Brahma was the priest and Vishnu gave Parvati away as her brother; the wedding fire has burned on through three ages.",
+        "hi": "कथा है कि यहीं ब्रह्मा पुरोहित बने और विष्णु ने भाई बनकर पार्वती का हाथ शिव को सौंपा; वह विवाह-अग्नि तीन युगों से जल रही है।",
+        "hl": "Katha hai ki yahin Brahma purohit bane aur Vishnu ne bhai bankar Parvati ka haath Shiv ko saunpa; woh vivah-agni teen yugon se jal rahi hai."
+      },
+      "practice": {
+        "en": "Pilgrims add wood to the fire and carry home a pinch of ash as a blessing for married life; couples still marry here.",
+        "hi": "यात्री धूनी में समिधा चढ़ाते हैं और दांपत्य के आशीष के रूप में थोड़ी भस्म घर ले जाते हैं; आज भी यहाँ विवाह होते हैं।",
+        "hl": "Yatri dhuni mein lakdi chadhate hain aur daampatya ke aashirwad ke roop mein thodi bhasm ghar le jaate hain; aaj bhi yahan shaadiyan hoti hain."
+      },
+      "etiquette": {
+        "en": "Keep quiet around weddings and rites; ask before photographing couples.",
+        "hi": "विवाह और अनुष्ठान के पास शांत रहें; वर-वधू की तस्वीर से पहले पूछें।",
+        "hl": "Vivah aur anushthan ke paas shaant rahein; dulha-dulhan ki photo se pehle poochein."
+      },
+      "place": "triyuginarayan",
+      "links": [
+        { "label": "Rudraprayag district · temples", "url": "https://rudraprayag.gov.in/temples/" },
+        { "label": "Incredible India · Triyuginarayan", "url": "https://www.incredibleindia.gov.in/en/uttarakhand/kedarnath/triyuginarayan-temple" }
+      ]
+    },
+    {
+      "id": "panch-kedar-katha",
+      "name": { "en": "Shiva and the Pandavas (Panch Kedar)", "hi": "पांडव और महादेव (पंच केदार)" },
+      "region": { "en": "Kedar Khand, Garhwal", "hi": "केदारखंड, गढ़वाल", "hl": "Kedarkhand, Garhwal" },
+      "group": "katha",
+      "months": [],
+      "when": { "en": "A story walked in the open months", "hi": "खुले महीनों में चलकर जी जाने वाली कथा", "hl": "Khule mahino mein chalkar ji jaane wali katha" },
+      "tag": "katha",
+      "belief": {
+        "en": "Legend says that after the great war the Pandavas sought Shiva’s forgiveness; he hid as a bull, sank into the earth and rose in five places.",
+        "hi": "कथा है कि महायुद्ध के बाद पांडव शिव से क्षमा माँगने निकले; शिव बैल के रूप में छिपे, धरती में समाए और पाँच स्थानों पर प्रकट हुए।",
+        "hl": "Katha hai ki mahayuddh ke baad Pandav Shiv se maafi maangne nikle; Shiv bail ke roop mein chhupe, dharti mein samaaye aur paanch jagah prakat hue."
+      },
+      "practice": {
+        "en": "Hump at Kedarnath, arms at Tungnath, face at Rudranath, navel at Madhyamaheshwar, locks at Kalpeshwar. Tellings differ.",
+        "hi": "केदारनाथ में पीठ, तुंगनाथ में बाहु, रुद्रनाथ में मुख, मध्यमहेश्वर में नाभि, कल्पेश्वर में जटा। कथाएँ थोड़ी-थोड़ी भिन्न हैं।",
+        "hl": "Kedarnath mein peeth, Tungnath mein baahu, Rudranath mein mukh, Madhyamaheshwar mein naabhi, Kalpeshwar mein jata. Kathayein thodi alag-alag hain."
+      },
+      "etiquette": {
+        "en": "Walk the five without hurry, and follow each shrine’s own custom.",
+        "hi": "पाँचों केदार बिना हड़बड़ी के करें और हर धाम की अपनी रीत मानें।",
+        "hl": "Paanchon Kedar bina jaldi ke karein aur har dham ki apni reet maanein."
+      },
+      "place": "kedarnath",
+      "links": [
+        { "label": "BKTC · Kedarnath", "url": "https://badrinath-kedarnath.gov.in/AboutUs/shri-kedarnath.aspx" },
+        { "label": "Shiva Purana, Kotirudra 19", "url": "https://www.wisdomlib.org/hinduism/book/shiva-purana-english/d/doc226520.html" }
+      ]
+    },
+    {
+      "id": "uma-haimavati",
+      "name": { "en": "Uma Haimavati", "hi": "उमा हैमवती" },
+      "region": { "en": "The Upanishadic Himalaya", "hi": "उपनिषद् का हिमालय", "hl": "Upanishad ka Himalaya" },
+      "group": "katha",
+      "months": [],
+      "when": { "en": "For quiet study", "hi": "शांत स्वाध्याय के लिए", "hl": "Shaant swadhyay ke liye" },
+      "tag": "shastra",
+      "belief": {
+        "en": "In the Kena Upanishad, when the gods grow proud, Uma, daughter of the snows, appears and teaches Indra about Brahman.",
+        "hi": "केन उपनिषद् में जब देवता गर्व से भर जाते हैं, तब हिमवान की पुत्री उमा प्रकट होकर इंद्र को ब्रह्म का बोध कराती हैं।",
+        "hl": "Kena Upanishad mein jab devta ghamand se bhar jaate hain, tab Himavan ki beti Uma prakat hokar Indra ko Brahm ka bodh karaati hain."
+      },
+      "practice": {
+        "en": "Read it slowly by a window or a river: victory belongs to the One, not to the ego.",
+        "hi": "इसे किसी खिड़की या नदी के किनारे धीरे-धीरे पढ़ें: विजय अहंकार की नहीं, उस एक की है।",
+        "hl": "Ise kisi khidki ya nadi kinare dheere-dheere padhein: jeet ahankaar ki nahin, us Ek ki hai."
+      },
+      "etiquette": {
+        "en": "Let the story humble, not merely inform.",
+        "hi": "कथा को केवल जानकारी नहीं, विनम्रता बनने दें।",
+        "hl": "Katha ko sirf jaankari nahin, vinamrata banne dein."
+      },
+      "links": [
+        { "label": "Kena Upanishad · Sanskrit text", "url": "https://sanskritdocuments.org/doc_upanishhat/kena.html" }
+      ]
+    }
+  ]
+}

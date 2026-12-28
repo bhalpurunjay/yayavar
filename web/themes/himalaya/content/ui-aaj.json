@@ -1,0 +1,100 @@
+{
+  "art": "art/aaj.js",
+  "ridgeSun": { "en": "Sun over the ridges", "hi": "धार के पार धूप", "hl": "Dhaar ke paar dhoop" },
+  "ridgeShort": { "en": "ridge", "hi": "धार", "hl": "dhaar" },
+  "chooseDham": { "en": "Choose a shrine", "hi": "धाम चुनें", "hl": "Dham chuno" },
+  "thisMonth": { "en": "This month in the hills", "hi": "इस महीने पहाड़ में", "hl": "Is mahine pahaad mein" },
+  "approxLong": {
+    "en": "Computed on this device with Astronomy Engine (Lahiri ayanamsa). Times assume a flat horizon; mountain ridges delay sunrise. Panchangs differ by a few minutes, so follow your family’s or temple’s panchang for observances.",
+    "hi": "यह गणना इसी डिवाइस पर Astronomy Engine से (लाहिरी अयनांश) होती है। समय समतल क्षितिज मानकर हैं; पहाड़ों में धूप देर से पहुँचती है। पंचांगों में कुछ मिनट का अंतर होता है, व्रत-पर्व के लिए अपने कुल या मंदिर के पंचांग को मानें।",
+    "hl": "Yeh hisaab isi device par Astronomy Engine se hota hai (Lahiri ayanamsa). Samay flat horizon maankar hain; pahaadon mein dhoop der se pahunchti hai. Panchangon mein kuch minute ka farak hota hai, vrat-tyohar ke liye apne kul ya mandir ka panchang maanein."
+  },
+  "gateDay": { "en": "गते", "hi": "गते", "hl": "गते" },
+  "solarMonths": [
+    { "en": "Chait", "hi": "चैत", "hl": "Chait" },
+    { "en": "Baisakh", "hi": "बैसाख", "hl": "Baisakh" },
+    { "en": "Jeth", "hi": "जेठ", "hl": "Jeth" },
+    { "en": "Asarh", "hi": "असाढ़", "hl": "Asarh" },
+    { "en": "Saun", "hi": "सौण", "hl": "Saun" },
+    { "en": "Bhado", "hi": "भादो", "hl": "Bhado" },
+    { "en": "Asoj", "hi": "असूज", "hl": "Asoj" },
+    { "en": "Katik", "hi": "कातिक", "hl": "Katik" },
+    { "en": "Mangsir", "hi": "मंगसीर", "hl": "Mangsir" },
+    { "en": "Poos", "hi": "पूस", "hl": "Poos" },
+    { "en": "Magh", "hi": "माघ", "hl": "Magh" },
+    { "en": "Phagun", "hi": "फागुन", "hl": "Phagun" }
+  ],
+
+  "winterTitle": { "en": "Where the deities winter", "hi": "शीतकालीन गद्दी", "hl": "Sheetkaalin gaddi" },
+  "winterLead": {
+    "en": "When snow closes the high shrines, worship moves down to village seats.",
+    "hi": "जब ऊँचे धाम बर्फ़ में सो जाते हैं, पूजा गाँव की गद्दियों में उतर आती है।",
+    "hl": "Jab ooche dham barf mein so jaate hain, pooja gaon ki gaddiyon mein utar aati hai."
+  },
+  "summerMonths": [5, 6, 7, 8, 9, 10],
+  "summerTitle": { "en": "The high shrines", "hi": "ऊँचे धाम", "hl": "Ooche dham" },
+  "summerLead": {
+    "en": "This is the yatra season. Kapat dates move every year; check the official portals before you go.",
+    "hi": "यह यात्रा का समय है। कपाट की तिथियाँ हर साल बदलती हैं; चलने से पहले आधिकारिक पोर्टल देखें।",
+    "hl": "Yeh yatra ka samay hai. Kapat ki tithiyan har saal badalti hain; chalne se pehle official portal dekho."
+  },
+
+  "shrines": [
+    { "id": "kedarnath", "name": { "en": "Kedarnath", "hi": "केदारनाथ" }, "lat": 30.7352, "lon": 79.0669, "alt": 3583 },
+    { "id": "badrinath", "name": { "en": "Badrinath", "hi": "बद्रीनाथ" }, "lat": 30.7448, "lon": 79.4911, "alt": 3100 },
+    { "id": "gangotri", "name": { "en": "Gangotri", "hi": "गंगोत्री" }, "lat": 30.9944, "lon": 78.9412, "alt": 3100 },
+    { "id": "yamunotri", "name": { "en": "Yamunotri", "hi": "यमुनोत्री" }, "lat": 30.9999, "lon": 78.4628, "alt": 3293 },
+    { "id": "tungnath", "name": { "en": "Tungnath", "hi": "तुंगनाथ" }, "lat": 30.489, "lon": 79.2171, "alt": 3680 },
+    { "id": "kailash", "name": { "en": "Kailash · Darchen", "hi": "कैलाश · दार्चेन" }, "lat": 30.9833, "lon": 81.2833, "alt": 4670, "fixed": true },
+    { "id": "amarnath", "name": { "en": "Amarnath", "hi": "अमरनाथ" }, "lat": 34.2149, "lon": 75.5008, "alt": 3888 },
+    { "id": "vaishno-devi", "name": { "en": "Vaishno Devi", "hi": "वैष्णो देवी" }, "lat": 33.0299, "lon": 74.9482, "alt": 1585 },
+    { "id": "manikaran", "name": { "en": "Manikaran · Kullu", "hi": "मणिकर्ण · कुल्लू" }, "lat": 32.0273, "lon": 77.3464, "alt": 1760, "fixed": true },
+    { "id": "kalpa", "name": { "en": "Kalpa · Kinnaur", "hi": "कल्पा · किन्नौर" }, "lat": 31.537, "lon": 78.256, "alt": 2960, "fixed": true }
+  ],
+  "weatherTitle": { "en": "Weather at the shrines", "hi": "धामों का मौसम", "hl": "Dhamon ka mausam" },
+  "weatherLead": {
+    "en": "Tap a shrine to read its sky in the panchang above.",
+    "hi": "किसी धाम को चुनें, ऊपर का पंचांग उसी आकाश के अनुसार होगा।",
+    "hl": "Kisi dham par tap karo, upar ka panchang usi aasmaan ke hisaab se hoga."
+  },
+  "loading": { "en": "Listening to the mountain weather…", "hi": "पहाड़ का मौसम पूछ रहे हैं…", "hl": "Pahaad ka mausam pooch rahe hain…" },
+  "estimates": {
+    "en": "Model estimates from a weather model at each shrine’s elevation, not observations and not safety advice. Check IMD and district advisories before travelling.",
+    "hi": "ये मौसम-मॉडल के अनुमान हैं, मापे गए आँकड़े या सुरक्षा-सलाह नहीं। यात्रा से पहले मौसम विभाग और ज़िला प्रशासन की सूचना देखें।",
+    "hl": "Yeh weather model ke andaaze hain, asli reading ya safety salah nahi. Yatra se pehle IMD aur zila prashasan ki advisory dekho."
+  },
+
+  "portals": [
+    {
+      "label": { "en": "Uttarakhand yatra registration", "hi": "उत्तराखंड यात्रा पंजीकरण", "hl": "Uttarakhand yatra registration" },
+      "url": "https://registrationandtouristcare.uk.gov.in/",
+      "host": "registrationandtouristcare.uk.gov.in"
+    },
+    {
+      "label": { "en": "Badrinath–Kedarnath Temple Committee", "hi": "बदरीनाथ–केदारनाथ मंदिर समिति", "hl": "Badrinath–Kedarnath Mandir Samiti" },
+      "url": "https://badrinath-kedarnath.gov.in/",
+      "host": "badrinath-kedarnath.gov.in"
+    },
+    {
+      "label": { "en": "Shri Amarnathji Shrine Board", "hi": "श्री अमरनाथजी श्राइन बोर्ड", "hl": "Shri Amarnathji Shrine Board" },
+      "url": "https://jksasb.nic.in/",
+      "host": "jksasb.nic.in"
+    },
+    {
+      "label": { "en": "Kailash Manasarovar Yatra (MEA)", "hi": "कैलाश मानसरोवर यात्रा (विदेश मंत्रालय)", "hl": "Kailash Manasarovar Yatra (MEA)" },
+      "url": "https://kmy.gov.in/",
+      "host": "kmy.gov.in"
+    }
+  ],
+  "portalsNoteUntil": "2027-02-11T00:00:00+05:30",
+  "portalsNote": {
+    "en": "As of 28 December 2026, no official 2027 yatra or shrine opening dates have been announced. By tradition, Badrinath’s date is declared on Basant Panchami and Kedarnath’s at Ukhimath on Maha Shivaratri. Dates quoted elsewhere before then are estimates.",
+    "hi": "28 दिसंबर 2026 तक 2027 की यात्रा या कपाट खुलने की कोई आधिकारिक तिथि घोषित नहीं हुई है। परंपरा से बदरीनाथ की तिथि वसंत पंचमी पर और केदारनाथ की महाशिवरात्रि पर ऊखीमठ में घोषित होती है। उससे पहले कहीं और लिखी तिथियाँ केवल अनुमान हैं।",
+    "hl": "28 December 2026 tak 2027 ki yatra ya kapat khulne ki koi official tithi ghoshit nahi hui hai. Parampara se Badrinath ki tithi Basant Panchami par aur Kedarnath ki Maha Shivratri par Ukhimath mein ghoshit hoti hai. Usse pehle kahin likhi tareekhein sirf andaaza hain."
+  },
+  "portalsNoteLater": {
+    "en": "Opening dates, registration and advisories change every season. Please rely on the official portals.",
+    "hi": "कपाट की तिथियाँ, पंजीकरण और सूचनाएँ हर साल बदलती हैं। आधिकारिक पोर्टल पर ही भरोसा करें।",
+    "hl": "Kapat ki tareekhein, registration aur advisory har season badalti hain. Official portal par hi bharosa karo."
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "steps": [
+    { "request": "initialize", "params": { "protocolVersion": "2025-11-25", "capabilities": {}, "clientInfo": { "name": "parity", "version": "1" } } },
+    { "notify": "notifications/initialized" },
+    { "call": "awake_status", "times": 101 }
+  ]
+}

@@ -1,0 +1,4 @@
+[env]
+# Where `cargo test` writes the TypeScript types that the web UI is checked against.
+TS_RS_EXPORT_DIR = { value = "types/generated", relative = true }
+TS_RS_LARGE_INT = "number"

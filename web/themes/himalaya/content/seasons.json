@@ -1,0 +1,275 @@
+{
+  "winterSeats": [
+    {
+      "shrine": "kedarnath",
+      "seat": {
+        "en": "Omkareshwar Temple, Ukhimath",
+        "hi": "ओंकारेश्वर मंदिर, ऊखीमठ",
+        "hl": "Omkareshwar Mandir, Ukhimath"
+      },
+      "seatPlace": "ukhimath",
+      "months": [11, 12, 1, 2, 3, 4],
+      "text": {
+        "en": "After the doors close around Bhai Dooj, Kedar’s palanquin walks down to Ukhimath. Winter darshan happens here; the opening date is announced on Mahashivratri.",
+        "hi": "भाई दूज के आसपास कपाट बंद होने पर बाबा केदार की डोली पैदल ऊखीमठ उतरती है। सर्दियों भर दर्शन यहीं होते हैं; कपाट खुलने की तिथि महाशिवरात्रि पर घोषित होती है।",
+        "hl": "Bhai Dooj ke aas-paas kapaat band hote hain aur Baba Kedar ki doli paidal Ukhimath utarti hai. Sardiyon bhar darshan yahin hote hain; kapaat khulne ki tithi Mahashivratri par ghoshit hoti hai."
+      },
+      "tag": "lok"
+    },
+    {
+      "shrine": "badrinath",
+      "seat": {
+        "en": "Pandukeshwar, and Narsingh Temple in Jyotirmath",
+        "hi": "पांडुकेश्वर, और ज्योतिर्मठ का नृसिंह मंदिर",
+        "hl": "Pandukeshwar, aur Jyotirmath ka Narsingh Mandir"
+      },
+      "seatPlace": "pandukeshwar",
+      "months": [11, 12, 1, 2, 3, 4],
+      "text": {
+        "en": "Before the doors close, Badri is wrapped in a ghee-soaked woollen blanket woven by the girls of Mana. Uddhava and Kubera winter at Pandukeshwar; Shankaracharya’s seat rests at Narsingh Temple, Jyotirmath.",
+        "hi": "कपाट बंद होने से पहले बदरीविशाल को माणा की कन्याओं का बुना घी से भीगा ऊनी कंबल ओढ़ाया जाता है। शीतकाल में उद्धव-कुबेर पांडुकेश्वर और शंकराचार्य की गद्दी ज्योतिर्मठ के नृसिंह मंदिर में विराजती है।",
+        "hl": "Kapaat band hone se pehle Badri Vishal ko Mana ki kanyaon ka buna, ghee mein bheega ooni kambal odhaya jaata hai. Sardiyon mein Uddhav-Kuber Pandukeshwar mein aur Shankaracharya ki gaddi Jyotirmath ke Narsingh Mandir mein virajti hai."
+      },
+      "tag": "lok"
+    },
+    {
+      "shrine": "gangotri",
+      "seat": {
+        "en": "Mukhba village",
+        "hi": "मुखबा गाँव",
+        "hl": "Mukhba gaon"
+      },
+      "seatPlace": "mukhba",
+      "months": [11, 12, 1, 2, 3, 4],
+      "text": {
+        "en": "On Annakut the doors close and Ganga’s palanquin comes home to Mukhba, the village her priests call her maternal home, to stay through the winter.",
+        "hi": "अन्नकूट पर कपाट बंद होते हैं और गंगा जी की डोली मुखबा आती है, जिसे यहाँ के पुरोहित माँ गंगा का मायका मानते हैं।",
+        "hl": "Annakut par kapaat band hote hain aur Ganga ji ki doli Mukhba aati hai, jise yahan ke purohit Maa Ganga ka maayka maante hain."
+      },
+      "tag": "lok"
+    },
+    {
+      "shrine": "yamunotri",
+      "seat": {
+        "en": "Kharsali village",
+        "hi": "खरसाली गाँव",
+        "hl": "Kharsali gaon"
+      },
+      "seatPlace": "kharsali",
+      "months": [11, 12, 1, 2, 3, 4],
+      "text": {
+        "en": "On Bhai Dooj, Yamuna’s palanquin walks down to Kharsali, escorted by her brother Shani, whose old temple stands there. She winters in his village.",
+        "hi": "भाई दूज पर माँ यमुना की डोली खरसाली उतरती है; भाई शनिदेव की डोली साथ चलती है, जिनका प्राचीन मंदिर यहीं है। सर्दियाँ माँ भाई के गाँव में बिताती हैं।",
+        "hl": "Bhai Dooj par Maa Yamuna ki doli Kharsali utarti hai; bhai Shani Dev ki doli saath chalti hai, jinka purana mandir yahin hai. Sardiyan Maa bhai ke gaon mein bitaati hain."
+      },
+      "tag": "lok"
+    },
+    {
+      "shrine": "tungnath",
+      "seat": {
+        "en": "Makkumath",
+        "hi": "मक्कूमठ",
+        "hl": "Makkumath"
+      },
+      "months": [11, 12, 1, 2, 3, 4],
+      "text": {
+        "en": "The highest of the Panch Kedar closes with the first cold; Tungnath’s palanquin comes down to Makkumath for winter worship.",
+        "hi": "पंच केदार में सबसे ऊँचा तुंगनाथ ठंड आते ही बंद होता है; डोली शीतकालीन पूजा के लिए मक्कूमठ उतरती है।",
+        "hl": "Panch Kedar mein sabse ooncha Tungnath thand aate hi band hota hai; doli sheetkalin puja ke liye Makkumath utarti hai."
+      },
+      "tag": "lok"
+    },
+    {
+      "shrine": "rudranath",
+      "seat": {
+        "en": "Gopinath Temple, Gopeshwar",
+        "hi": "गोपीनाथ मंदिर, गोपेश्वर",
+        "hl": "Gopinath Mandir, Gopeshwar"
+      },
+      "seatPlace": "gopeshwar",
+      "months": [11, 12, 1, 2, 3, 4],
+      "text": {
+        "en": "When the high meadows freeze, Rudranath’s movable image is carried to Gopinath Temple in Gopeshwar.",
+        "hi": "ऊँचे बुग्याल जमने पर रुद्रनाथ की उत्सव मूर्ति गोपेश्वर के गोपीनाथ मंदिर लाई जाती है।",
+        "hl": "Unche bugyal jamne par Rudranath ki utsav moorti Gopeshwar ke Gopinath Mandir lai jaati hai."
+      },
+      "tag": "lok"
+    },
+    {
+      "shrine": "madhyamaheshwar",
+      "seat": {
+        "en": "Omkareshwar Temple, Ukhimath",
+        "hi": "ओंकारेश्वर मंदिर, ऊखीमठ",
+        "hl": "Omkareshwar Mandir, Ukhimath"
+      },
+      "seatPlace": "ukhimath",
+      "months": [11, 12, 1, 2, 3, 4],
+      "text": {
+        "en": "Madhyamaheshwar, too, winters at Ukhimath, sharing the hearth of the valley with Kedar.",
+        "hi": "मध्यमहेश्वर भी शीतकाल में ऊखीमठ विराजते हैं, केदार के साथ घाटी का आश्रय साझा करते हुए।",
+        "hl": "Madhyamaheshwar bhi sardiyon mein Ukhimath virajte hain, Kedar ke saath ghaati ka aashray saajha karte hue."
+      },
+      "tag": "lok"
+    }
+  ],
+  "tithi": {
+    "4": {
+      "en": "Vinayak Chaturthi: many remember Ganesha before beginning anything new.",
+      "hi": "विनायक चतुर्थी: नया काम शुरू करने से पहले गणेश जी का स्मरण।",
+      "hl": "Vinayak Chaturthi: naya kaam shuru karne se pehle Ganesh ji ka smaran."
+    },
+    "8": {
+      "en": "Shukla Ashtami: the Goddess’s day. Many hill homes light a lamp for Durga and their village Devi.",
+      "hi": "शुक्ल अष्टमी: देवी का दिन। पहाड़ के कई घरों में दुर्गा और ग्राम-देवी के नाम दीप जलता है।",
+      "hl": "Shukla Ashtami: Devi ka din. Pahad ke kai gharon mein Durga aur gram-devi ke naam diya jalta hai."
+    },
+    "11": {
+      "en": "Ekadashi of the waxing moon: a fast or a simple grain-free meal for Vishnu.",
+      "hi": "शुक्ल एकादशी: विष्णु के लिए व्रत या अन्न रहित सादा भोजन।",
+      "hl": "Shukla Ekadashi: Vishnu ke liye vrat ya bina ann ka saada bhojan."
+    },
+    "13": {
+      "en": "Pradosh: the dusk of Trayodashi belongs to Shiva; a lamp at sunset is enough.",
+      "hi": "प्रदोष: त्रयोदशी की साँझ शिव की होती है; सूर्यास्त पर एक दीप ही काफ़ी है।",
+      "hl": "Pradosh: Trayodashi ki saanjh Shiv ki hoti hai; sooraj dhalte ek diya hi kaafi hai."
+    },
+    "14": {
+      "en": "Shukla Chaturdashi: the eve of the full moon; in Bhadrapada it is Anant Chaturdashi.",
+      "hi": "शुक्ल चतुर्दशी: पूर्णिमा से एक दिन पहले; भाद्रपद में यही अनंत चतुर्दशी है।",
+      "hl": "Shukla Chaturdashi: Purnima se ek din pehle; Bhadrapad mein yahi Anant Chaturdashi hai."
+    },
+    "15": {
+      "en": "Purnima: full moon on the snows. A day for river snan, Satyanarayan katha and giving.",
+      "hi": "पूर्णिमा: हिमशिखरों पर पूरा चाँद। नदी-स्नान, सत्यनारायण कथा और दान का दिन।",
+      "hl": "Purnima: barf ki chotiyon par poora chaand. Nadi snan, Satyanarayan katha aur daan ka din."
+    },
+    "19": {
+      "en": "Sankashti Chaturthi: a fast for Ganesha, broken after sighting the moon.",
+      "hi": "संकष्टी चतुर्थी: गणेश जी का व्रत, चंद्र-दर्शन के बाद पारण।",
+      "hl": "Sankashti Chaturthi: Ganesh ji ka vrat, chaand dekhkar paran."
+    },
+    "23": {
+      "en": "Krishna Ashtami: Bhairav’s day, the guardian at the Goddess’s door; in Bhadrapada, Janmashtami.",
+      "hi": "कृष्ण अष्टमी: देवी के द्वारपाल भैरव का दिन; भाद्रपद में यही जन्माष्टमी है।",
+      "hl": "Krishna Ashtami: Devi ke dwarpal Bhairav ka din; Bhadrapad mein yahi Janmashtami hai."
+    },
+    "26": {
+      "en": "Ekadashi of the waning moon: eat light, speak less, remember Hari.",
+      "hi": "कृष्ण एकादशी: हल्का भोजन, कम बोलना, हरि-स्मरण।",
+      "hl": "Krishna Ekadashi: halka bhojan, kam bolna, Hari ka smaran."
+    },
+    "28": {
+      "en": "Pradosh: again the twilight of Trayodashi turns towards Shiva.",
+      "hi": "प्रदोष: त्रयोदशी की गोधूलि फिर शिव की ओर मुड़ती है।",
+      "hl": "Pradosh: Trayodashi ki godhuli phir Shiv ki ore."
+    },
+    "29": {
+      "en": "Masik Shivratri: the dark night before the new moon, kept awake for Shiva. In Phalguna it is Mahashivratri.",
+      "hi": "मासिक शिवरात्रि: अमावस से पहले की अँधेरी रात, शिव के लिए जागरण। फाल्गुन में यही महाशिवरात्रि है।",
+      "hl": "Masik Shivratri: amavas se pehle ki andheri raat, Shiv ke liye jaagran. Phalgun mein yahi Mahashivratri hai."
+    },
+    "30": {
+      "en": "Amavasya: the moonless night for ancestors. Tarpan, charity and quiet.",
+      "hi": "अमावस्या: पितरों की चंद्रहीन रात। तर्पण, दान और शांति।",
+      "hl": "Amavasya: pitron ki bina chaand ki raat. Tarpan, daan aur shaanti."
+    }
+  },
+  "notes": [
+    {
+      "months": [1],
+      "text": {
+        "en": "Deep winter. The high shrines sleep under snow while their deities rest in village seats. Kumaon calls the crows with sweet ghughute on Uttarayani.",
+        "hi": "गहरा जाड़ा। ऊँचे धाम बर्फ़ में सोए हैं और देवता गाँव की गद्दियों में विराजमान हैं। उत्तरायणी पर कुमाऊँ मीठे घुघुतों से कौवों को बुलाता है।",
+        "hl": "Gehra jaada. Unche dham barf mein soye hain aur devta gaon ki gaddiyon mein virajman hain. Uttarayani par Kumaon meethe ghughuton se kauvon ko bulata hai."
+      }
+    },
+    {
+      "months": [2],
+      "text": {
+        "en": "Basant begins to stir. Vasant Panchami fixes Badrinath’s opening; on Mahashivratri, Kedarnath’s date is announced at Ukhimath.",
+        "hi": "वसंत की आहट। वसंत पंचमी पर बदरीनाथ के कपाट खुलने की तिथि तय होती है; महाशिवरात्रि पर ऊखीमठ में केदारनाथ की तिथि घोषित होती है।",
+        "hl": "Vasant ki aahat. Vasant Panchami par Badrinath ke kapaat khulne ki tithi tay hoti hai; Mahashivratri par Ukhimath mein Kedarnath ki tithi ghoshit hoti hai."
+      }
+    },
+    {
+      "months": [3],
+      "text": {
+        "en": "Buransh reddens the slopes and children scatter flowers on doorsteps for Phool Dei. Holi songs fill Kumaon’s courtyards.",
+        "hi": "बुरांश से ढलान लाल हो उठते हैं और बच्चे फूलदेई पर देहरियों में फूल बिखेरते हैं। कुमाऊँ के आँगन होली के गीतों से भर जाते हैं।",
+        "hl": "Buransh se dhalaan laal ho uthte hain aur bachche Phool Dei par dehri par phool bikherte hain. Kumaon ke aangan Holi ke geeton se bhar jaate hain."
+      }
+    },
+    {
+      "months": [4],
+      "text": {
+        "en": "Snow loosens from the high paths. Baisakhi brings Panch Kedar dates; at Akshaya Tritiya (April–May), Yamunotri and Gangotri reopen. Saloor-Dungra dances the Ramman.",
+        "hi": "ऊँचे रास्तों से बर्फ़ पिघलने लगती है। बैसाखी पर पंच केदार की तिथियाँ तय होती हैं; अक्षय तृतीया (अप्रैल–मई) पर यमुनोत्री और गंगोत्री के कपाट खुलते हैं। सलूड़-डुंग्रा में रम्माण होता है।",
+        "hl": "Unche raaston se barf pighalne lagti hai. Baisakhi par Panch Kedar ki tithiyan tay hoti hain; Akshaya Tritiya (April–May) par Yamunotri aur Gangotri ke kapaat khulte hain. Saloor-Dungra mein Ramman hota hai."
+      }
+    },
+    {
+      "months": [5],
+      "text": {
+        "en": "The doors are open and the roads fill with yatris; Manali’s Dhungri fair honours Hidimba. Walk early, rest often, and let the body meet the height.",
+        "hi": "कपाट खुले हैं और रास्ते यात्रियों से भरे हैं; मनाली का ढूँगरी मेला हिडिंबा माता को समर्पित है। सुबह जल्दी चलें, बीच-बीच में रुकें, शरीर को ऊँचाई के साथ ढलने दें।",
+        "hl": "Kapaat khule hain aur raaste yatriyon se bhare hain; Manali ka Dhungri mela Hidimba mata ko samarpit hai. Subah jaldi chalein, beech-beech mein rukein, shareer ko unchai ke saath dhalne dein."
+      }
+    },
+    {
+      "months": [6],
+      "text": {
+        "en": "Ganga Dussehra remembers the river’s descent; Kashmiri Pandits gather at Kheer Bhawani. Shepherds climb to the high pastures before the rains.",
+        "hi": "गंगा दशहरा पर नदी के अवतरण का स्मरण होता है; कश्मीरी पंडित खीर भवानी में जुटते हैं। बारिश से पहले चरवाहे ऊँचे बुग्यालों की ओर चढ़ते हैं।",
+        "hl": "Ganga Dussehra par nadi ke avataran ka smaran hota hai; Kashmiri Pandit Kheer Bhawani mein jutte hain. Baarish se pehle charwahe unche bugyalon ki ore chadhte hain."
+      }
+    },
+    {
+      "months": [7],
+      "text": {
+        "en": "Monsoon: slopes slide, rivers roar. Harela blesses every head with green shoots, and the Amarnath yatra season arrives. Check roads before every step.",
+        "hi": "मानसून: पहाड़ दरकते हैं, नदियाँ गरजती हैं। हरेले के हरे तिनके हर सिर को आशीष देते हैं और अमरनाथ यात्रा का मौसम आता है। हर कदम से पहले रास्ते की ख़बर लें।",
+        "hl": "Monsoon: pahad darakte hain, nadiyan garajti hain. Harele ke hare tinke har sir ko aashirwad dete hain aur Amarnath yatra ka mausam aata hai. Har kadam se pehle raaste ki khabar lein."
+      }
+    },
+    {
+      "months": [8],
+      "text": {
+        "en": "Shravan and Bhadon: Shiva’s month and the Goddess’s homecoming. Ghee Sankranti, the Bagwal at Devidhura, and the Manimahesh yatra climbing out of Chamba.",
+        "hi": "श्रावण और भादों: शिव का महीना और देवी के मायके आने का समय। घी संक्रांति, देवीधुरा की बग्वाल और चंबा से ऊपर चढ़ती मणिमहेश यात्रा।",
+        "hl": "Shravan aur Bhadon: Shiv ka mahina aur Devi ke maayke aane ka samay. Ghee Sankranti, Devidhura ki Bagwal aur Chamba se upar chadhti Manimahesh yatra."
+      }
+    },
+    {
+      "months": [9],
+      "text": {
+        "en": "Rains thin out and brahma kamal opens in the high meadows. Nandashtami honours the daughter of the hills.",
+        "hi": "बारिश थमती है और ऊँचे बुग्यालों में ब्रह्मकमल खिलते हैं। नंदाष्टमी पर पहाड़ की बेटी का पूजन होता है।",
+        "hl": "Baarish thamti hai aur unche bugyalon mein brahma kamal khilte hain. Nandashtami par pahad ki beti ka poojan hota hai."
+      }
+    },
+    {
+      "months": [10],
+      "text": {
+        "en": "The clearest skies of the year. Navratri, Kullu Dussehra and Deepawali; after it, the high doors begin to close for winter.",
+        "hi": "साल का सबसे साफ़ आसमान। नवरात्रि, कुल्लू दशहरा और दीपावली; उसके बाद ऊँचे धामों के कपाट बंद होने लगते हैं।",
+        "hl": "Saal ka sabse saaf aasman. Navratri, Kullu Dussehra aur Deepawali; uske baad unche dhamon ke kapaat band hone lagte hain."
+      }
+    },
+    {
+      "months": [11],
+      "text": {
+        "en": "Deities walk down to their winter seats. Garhwal whirls bhailo torches on Igas, and the Pandav Lila drums begin in many villages.",
+        "hi": "देवता अपनी शीतकालीन गद्दियों में उतरते हैं। इगास पर गढ़वाल में भैलो घूमते हैं और कई गाँवों में पांडव लीला के ढोल बज उठते हैं।",
+        "hl": "Devta apni sheetkalin gaddiyon mein utarte hain. Igas par Garhwal mein bhailo ghoomte hain aur kai gaon mein Pandav Lila ke dhol baj uthte hain."
+      }
+    },
+    {
+      "months": [12],
+      "text": {
+        "en": "Quiet season: snow on the passes, fire in the hearth. Kumaon begins baithki Holi on the first Sunday of Paush, some valleys keep Budhi Diwali, and Kalpeshwar alone of the Panch Kedar stays open.",
+        "hi": "सन्नाटे का मौसम: दर्रों पर बर्फ़, चूल्हे में आग। कुमाऊँ में पूस के पहले इतवार से बैठकी होली शुरू होती है, कुछ घाटियाँ बूढ़ी दीवाली मनाती हैं, और पंच केदार में केवल कल्पेश्वर खुला रहता है।",
+        "hl": "Sannate ka mausam: darron par barf, choolhe mein aag. Kumaon mein Paush ke pehle itwaar se baithki Holi shuru hoti hai, kuch ghaatiyan Budhi Diwali manaati hain, aur Panch Kedar mein sirf Kalpeshwar khula rehta hai."
+      }
+    }
+  ]
+}

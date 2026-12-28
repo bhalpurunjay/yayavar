@@ -1,0 +1,15 @@
+{
+  "platforms": ["win32", "darwin"],
+  "steps": [
+    { "request": "initialize", "params": { "protocolVersion": "2025-11-25", "capabilities": {}, "clientInfo": { "name": "parity", "version": "1" } } },
+    { "notify": "notifications/initialized" },
+    { "call": "awake_status" },
+    { "call": "keep_awake", "args": { "minutes": 5, "reason": "  a long\tbuild\n " } },
+    { "call": "awake_status" },
+    { "call": "keep_awake" },
+    { "call": "keep_awake", "args": { "minutes": 1440, "reason": "   " } },
+    { "call": "allow_sleep" },
+    { "call": "allow_sleep" },
+    { "call": "awake_status" }
+  ]
+}

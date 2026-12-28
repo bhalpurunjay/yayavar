@@ -1,0 +1,137 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  CARGO_INCREMENTAL: 0
+  CARGO_TERM_COLOR: always
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.15.1
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Content checks
+        run: npm run content
+      - name: Smoke test under the CSP
+        if: ${{ !cancelled() }}
+        run: npm run smoke
+      - name: Lint
+        if: ${{ !cancelled() }}
+        run: npm run lint
+      - name: Type check
+        if: ${{ !cancelled() }}
+        run: npm run typecheck
+
+  core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.15.1
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: cargo fmt --all --check
+      - run: cargo clippy -p yayavar-core -p yayavar-platform -p yayavar-mcp --all-targets --locked -- -D warnings
+      - run: cargo test -p yayavar-core -p yayavar-platform -p yayavar-mcp --locked
+      - name: Generated types are up to date
+        run: |
+          changes=$(git status --porcelain types/generated)
+          if [ -n "$changes" ]; then
+            echo "$changes"
+            git --no-pager diff types/generated
+            exit 1
+          fi
+      - name: MCP replies match the golden ones
+        run: |
+          cargo build -p yayavar-mcp --example mcp --locked
+          node tools/mcp-parity.js target/debug/examples/mcp
+      - uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
+
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            exe: .exe
+            tauri: --bundles nsis
+            binary: target/release/Yayavar.exe
+            artifacts: |
+              target/release/Yayavar.exe
+              target/release/bundle/nsis/*.exe
+          - os: macos-latest
+            exe: ''
+            tauri: --target universal-apple-darwin --bundles app,dmg
+            binary: target/universal-apple-darwin/release/bundle/macos/Yayavar.app/Contents/MacOS/Yayavar
+            artifacts: target/universal-apple-darwin/release/bundle/dmg/*.dmg
+    runs-on: ${{ matrix.os }}
+    env:
+      # The power requests must show up in the system's own list; the check may not be skipped here.
+      YAYAVAR_REQUIRE_OS_CHECKS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.15.1
+          cache: npm
+      - run: rustup toolchain install
+      - name: Add the universal macOS targets
+        if: runner.os == 'macOS'
+        run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: npm ci
+      - run: cargo clippy -p yayavar-core -p yayavar-platform -p yayavar-mcp --all-targets --locked -- -D warnings
+      - run: cargo clippy -p yayavar-desktop --lib --locked -- -D warnings
+      - run: cargo test -p yayavar-core -p yayavar-platform -p yayavar-mcp --locked
+      # A Windows test binary gets no common-controls manifest, so the shell's test runs on macOS.
+      - name: Shell tests
+        if: runner.os == 'macOS'
+        run: cargo test -p yayavar-desktop --lib --locked
+      - name: MCP replies match the golden ones
+        run: |
+          cargo build -p yayavar-mcp --example mcp --locked
+          node tools/mcp-parity.js target/debug/examples/mcp${{ matrix.exe }}
+      - name: Build the C# launcher
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: call build.cmd
+      - name: MCP replies match the C# server
+        if: runner.os == 'Windows'
+        run: node tools/mcp-parity.js target/debug/examples/mcp.exe --reference=Yayavar.exe
+      - name: Build the app
+        run: npm run tauri -- build ${{ matrix.tauri }}
+      - name: MCP replies of the built app
+        run: node tools/mcp-parity.js ${{ matrix.binary }} ${{ runner.os == 'Windows' && '--reference=Yayavar.exe' || '' }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Yayavar-${{ runner.os }}
+          path: ${{ matrix.artifacts }}
+          if-no-files-found: error
