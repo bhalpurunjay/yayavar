@@ -53,8 +53,19 @@ Moods: `brahma dawn day dusk night diya walk mountain river silence`. Verify San
 ## `media/media.json`
 
 ```
-{ "photos": [ { "id", "file": "media/photos/x.jpg", "title", "place"?, "times": ["brahma|dawn|day|dusk|night"],
+{ "photos": [ { "id", "file": "media/photos/x.jpg", "title", "place"?, "custom"?, "times": ["brahma|dawn|day|dusk|night"],
                 "focal": [x, y], "author", "license", "licenseUrl", "sourceUrl", "changes" } ],
   "art":    [ { ...same fields, "subject": {en,hi,hl} } ] }
 ```
-Paths are relative to the theme folder; `focal` is the subject's position from 0 to 1.
+Paths are relative to the theme folder; `focal` is the subject's position from 0 to 1. `custom` (a custom's id)
+puts the picture on that custom's card; other cards may use a picture with the same `place`.
+
+## `content/ui-<view>.json`
+
+Theme words for one view (`ui-darshan`, `ui-yatra`, `ui-lok`, `ui-aaj`): `{ "key": {en,hi,hl} }`. A view still
+works without its file. `ui-lok.json` also has:
+
+- `calendar`: 12 entries, January first, each `{ "lunar", "season", "line" }` (all `{en,hi,hl}`), for the
+  twelve-month scroll
+- `chapter.<group>`: a line introducing that group of customs
+- `heading.<section>`: `{ "hi" }`, the Devanagari heading of a detail-sheet section

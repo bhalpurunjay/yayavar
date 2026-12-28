@@ -68,7 +68,7 @@ export function createPaths(root, { ctx, tr, onSelect, onStop, onExit, onToggle,
       return;
     }
     body.replaceChildren(el('ul', { class: 'yt-route-list' }, routes.map((r) => el('li', {},
-      el('button', { type: 'button', class: 'yt-route', style: `--c:${r.color || '#f6c15b'}`, onclick: () => pick(() => onSelect(r.id)) },
+      el('button', { type: 'button', class: 'yt-route', css: { '--c': r.color || '#f6c15b' }, onclick: () => pick(() => onSelect(r.id)) },
         el('span', { class: 'yt-route-name' }, el('b', { text: ctx.t(r.name) }), el('small', { text: tr('stops', { n: r.stops.filter((s) => places.has(s)).length }) })),
         el('span', { class: 'yt-route-intro', text: ctx.t(r.intro) }))))));
   }
@@ -76,11 +76,11 @@ export function createPaths(root, { ctx, tr, onSelect, onStop, onExit, onToggle,
   function renderJourney() {
     const { route, stops, index } = journey;
     body.replaceChildren(
-      el('div', { class: 'yt-route-head', style: `--c:${route.color || '#f6c15b'}` },
+      el('div', { class: 'yt-route-head', css: { '--c': route.color || '#f6c15b' } },
         el('button', { type: 'button', class: 'yt-back', onclick: () => onExit() }, icon('back'), tr('allPaths')),
         el('h3', { text: ctx.t(route.name) }),
         el('p', { text: ctx.t(route.intro) })),
-      el('ol', { class: 'yt-stoplist', style: `--c:${route.color || '#f6c15b'}` },
+      el('ol', { class: 'yt-stoplist', css: { '--c': route.color || '#f6c15b' } },
         el('li', {}, el('button', { type: 'button', 'aria-current': index < 0 ? 'step' : null, onclick: () => pick(() => onStop(-1)) },
           el('i', { text: '✦' }), el('span', {}, tr('wholePath')))),
         stops.map((p, i) => el('li', { class: i < index ? 'done' : null }, el('button', {

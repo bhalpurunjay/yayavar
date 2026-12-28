@@ -43,7 +43,7 @@ function patternArt(groupKey, id = groupKey, fit = 'slice') {
   const hue = Math.floor(random() * 360);
   const gradient = `lok-plain-${++uid}`;
   const rings = 3 + Math.floor(random() * 3);
-  return s('svg', { viewBox: fit === 'meet' ? '0 20 400 360' : '0 0 400 300', preserveAspectRatio: `xMidYMid ${fit}`, 'aria-hidden': 'true', class: 'lok-art' },
+  return s('svg', { viewBox: '0 0 400 300', preserveAspectRatio: `xMidYMid ${fit}`, 'aria-hidden': 'true', class: 'lok-art' },
     s('defs', {}, s('linearGradient', { id: gradient, x1: 0, y1: 0, x2: 1, y2: 1 },
       s('stop', { offset: 0, 'stop-color': `hsl(${hue} 38% 30%)` }), s('stop', { offset: 1, 'stop-color': `hsl(${(hue + 40) % 360} 42% 14%)` }))),
     s('rect', { x: -800, y: -800, width: 2000, height: 1900, fill: `url(#${gradient})` }),
@@ -60,4 +60,20 @@ function cornerOrnament() {
     s('path', { d: 'M2 46V14C2 7 7 2 14 2h32', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.4 }));
 }
 
-export const PLAIN_ART = { heroArt, patternArt, cornerOrnament };
+/** A year of plain skies over one far ridge; a theme paints a richer one. */
+function barahmasa(order) {
+  const width = order.length * 360;
+  const hues = order.map((m) => (230 + m * 30) % 360);
+  const id = `lok-plain-${++uid}`;
+  const random = rng(12);
+  let ridge = 'M0 220';
+  for (let x = 90; x <= width; x += 90) ridge += `L${x} ${(x / 90) % 2 ? 130 + random() * 50 : 200 + random() * 20}`;
+  const node = s('svg', { viewBox: `0 0 ${width} 300`, preserveAspectRatio: 'none', 'aria-hidden': 'true' },
+    s('defs', {}, s('linearGradient', { id, x1: 0, y1: 0, x2: 1, y2: 0 },
+      hues.map((hue, i) => s('stop', { offset: (i + 0.5) / order.length, 'stop-color': `hsl(${hue} 32% 34%)` })))),
+    s('rect', { width, height: 300, fill: `url(#${id})` }),
+    s('path', { d: `${ridge}V300H0Z`, fill: '#141a36' }));
+  return [{ node, depth: 0 }];
+}
+
+export const PLAIN_ART = { heroArt, patternArt, cornerOrnament, barahmasa };

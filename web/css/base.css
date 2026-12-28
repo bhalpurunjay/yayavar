@@ -1,4 +1,7 @@
-@font-face { font-family: 'Yatra One'; src: url('../fonts/YatraOne-Regular.ttf') format('truetype'); font-display: swap; }
+/* Yatra One hides the anusvara before an ि syllable (मंदिर reads मदिर), so it draws only Latin; Devanagari
+   falls through to Tiro. The "Yatra One Brand" face is for fixed brand strings without that pattern. */
+@font-face { font-family: 'Yatra One'; src: url('../fonts/YatraOne-Regular.ttf') format('truetype'); font-display: swap; unicode-range: U+0000-024F, U+2000-22FF; }
+@font-face { font-family: 'Yatra One Brand'; src: url('../fonts/YatraOne-Regular.ttf') format('truetype'); font-display: swap; }
 @font-face { font-family: 'Tiro Devanagari Sanskrit'; src: url('../fonts/TiroDevanagariSanskrit-Regular.ttf') format('truetype'); font-display: swap; }
 @font-face { font-family: 'Noto Sans Devanagari'; src: url('../fonts/NotoSansDevanagari-Variable.ttf') format('truetype'); font-weight: 100 900; font-display: swap; }
 
@@ -17,7 +20,8 @@
   --radius: 18px;
   --bar: 76px;
   --ease: cubic-bezier(.2, .8, .2, 1);
-  --font-display: 'Yatra One', 'Noto Sans Devanagari', 'Nirmala UI', serif;
+  --font-display: 'Yatra One', 'Tiro Devanagari Sanskrit', 'Noto Sans Devanagari', 'Nirmala UI', serif;
+  --font-brand: 'Yatra One Brand', var(--font-display);
   --font-verse: 'Tiro Devanagari Sanskrit', 'Nirmala UI', serif;
   --font-body: 'Noto Sans Devanagari', 'Nirmala UI', 'Segoe UI', sans-serif;
   color-scheme: dark;
@@ -29,6 +33,8 @@ body { background: var(--night); color: var(--snow); font-family: var(--font-bod
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+/* Letter-spacing breaks Devanagari's headline stroke: mark Devanagari text with lang="hi" or "sa". */
+html[lang="hi"] *, [lang="hi"], [lang="sa"] { letter-spacing: normal !important; }
 
 #stage { position: fixed; inset: 0; }
 .view { position: absolute; inset: 0; overflow: hidden; }
@@ -44,7 +50,7 @@ a { color: inherit; }
 .brand { display: flex; align-items: center; gap: 10px; justify-self: start; text-decoration: none; }
 .brand-mark { width: 38px; height: 38px; filter: drop-shadow(0 0 10px rgba(246, 193, 91, .45)); }
 .brand-text { display: flex; flex-direction: column; }
-.brand-name { font: 28px/1.05 var(--font-display); text-shadow: 0 2px 18px rgba(0, 0, 0, .55); }
+.brand-name { font: 28px/1.05 var(--font-brand); text-shadow: 0 2px 18px rgba(0, 0, 0, .55); }
 .brand-sub { font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; opacity: .75; }
 
 #tabs {
@@ -55,7 +61,7 @@ a { color: inherit; }
   display: flex; flex-direction: column; align-items: center; min-width: 96px; padding: 3px 18px 5px;
   border-radius: 999px; text-decoration: none; transition: background .45s var(--ease), color .45s var(--ease);
 }
-#tabs a b { font: 17px/1.35 var(--font-display); }
+#tabs a b { font: 17px/1.35 var(--font-brand); }
 #tabs a span { font-size: 9.5px; letter-spacing: .2em; text-transform: uppercase; opacity: .68; }
 /* In Hindi the caption would only repeat the Devanagari title. */
 html[lang="hi"] #tabs a span { display: none; }

@@ -65,8 +65,8 @@ export async function mount(root, ctx) {
   const hint = el('p', { class: 'yt-hint', 'aria-hidden': 'true' });
   const needle = el('span', { class: 'yt-needle', 'aria-hidden': 'true' }, el('b', { text: 'उ' }));
   const northButton = el('button', { type: 'button', class: 'yt-compass', onclick: () => faceNorth() }, needle);
-  const zoomIn = el('button', { type: 'button', class: 'yt-zoom', onclick: () => { stopSpin(); camera.zoomBy(0.6); } }, '+');
-  const zoomOut = el('button', { type: 'button', class: 'yt-zoom', onclick: () => { stopSpin(); camera.zoomBy(1.65); } }, '−');
+  const zoomIn = el('button', { type: 'button', class: 'yt-zoom', onclick: () => zoom(0.6) }, '+');
+  const zoomOut = el('button', { type: 'button', class: 'yt-zoom', onclick: () => zoom(1.65) }, '−');
   const home = el('button', { type: 'button', class: 'yt-overview', onclick: () => overview() },
     el('span', { 'aria-hidden': 'true', text: art?.overviewGlyph || '◎' }));
   const controls = el('div', { class: 'yt-tools glass' }, northButton, zoomIn, zoomOut, home);
@@ -95,10 +95,12 @@ export async function mount(root, ctx) {
   const abort = new AbortController();
   data.onSnowing = (id) => { snowingAt = id; dirty = true; };
 
-  const fail = (message) => {
+  let failure = null;
+  const fail = (key) => {
+    failure = key;
     loading.classList.add('failed');
     loading.classList.remove('done');
-    loadingText.textContent = message;
+    loadingText.textContent = tr(key);
   };
 
   let engine = null;
@@ -108,8 +110,8 @@ export async function mount(root, ctx) {
     console.error(error);
   }
   if (!engine) {
-    fail(tr('errWebgl'));
-    return { show() {}, hide() {}, setLang() {} };
+    fail('errWebgl');
+    return { show() {}, hide() {}, setLang() { loadingText.textContent = tr(failure); } };
   }
 
   const camera = createCamera(canvas, {
@@ -167,14 +169,19 @@ export async function mount(root, ctx) {
       .filter((r) => r && r.height && r.top < height / 3).map((r) => r.bottom));
     root.style.setProperty('--yt-top', `${Math.round(header)}px`);
     const dock = compact ? dockProbe.offsetHeight : 0;
+    // The phone sheet leaves this much room under the header, so the journey bar always fits there.
+    const barSpace = compact && journey ? paths.bar.offsetHeight + 16 : 0;
+    root.style.setProperty('--yt-bar-space', `${barSpace}px`);
     const panel = paths.panel;
     let left = 0, right = 0, bottom = 0;
     if (compact) {
       // The card is a bottom sheet (its height includes the dock); journey controls ride on top of it.
-      const sheet = card.open ? card.element.offsetHeight : 0;
+      // A full sheet may still be growing: aim the controls at its final height so they rise with it.
+      const full = card.element.dataset.sheet === 'full' && !card.element.classList.contains('dragging');
+      const sheet = !card.open ? 0 : full ? height - Math.round(header) - barSpace : card.element.offsetHeight;
       const raised = Math.max(dock, sheet);
       root.style.setProperty('--yt-sheet', `${raised - dock}px`);
-      bottom = raised + (journey ? paths.bar.offsetHeight + 16 : 0);
+      bottom = raised + barSpace;
     } else {
       left = panel.classList.contains('collapsed') ? 0 : panel.offsetLeft + panel.offsetWidth;
       right = card.open ? width - card.element.offsetLeft : 0;
@@ -266,9 +273,14 @@ export async function mount(root, ctx) {
     return { x, z, pitch: pitch * DEG, dist: dist * (tall ? tallScale : 1), yaw: (tall ? tallYaw : yaw) * DEG };
   }
 
+  /**
+   * @param {any} place
+   * @param {{ instant?: boolean }} [options]
+   */
   function flyToPlace(place, { instant } = {}) {
     if (!ready) return;
     stopSpin();
+    pausePlay();
     camera.flyTo(placeViewParams(place), { instant: instant || ctx.reducedMotion(), onDone: () => startSpin() });
     dirty = true;
   }
@@ -276,7 +288,7 @@ export async function mount(root, ctx) {
   function openPlace(place, opts) {
     selected = place;
     labels.setSelected(place.id);
-    card.show(place, journeyInfo());
+    card.show(place, journeyInfo(place));
     layoutDirty = true;
     flyToPlace(place, opts);
     updateMarkers();
@@ -333,8 +345,10 @@ export async function mount(root, ctx) {
 
   /* ---------- journeys ---------- */
 
-  const journeyInfo = () => (journey && journey.index >= 0
-    ? { name: ctx.t(journey.route.name), color: journey.route.color || '#f6c15b', index: journey.index, total: journey.stops.length }
+  // Only the current stop's card carries the "stop N of M" tag (not e.g. its winter seat).
+  const journeyInfo = (place) => (journey && journey.stops[journey.index]?.id === place.id
+    // The name stays in all languages here; the card translates it at render time.
+    ? { name: journey.route.name, color: journey.route.color || '#f6c15b', index: journey.index, total: journey.stops.length }
     : null);
 
   function startRoute(routeId, placeId) {
@@ -361,6 +375,7 @@ export async function mount(root, ctx) {
     else frameRoute();
   }
 
+  /** @param {{ keepView?: boolean }} [options] */
   function exitJourney({ keepView } = {}) {
     if (!journey) return;
     pausePlay();
@@ -484,6 +499,10 @@ export async function mount(root, ctx) {
     return params;
   }
 
+  /**
+   * @param {number} i
+   * @param {{ direct?: boolean }} [options]
+   */
   function goStop(i, { direct } = {}) {
     if (!journey) return;
     const from = journey.index;
@@ -504,7 +523,7 @@ export async function mount(root, ctx) {
     const place = journey.stops[i];
     selected = place;
     labels.setSelected(place.id);
-    card.show(place, journeyInfo());
+    card.show(place, journeyInfo(place));
     layoutDirty = true;
     updateMarkers();
     const view = stopView(i);
@@ -570,8 +589,16 @@ export async function mount(root, ctx) {
     dirty = true;
   }
 
+  // Any camera shortcut replaces a journey flight (and its arrival step), so playback pauses.
+  function zoom(factor) {
+    stopSpin();
+    pausePlay();
+    camera.zoomBy(factor);
+  }
+
   function faceNorth() {
     stopSpin();
+    pausePlay();
     camera.flyTo({ yaw: 0 }, { duration: 900, instant: ctx.reducedMotion() });
   }
 
@@ -595,8 +622,8 @@ export async function mount(root, ctx) {
       const dy = key === 'ArrowUp' ? -1 : key === 'ArrowDown' ? 1 : 0;
       if (event.shiftKey) camera.nudge({ panX: -dx * 90, panY: -dy * 90 });
       else camera.nudge({ yaw: dx * 0.16, pitch: -dy * 0.09 });
-    } else if (key === '+' || key === '=') camera.zoomBy(0.7);
-    else if (key === '-' || key === '_') camera.zoomBy(1.42);
+    } else if (key === '+' || key === '=') zoom(0.7);
+    else if (key === '-' || key === '_') zoom(1.42);
     else if (key === 'Home' || key === '0') overview();
     else if (key === 'n' || key === 'N') faceNorth();
     else if (key === 'Escape' && !document.body.classList.contains('mauna')) {
@@ -840,7 +867,7 @@ export async function mount(root, ctx) {
     } catch (error) {
       if (abort.signal.aborted) return;
       console.error(error);
-      fail(tr('errTerrain'));
+      fail('errTerrain');
     }
   }
 
@@ -861,7 +888,7 @@ export async function mount(root, ctx) {
       button.title = tr(key);
       button.setAttribute('aria-label', tr(key));
     }
-    if (!ready && !loading.classList.contains('failed')) loadingText.textContent = tr('loading');
+    loadingText.textContent = tr(failure || 'loading');
   }
 
   labels.setLang(ctx.lang());

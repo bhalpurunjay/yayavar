@@ -8,8 +8,10 @@ export function el(tag, props, ...children) {
     if (value == null || value === false) continue;
     if (key === 'class') node.className = value;
     else if (key === 'text') node.textContent = value;
-    else if (key === 'style') node.style.cssText = value;
-    else if (key.startsWith('on')) node.addEventListener(key.slice(2), value);
+    // Set through the CSSOM: the desktop CSP blocks inline style attributes.
+    else if (key === 'css') {
+      for (const [property, v] of Object.entries(value)) node.style.setProperty(property, v);
+    } else if (key.startsWith('on')) node.addEventListener(key.slice(2), value);
     else node.setAttribute(key, value === true ? '' : value);
   }
   node.append(...children.flat().filter((c) => c != null && c !== false));
@@ -24,7 +26,6 @@ export function createCard(root, { ctx, tr, data, onClose, onRoute, onGoto, onFl
   panel.append(handle, closeButton, scroll);
   root.append(panel);
   let current = null, journey = null, token = 0;
-  let abort = new AbortController();
   const compact = matchMedia('(max-width: 700px)');
 
   /* ---------- bottom sheet (phones) ---------- */
@@ -152,7 +153,7 @@ export function createCard(root, { ctx, tr, data, onClose, onRoute, onGoto, onFl
       const [fx = 0.5, fy = 0.5] = item.focal || [];
       const img = el('img', {
         src: ctx.asset(item.file), alt: item.title || t(place.name), decoding: 'async',
-        style: `object-position:${fx * 100}% ${fy * 100}%`,
+        css: { 'object-position': `${fx * 100}% ${fy * 100}%` },
       });
       img.addEventListener('load', () => img.classList.add('ready'), { once: true });
       img.addEventListener('error', () => { figure.classList.add('generated'); drawSkyline(); }, { once: true });
@@ -197,7 +198,7 @@ export function createCard(root, { ctx, tr, data, onClose, onRoute, onGoto, onFl
       el('span', { title: tr('sunrise') }, '↑ ', clock(rise)), el('span', { title: tr('sunset') }, '↓ ', clock(set))));
     if (ctx.online()) {
       const mine = token;
-      weatherFor(place, abort.signal).then((w) => {
+      weatherFor(place).then((w) => {
         if (mine !== token || w.temperature == null) return;
         const kind = weatherKind(w.code);
         const icon = { clear: '☀', cloud: '☁', fog: '≋', snow: '❄', storm: '⚡', rain: '☂' }[kind];
@@ -214,8 +215,6 @@ export function createCard(root, { ctx, tr, data, onClose, onRoute, onGoto, onFl
 
   function render() {
     token++;
-    abort.abort();
-    abort = new AbortController();
     const place = current;
     const name = place.name || {};
     const primary = ctx.lang() === 'en' ? name.en : name.hi || name.en;
@@ -233,7 +232,7 @@ export function createCard(root, { ctx, tr, data, onClose, onRoute, onGoto, onFl
 
     scroll.replaceChildren(...[
       hero(place),
-      journey ? el('p', { class: 'yt-journey-tag' }, el('i', { style: `background:${journey.color}` }), `${journey.name} · ${tr('stopOf', { i: journey.index + 1, n: journey.total })}`) : null,
+      journey ? el('p', { class: 'yt-journey-tag' }, el('i', { css: { background: journey.color } }), `${t(journey.name)} · ${tr('stopOf', { i: journey.index + 1, n: journey.total })}`) : null,
       el('header', { class: 'yt-title' },
         el('p', { class: 'yt-kind', text: [kindName, altitude].filter(Boolean).join(' · ') }),
         el('h2', { text: primary || place.id }),
@@ -252,7 +251,7 @@ export function createCard(root, { ctx, tr, data, onClose, onRoute, onGoto, onFl
         el('b', { text: t(c.name) }), c.when ? el('span', { text: t(c.when) }) : null, tag(c.tag)))),
       section(tr('onPaths'), routes.length ? el('div', { class: 'yt-paths-chips' }, routes.map((r) => el('button', {
         type: 'button', class: 'chip', onclick: () => onRoute(r.id, place.id),
-      }, el('i', { style: `background:${r.color || '#f6c15b'}` }), t(r.name)))) : null),
+      }, el('i', { css: { background: r.color || '#f6c15b' } }), t(r.name)))) : null),
       section(tr('links'), place.links?.length ? el('ul', { class: 'yt-links' }, place.links.map((l) => el('li', {}, el('a', { href: l.url, text: `${l.label} ↗` })))) : null),
       el('button', { type: 'button', class: 'chip yt-fly', onclick: () => onFly(place) }, tr('flyHere')),
     ].filter(Boolean));
@@ -287,8 +286,6 @@ export function createCard(root, { ctx, tr, data, onClose, onRoute, onGoto, onFl
       panel.hidden = true;
       current = null;
       token++;
-      abort.abort();
-      abort = new AbortController();
     },
   };
 }
