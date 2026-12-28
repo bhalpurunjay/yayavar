@@ -76,7 +76,8 @@ pub enum Event { Tick(Intent, Observation), Applied(Assertions),
 pub enum Command { Reset, Apply(Assertions), QueryHolders, Lock, Notify(Notice) }
 ```
 
-Behaviour follows `src/Controller.cs`; idle is `now_tick.wrapping_sub(last_tick) / 1000`. Each tick (every second, and at once when intent changes):
+Behaviour follows `src/Controller.cs`; idle is `now_tick.wrapping_sub(last_tick) / 1000`, and a difference above
+`i32::MAX` counts as zero (input can arrive after the tick is read, so read the last input first). Each tick (every second, and at once when intent changes):
 
 1. Gap, power-source change or unlock → `Reset`.
 2. `last_tick` changed (new input, as in C#): if idle had reached 180 s → `Reset`; clear `held_this_spell`, `lock_decided` and lock retries.
@@ -120,7 +121,7 @@ pub trait Session {
 | Input, lock state | `GetLastInputInfo`, `GetTickCount`; `WTSQuerySessionInformationW(WTSSessionInfoEx)` | |
 | Holders, lock | `CallNtPowerInformation(SystemExecutionState)` for `ES_DISPLAY_REQUIRED`; `LockWorkStation` | |
 | Power source | `GetSystemPowerStatus` | `IOPSCopyPowerSourcesInfo`, `IOPSGetPowerSourceDescription` |
-| Lock limit | port `LockPolicySeconds()` from `src/Power.cs` using `windows-registry` (saturating minutes × 60; smallest non-zero) | |
+| Lock limit | port `LockPolicySeconds()` from `src/Power.cs` using `windows-registry` (saturating minutes × 60; smallest non-zero). Screensaver values are overridden one by one: read each from the policy key first, then the user key | |
 
 ## IPC
 

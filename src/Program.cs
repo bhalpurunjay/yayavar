@@ -19,7 +19,7 @@ namespace Yayavar
 {
     internal sealed class Options
     {
-        public int Port;
+        public int? Port; // --port; null means the default port
         public string Token;
         public bool NoWindow;
         public bool Quit;
@@ -56,6 +56,7 @@ namespace Yayavar
         private const string SingletonName = @"Local\YayavarSingleton";
         private const string OpenSignalName = @"Local\YayavarOpen";
         private const string QuitSignalName = @"Local\YayavarQuit";
+        private const int DefaultPort = 41108;
 
         [STAThread]
         private static int Main(string[] args)
@@ -93,11 +94,10 @@ namespace Yayavar
                 using (Controller controller = new Controller(settings, new PowerRequests(), new WindowsSession(), Application.ProductVersion))
                 using (WebServer server = new WebServer(new Api(controller, token, Path.Combine(AppPaths.Web, "themes")), AppPaths.Web))
                 {
-                    try { server.Start(options.Port); }
-                    catch (SocketException ex)
+                    SocketException failure = Listen(server, options.Port);
+                    if (failure != null)
                     {
-                        Log.Write("could not listen on port " + options.Port + ": " + ex.Message);
-                        if (!options.NoWindow) MessageBox.Show("Yayavar could not start: " + ex.Message, "Yayavar");
+                        if (!options.NoWindow) MessageBox.Show("Yayavar could not start: " + failure.Message, "Yayavar");
                         return 2;
                     }
                     Log.Write("Yayavar " + Application.ProductVersion + " started (pid " + Process.GetCurrentProcess().Id + "), serving 127.0.0.1:" + server.Port);
@@ -112,6 +112,27 @@ namespace Yayavar
             }
             Log.Write("stopped");
             return 0;
+        }
+
+        // The UI's saved settings belong to its origin, port included, so the port stays the same between
+        // launches; only when the default is unavailable is a random one used. --port is used as given.
+        private static SocketException Listen(WebServer server, int? requested)
+        {
+            SocketException failure = null;
+            foreach (int port in requested.HasValue ? new[] { requested.Value } : new[] { DefaultPort, 0 })
+            {
+                try
+                {
+                    server.Start(port);
+                    return null;
+                }
+                catch (SocketException ex)
+                {
+                    Log.Write("could not listen on port " + port + ": " + ex.Message);
+                    failure = ex;
+                }
+            }
+            return failure;
         }
 
         private static int SignalRunning()

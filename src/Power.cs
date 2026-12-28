@@ -95,7 +95,21 @@ namespace Yayavar
 
         public uint LastInputTick { get { return ReadLastInput(); } }
 
-        public int IdleSeconds { get { return (int)(unchecked(NativeMethods.GetTickCount() - ReadLastInput()) / 1000); } }
+        public int IdleSeconds
+        {
+            get
+            {
+                uint lastInput = ReadLastInput(); // before the tick, so input that just arrived is not newer
+                return IdleSecondsBetween(lastInput, NativeMethods.GetTickCount());
+            }
+        }
+
+        // Injected input can carry a tick later than the current one: that is no idle time, not 49 days.
+        internal static int IdleSecondsBetween(uint lastInput, uint now)
+        {
+            uint elapsed = unchecked(now - lastInput); // also right when the tick counter wraps
+            return elapsed > int.MaxValue ? 0 : (int)(elapsed / 1000);
+        }
 
         public PowerInfo ReadPower()
         {
@@ -116,8 +130,9 @@ namespace Yayavar
             limits.Add(ReadInt(Registry.LocalMachine, @"SOFTWARE\Microsoft\PolicyManager\current\device\DeviceLock", "MaxInactivityTimeDeviceLock") * 60);
             // Group Policy "Interactive logon: Machine inactivity limit", in seconds.
             limits.Add(ReadInt(Registry.LocalMachine, @"SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System", "InactivityTimeoutSecs"));
-            limits.Add(SecureScreenSaverSeconds(@"Software\Policies\Microsoft\Windows\Control Panel\Desktop"));
-            limits.Add(SecureScreenSaverSeconds(@"Control Panel\Desktop"));
+            limits.Add(ScreenSaverLockSeconds(
+                name => ReadString(Registry.CurrentUser, @"Software\Policies\Microsoft\Windows\Control Panel\Desktop", name),
+                name => ReadString(Registry.CurrentUser, @"Control Panel\Desktop", name)));
             return limits.Where(seconds => seconds > 0).DefaultIfEmpty(0).Min();
         }
 
@@ -140,12 +155,15 @@ namespace Yayavar
             return NativeMethods.GetLastInputInfo(ref info) ? info.Time : NativeMethods.GetTickCount();
         }
 
-        private static int SecureScreenSaverSeconds(string key)
+        // Policy overrides each screen saver value on its own, so every value is resolved separately
+        // (policy first, then the user's setting) before deciding. A lookup returns null when unset.
+        internal static int ScreenSaverLockSeconds(Func<string, string> policy, Func<string, string> user)
         {
-            bool locks = ReadInt(Registry.CurrentUser, key, "ScreenSaverIsSecure") == 1
-                && ReadString(Registry.CurrentUser, key, "ScreenSaveActive") != "0"
-                && ReadString(Registry.CurrentUser, key, "SCRNSAVE.EXE").Length > 0;
-            return locks ? ReadInt(Registry.CurrentUser, key, "ScreenSaveTimeOut") : 0;
+            Func<string, string> effective = name => policy(name) ?? user(name);
+            if (effective("ScreenSaverIsSecure") != "1" || effective("ScreenSaveActive") == "0"
+                || string.IsNullOrEmpty(effective("SCRNSAVE.EXE"))) return 0;
+            int seconds;
+            return int.TryParse(effective("ScreenSaveTimeOut"), out seconds) && seconds > 0 ? seconds : 0;
         }
 
         private static int ReadInt(RegistryKey hive, string path, string name)
@@ -154,6 +172,7 @@ namespace Yayavar
             return int.TryParse(ReadString(hive, path, name), out value) ? value : 0;
         }
 
+        // Null when the value is not set.
         private static string ReadString(RegistryKey hive, string path, string name)
         {
             try
@@ -161,12 +180,12 @@ namespace Yayavar
                 using (RegistryKey key = hive.OpenSubKey(path))
                 {
                     object value = key == null ? null : key.GetValue(name);
-                    return value == null ? "" : Convert.ToString(value, CultureInfo.InvariantCulture);
+                    return value == null ? null : Convert.ToString(value, CultureInfo.InvariantCulture);
                 }
             }
             catch (Exception)
             {
-                return "";
+                return null;
             }
         }
     }

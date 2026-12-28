@@ -25,6 +25,16 @@
     "hi": "यायावर, जिसका कोई एक घर नहीं, चलता रहता है। तीर्थों, लोक-परंपराओं और साधु-मार्ग का एक शांत हिमालय, जो आपके कंप्यूटर को भी जगाए रखता है।",
     "hl": "Yayavar, jiska koi ek ghar nahi, bas chalta rehta hai. Teerth, lok-parampara aur sadhu-marg ka ek shaant Himalaya, jo aapke computer ko bhi jagaye rakhta hai."
   },
+  "awake": {
+    "lit": { "en": "Dhuni lit", "hi": "धूनी जाग्रत", "hl": "Dhuni jaagrit" },
+    "banked": { "en": "Dhuni banked", "hi": "धूनी शांत", "hl": "Dhuni shaant" },
+    "toggle": { "en": "Akhand Dhuni: keep the computer awake", "hi": "अखंड धूनी: कंप्यूटर को जगाए रखें", "hl": "Akhand Dhuni: computer ko jagaye rakho" },
+    "litToast": { "en": "The Akhand Dhuni is lit. Your computer will stay awake.", "hi": "अखंड धूनी जल उठी। अब कंप्यूटर जागता रहेगा।", "hl": "Akhand Dhuni jal uthi. Ab computer jaagta rahega." },
+    "bankedToast": { "en": "The dhuni is banked. Your computer can sleep as usual.", "hi": "धूनी शांत हुई। कंप्यूटर अब हमेशा की तरह सो सकता है।", "hl": "Dhuni shaant hui. Computer ab hamesha ki tarah so sakta hai." },
+    "screenToast": { "en": "The dhuni is lit. The screen stays on while Yayavar is open.", "hi": "धूनी जल उठी। यायावर खुला रहे तो स्क्रीन जलती रहेगी।", "hl": "Dhuni jal uthi. Yayavar khula rahe to screen on rahegi." },
+    "about": { "en": "While the dhuni is lit, idle sleep is blocked. On mains power it holds indefinitely; on battery Windows drops it a few minutes after the sleep timeout.", "hi": "धूनी जलती रहे तो निष्क्रियता से नींद नहीं आती। चार्जर पर यह लगातार रहता है; बैटरी पर विंडोज़ कुछ मिनट बाद इसे छोड़ देता है।", "hl": "Jab tak dhuni jal rahi hai, khaali baithne se neend nahi aayegi. Charger pe lagataar; battery pe Windows kuch minute baad chhod deta hai." },
+    "aboutScreen": { "en": "While the dhuni is lit, the screen stays on for as long as Yayavar is on screen.", "hi": "धूनी जलती रहे और यायावर सामने खुला हो, तो स्क्रीन बंद नहीं होगी।", "hl": "Dhuni jalti rahe aur Yayavar saamne khula ho, to screen band nahi hogi." }
+  },
   "terrain": "terrain/terrain.json",
   "home": { "lat": 30.7352, "lon": 79.0669, "place": "kedarnath" },
   "effects": { "snow": 0.55, "mist": 0.6, "river": true, "pennants": "dhwaja" }
