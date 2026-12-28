@@ -874,14 +874,14 @@ export async function mount(root, ctx) {
     const key = event.key.toLowerCase();
     if (key === 'b') ringBell();
     else if (key === 'd') floatLampAnywhere();
-    else if ((key === 'arrowleft' || key === 'arrowright') && !event.target.closest?.('[role="radiogroup"]')) {
+    else if ((key === 'arrowleft' || key === 'arrowright') && !target.closest?.('[role="radiogroup"]')) {
       changeView(key === 'arrowleft' ? -1 : 1);
     } else if (key === 'h') setHold(!state.holding);
     else if (key === 'v') verses.next();
     else if (key === '?' || key === '/') toggleHints();
     else if (key === 'enter') {
       // Enter tends the fire from anywhere that has no action of its own
-      if (event.target.closest?.('button, a, summary, [tabindex]')) return;
+      if (target.closest?.('button, a, summary, [tabindex]')) return;
       el.dhuni.focus({ preventScroll: true });
       tend.keyDown(event);
     } else return;
@@ -1081,7 +1081,7 @@ export async function mount(root, ctx) {
     state.mauna = on;
     verses.setMauna(on);
     // the mouse click that led here should not leave a focus mark glowing in the silence
-    if (on && root.contains(document.activeElement)) document.activeElement.blur();
+    if (on && root.contains(document.activeElement)) /** @type {HTMLElement} */ (document.activeElement).blur();
   });
   coarse.addEventListener?.('change', () => {
     renderHints();

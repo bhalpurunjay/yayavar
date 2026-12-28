@@ -11,7 +11,8 @@ const css = (c, alpha = 1) => `rgba(${c[0] | 0}, ${c[1] | 0}, ${c[2] | 0}, ${alp
 /** Heights above the horizon are squeezed past 28 degrees, so a high noon sun still fits. */
 export const lift = (angle) => (angle <= 28 ? angle : 28 + (angle - 28) * 0.42);
 
-// Sky by the sun's height: [altitude, zenith, middle, horizon].
+/** Sky by the sun's height: [altitude, zenith, middle, horizon].
+ * @type {[number, number[], number[], number[]][]} */
 const SKY = [
   [-18, [4, 6, 21], [9, 13, 38], [20, 27, 60]],
   [-10, [7, 11, 35], [22, 29, 70], [52, 44, 90]],

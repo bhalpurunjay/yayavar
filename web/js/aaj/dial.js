@@ -55,7 +55,11 @@ export function createDial({ moon, canTurn, onTurn, onRelease, step }) {
     }
   });
 
-  /** `elongation` places the thumb; `words` carries the labels and digits of the language. */
+  /**
+   * `elongation` places the thumb; `words` carries the labels and digits of the language.
+   * @param {number} elongation
+   * @param {{ previewing?: boolean, words: any }} options
+   */
   function render(elongation, { previewing, words }) {
     const tonight = Math.floor(elongation / 12) % 30 + 1;
     const svg = s('svg', { viewBox: '-132 -132 264 264', class: `aaj-dial${previewing ? ' previewing' : ''}` });

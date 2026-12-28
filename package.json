@@ -4,7 +4,7 @@
   "description": "Development tools only: the app itself uses no packages.",
   "license": "MIT",
   "scripts": {
-    "lint": "biome lint",
+    "lint": "biome lint --max-diagnostics=200",
     "typecheck": "tsc -p jsconfig.json",
     "content": "node tools/check-content.js",
     "smoke": "node tools/web-smoke.js",

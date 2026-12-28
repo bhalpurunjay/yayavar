@@ -138,7 +138,7 @@ export async function mount(root, ctx) {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
         entry.target.classList.add('is-seen');
-        seen.add(entry.target.dataset.section);
+        seen.add(/** @type {HTMLElement} */ (entry.target).dataset.section);
         observer.unobserve(entry.target);
       }
     }, { root: scroller, rootMargin: '0px 0px -10% 0px' })
