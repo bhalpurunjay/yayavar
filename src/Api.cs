@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Net.Sockets;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading;
 using System.Web.Script.Serialization;
 
@@ -24,6 +25,9 @@ namespace Yayavar
             _themes = themesFolder;
         }
 
+        /// <summary>Set once the server has its port; windows on other displays need it.</summary>
+        public ScreenSpan Span { get; set; }
+
         public void Handle(Exchange x)
         {
             HttpRequest request = x.Request;
@@ -34,11 +38,12 @@ namespace Yayavar
             bool post = request.Method == "POST";
             switch (request.Path)
             {
-                case "/api/state": if (Allow(x, !post, "GET, HEAD")) Json(x, 200, _controller.State()); break;
+                case "/api/state": if (Allow(x, !post, "GET, HEAD")) Json(x, 200, State()); break;
                 case "/api/events": if (Allow(x, !post, "GET, HEAD")) Events(x); break;
                 case "/api/themes": if (Allow(x, !post, "GET, HEAD")) Json(x, 200, Themes()); break;
                 case "/api/awake": if (Allow(x, post, "POST")) SetFlag(x, "awake", _controller.SetAwake); break;
                 case "/api/screen": if (Allow(x, post, "POST")) SetFlag(x, "keepScreenOn", _controller.SetKeepScreenOn); break;
+                case "/api/span": if (Allow(x, post, "POST")) SpanScreens(x); break;
                 case "/api/open": if (Allow(x, post, "POST")) Open(x); break;
                 case "/api/quit": if (Allow(x, post, "POST")) Quit(x); break;
                 default: Error(x, 404, "Unknown API"); break;
@@ -71,7 +76,47 @@ namespace Yayavar
                 return;
             }
             apply((bool)value);
-            Json(x, 200, _controller.State());
+            Json(x, 200, State());
+        }
+
+        private Dictionary<string, object> State()
+        {
+            Dictionary<string, object> state = _controller.State();
+            state["spanned"] = Span != null && Span.On;
+            return state;
+        }
+
+        // {"on": true, "views": [...], "lang": "hi"} fills the other displays; {"on": false} closes them.
+        private void SpanScreens(Exchange x)
+        {
+            Dictionary<string, object> body = ReadJson(x.Request);
+            object on = null, views = null, lang = null;
+            if (body != null)
+            {
+                body.TryGetValue("on", out on);
+                body.TryGetValue("views", out views);
+                body.TryGetValue("lang", out lang);
+            }
+            if (!(on is bool)) { Error(x, 400, "Expected {\"on\": true or false}"); return; }
+            if (Span == null) { Error(x, 503, "Still starting"); return; }
+            if ((bool)on)
+            {
+                // These end up on a command line, so only short lower-case words are accepted.
+                string[] names = views is object[] ? ((object[])views).OfType<string>().Where(Word).ToArray() : new string[0];
+                if (names.Length == 0) { Error(x, 400, "Expected \"views\""); return; }
+                Span.Open(names, Word(lang as string) ? (string)lang : "en");
+            }
+            else
+            {
+                Span.Close();
+            }
+            _controller.Broadcast();
+            Json(x, 200, State());
+        }
+
+        private static bool Word(string text)
+        {
+            return text != null && Regex.IsMatch(text, @"\A[a-z]{1,16}\z");
         }
 
         private void Open(Exchange x)
@@ -137,7 +182,7 @@ namespace Yayavar
                         DateTime now = DateTime.UtcNow;
                         if (signalled == 0 || now >= nextData)
                         {
-                            Write(x, "data: " + new JavaScriptSerializer().Serialize(_controller.State()) + "\n\n");
+                            Write(x, "data: " + new JavaScriptSerializer().Serialize(State()) + "\n\n");
                             nextData = now.AddSeconds(15);
                         }
                         if (now >= nextBeat)

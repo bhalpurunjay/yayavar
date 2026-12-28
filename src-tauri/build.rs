@@ -5,6 +5,7 @@ fn main() {
         "set_awake",
         "set_keep_screen_on",
         "open_external",
+        "span",
     ]);
     tauri_build::try_build(tauri_build::Attributes::new().app_manifest(manifest))
         .expect("failed to run the Tauri build script");

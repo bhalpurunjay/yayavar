@@ -92,21 +92,27 @@ namespace Yayavar
                 string token = options.Token ?? NewToken();
                 Settings settings = Settings.Load(AppPaths.SettingsFile);
                 using (Controller controller = new Controller(settings, new PowerRequests(), new WindowsSession(), Application.ProductVersion))
-                using (WebServer server = new WebServer(new Api(controller, token, Path.Combine(AppPaths.Web, "themes")), AppPaths.Web))
                 {
-                    SocketException failure = Listen(server, options.Port);
-                    if (failure != null)
+                    Api api = new Api(controller, token, Path.Combine(AppPaths.Web, "themes"));
+                    using (WebServer server = new WebServer(api, AppPaths.Web))
                     {
-                        if (!options.NoWindow) MessageBox.Show("Yayavar could not start: " + failure.Message, "Yayavar");
-                        return 2;
-                    }
-                    Log.Write("Yayavar " + Application.ProductVersion + " started (pid " + Process.GetCurrentProcess().Id + "), serving 127.0.0.1:" + server.Port);
-                    using (TrayApp tray = new TrayApp(controller, new Browser(server.Port, token, options.Browser)))
-                    {
-                        tray.Listen(open, quit);
-                        controller.Start();
-                        if (!options.NoWindow) tray.OpenWindow();
-                        Application.Run(tray);
+                        SocketException failure = Listen(server, options.Port);
+                        if (failure != null)
+                        {
+                            if (!options.NoWindow) MessageBox.Show("Yayavar could not start: " + failure.Message, "Yayavar");
+                            return 2;
+                        }
+                        Log.Write("Yayavar " + Application.ProductVersion + " started (pid " + Process.GetCurrentProcess().Id + "), serving 127.0.0.1:" + server.Port);
+                        Browser browser = new Browser(server.Port, token, options.Browser);
+                        using (ScreenSpan span = new ScreenSpan(browser))
+                        using (TrayApp tray = new TrayApp(controller, browser))
+                        {
+                            api.Span = span;
+                            tray.Listen(open, quit);
+                            controller.Start();
+                            if (!options.NoWindow) tray.OpenWindow();
+                            Application.Run(tray);
+                        }
                     }
                 }
             }

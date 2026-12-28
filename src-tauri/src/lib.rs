@@ -3,6 +3,7 @@
 
 mod commands;
 mod runner;
+mod screens;
 mod settings;
 mod tray;
 
@@ -11,7 +12,8 @@ use std::fmt::Display;
 
 use tauri::webview::NewWindowResponse;
 use tauri::{
-    AppHandle, Context, Manager, RunEvent, Url, Webview, WebviewWindowBuilder, WindowEvent, Wry,
+    AppHandle, Context, Emitter, Manager, RunEvent, Url, Webview, WebviewWindowBuilder,
+    WindowEvent, Wry,
 };
 use tauri_plugin_log::{RotationStrategy, TimezoneStrategy};
 use tauri_plugin_window_state::StateFlags;
@@ -48,6 +50,8 @@ pub fn run(context: Context<Wry>) {
         .plugin(
             tauri_plugin_window_state::Builder::default()
                 .with_state_flags(StateFlags::all() - StateFlags::VISIBLE)
+                // Windows on other displays are placed afresh each time.
+                .with_filter(|label| label == MAIN_WINDOW)
                 .build(),
         )
         .invoke_handler(tauri::generate_handler![
@@ -55,6 +59,7 @@ pub fn run(context: Context<Wry>) {
             commands::set_awake,
             commands::set_keep_screen_on,
             commands::open_external,
+            commands::span,
         ])
         .on_window_event(|window, event| {
             if let WindowEvent::CloseRequested { api, .. } = event
@@ -111,17 +116,21 @@ fn create_window(app: &AppHandle) -> tauri::Result<()> {
         .iter()
         .find(|window| window.label == MAIN_WINDOW)
         .expect("tauri.conf.json declares the main window");
-    let dev = app
-        .config()
-        .build
-        .dev_url
-        .clone()
-        .filter(|_| tauri::is_dev());
+    let dev = dev_url(app);
     WebviewWindowBuilder::from_config(app, config)?
         .on_navigation(move |url| is_app_page(url, dev.as_ref()))
         .on_new_window(|_, _| NewWindowResponse::Deny)
         .build()?;
     Ok(())
+}
+
+/// The dev server's URL under `tauri dev`.
+fn dev_url(app: &AppHandle) -> Option<Url> {
+    app.config()
+        .build
+        .dev_url
+        .clone()
+        .filter(|_| tauri::is_dev())
 }
 
 /// Only the app's own pages (and the dev server under `tauri dev`) may load in the window.
@@ -148,6 +157,8 @@ fn hide_window(app: &AppHandle) {
     let Some(window) = app.get_webview_window(MAIN_WINDOW) else {
         return;
     };
+    screens::close(app);
+    report(app.emit("span-ended", ()));
     report(window.hide());
     // Also marks the page hidden, so its render loops stop.
     let webview: &Webview = window.as_ref();

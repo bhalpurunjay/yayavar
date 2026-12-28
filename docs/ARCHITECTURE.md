@@ -127,6 +127,8 @@ pub trait Session {
 
 `get_state`, `set_awake {awake}` and `set_keep_screen_on {keepScreenOn}` return `PowerState`; `open_external {url}` returns null. Event `state` sends `PowerState` on change.
 
+**Every display:** `span {on, views, lang}` fills each display except the caller's with a full-screen window showing the next view (`screen-*` windows, `?screen=N&lang=..#view`), or closes them; it returns whether any is open. Event `span-ended` tells the main window. The C# launcher does the same through `POST /api/span` (`src/ScreenSpan.cs`), with one Edge profile per display.
+
 ```json
 { "app": "Yayavar", "version": "1.1.0", "platform": "windows",
   "awake": true, "systemHeld": true,
@@ -180,7 +182,7 @@ One hold per process (a new call replaces it), system-only, ending on `allow_sle
 
 CSP: `default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob:; media-src 'self'; font-src 'self'; connect-src 'self' ipc: http://ipc.localhost https://api.open-meteo.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'`. Set `withGlobalTauri` and `freezePrototype`.
 
-`build.rs` declares the four commands with `AppManifest::commands` (otherwise every window may call them). `capabilities/main.json` grants window `main` only `core:event:allow-listen`, `core:event:allow-unlisten`, `allow-get-state`, `allow-set-awake`, `allow-set-keep-screen-on` and `allow-open-external`. `open_external` accepts only `https` with a host, no user info, up to 4096 characters. `on_navigation` allows only the app origin.
+`build.rs` declares the commands with `AppManifest::commands` (otherwise every window may call them). `capabilities/main.json` grants `main` and `screen-*` only `core:event:allow-listen`, `core:event:allow-unlisten`, `allow-get-state`, `allow-set-awake`, `allow-set-keep-screen-on`, `allow-open-external` and `allow-span`. `open_external` accepts only `https` with a host, no user info, up to 4096 characters. `on_navigation` allows only the app origin.
 
 ## CI and releases
 

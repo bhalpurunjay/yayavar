@@ -20,6 +20,7 @@ that keeps your computer awake while it runs.
 - **Lok:** customs, festivals and a year in the hills, every belief labelled Scripture, Legend, Local belief or
   History.
 - **Aaj:** tithi and panchang, the sun over the ridges, winter seats and weather.
+- **Every screen:** full screen (the ⛶ button or F) fills each display with a different view; Esc brings it back.
 - **Languages:** English, हिन्दी and Hinglish. **Themes:** the Himalaya comes first; a new theme is a new folder.
 - **Private:** no accounts or telemetry. Online weather and Wikimedia lookups can be turned off.
 
